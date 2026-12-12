@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Glaubensgrundlagen: Versöhnung, Heil, Gericht und Vollendung – mit eingebetteten Bibelstellen aus der Schlachter 2000 (SLT) und Versionsverlauf.">
+<meta name="color-scheme" content="light dark">
+<title>Glaubensgrundlagen – Versöhnung, Heil, Gericht und Vollendung</title>
+<style>
+  /* ---------- Farben & Kontrast (WCAG AA/AAA-tauglich) ---------- */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --fg: #1a1a1a;          /* Kontrast zu Weiß: 16,7:1 */
+    --muted: #3d3d3d;       /* Kontrast: 10,4:1 */
+    --link: #0b4f9e;        /* Kontrast: 8,4:1 */
+    --link-visited: #5b2d8e;/* Kontrast: 9,6:1 */
+    --focus: #b34700;       /* Fokusring, Kontrast zu Weiß: 4,9:1 */
+    --border: #5a5a5a;
+    --surface: #f2f2f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #121212;
+      --fg: #eaeaea;        /* Kontrast zu #121212: 14,5:1 */
+      --muted: #c5c5c5;
+      --link: #a8d0ff;      /* Kontrast: 10,6:1 */
+      --link-visited: #d9c2ff;
+      --focus: #ffb454;
+      --border: #8a8a8a;
+      --surface: #1e1e1e;
+    }
+  }
+
+  /* ---------- Grundlayout ---------- */
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; scroll-padding-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    padding: 0 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.125rem;      /* 18px Grundschrift – gut lesbar */
+    line-height: 1.65;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  /* 62rem Gesamtbreite: Textspalte ~40rem + Bibeltextspalte ~20rem */
+  header, nav, main, footer { max-width: 62rem; margin-inline: auto; }
+  header h1, .subtitle, .hint, nav.toc, main section > h2, footer p { max-width: 44rem; }
+
+  /* ---------- Sprungmarke (Tastaturnavigation) ---------- */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--fg);
+    color: var(--bg);
+    padding: 0.85rem 1.25rem;
+    font-weight: 700;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .skip-link:focus { left: 0; }
+
+  /* ---------- Fokus sichtbar (WCAG 2.4.7) ---------- */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  #inhalt:focus { outline: none; } /* Sprungziel-Container selbst braucht keinen Ring */
+
+  /* ---------- Überschriften ---------- */
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    line-height: 1.2;
+    margin: 2rem 0 0.5rem;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3.5vw, 1.7rem);
+    line-height: 1.3;
+    margin: 0 0 0.75rem;
+    scroll-margin-top: 1rem;
+    text-wrap: balance;
+  }
+  .subtitle { color: var(--muted); font-size: 1.15rem; margin-top: 0; }
+  .hint {
+    background: var(--surface);
+    border-left: 6px solid var(--border);
+    padding: 0.85rem 1rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.05rem;
+  }
+
+  /* ---------- Ansichtssteuerung (Hover-Modus) ---------- */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    max-width: 44rem;
+  }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--link);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .controls .note { font-size: 0.95rem; color: var(--muted); }
+
+  /* ---------- Inhaltsverzeichnis ---------- */
+  nav.toc {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 2rem 0;
+    background: var(--surface);
+  }
+  nav.toc h2 { font-size: 1.2rem; margin-bottom: 0.5rem; max-width: none; }
+  nav.toc ol { margin: 0.25rem 0 0; padding-left: 1.4rem; }
+  nav.toc li { margin-bottom: 0.45rem; }
+
+  /* ---------- Abschnitte ---------- */
+  main section {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 2px solid var(--border);
+  }
+  main section:first-child { border-top: none; padding-top: 0; margin-top: 1rem; }
+
+  ul, ol { padding-left: 1.5rem; }
+  li { margin-bottom: 0.9rem; }
+  li:last-child { margin-bottom: 0; }
+  strong { font-weight: 700; }
+  p { margin: 0.75rem 0; }
+
+  /* ---------- Block-Layout: Text links, Bibeltexte rechts ---------- */
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 20rem);
+    gap: 0.5rem 1.75rem;
+    align-items: start;
+    margin: 1.1rem 0;
+  }
+  .block .text { min-width: 0; }
+  .block .text p:first-child { margin-top: 0; }
+  .block .text p:last-child { margin-bottom: 0; }
+  .verse-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: opacity 0.15s ease;
+  }
+  @media (max-width: 56rem) {
+    .block { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Hover-Modus: Bibeltexte nur bei Hover/Fokus ---------- */
+  body.verses-hover .verse-col { opacity: 0; }
+  body.verses-hover .block:hover .verse-col,
+  body.verses-hover .block:focus-within .verse-col { opacity: 1; }
+  /* Touch-Geräte kennen kein Hover – Bibeltexte bleiben dort immer sichtbar */
+  @media (hover: none) {
+    body.verses-hover .verse-col { opacity: 1; }
+  }
+
+  /* ---------- Bibelstellen-Links ---------- */
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  a:visited { color: var(--link-visited); }
+  a:hover, a:focus { text-decoration-thickness: 3px; }
+  a.verse { font-weight: 600; }
+
+  /* ---------- Eingebettete Bibeltexte (Schlachter 2000) ---------- */
+  blockquote.scripture {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border-left: 6px solid var(--border);
+    border-radius: 8px;
+    font-size: 1.05rem;
+  }
+  blockquote.scripture .passage-ref {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  blockquote.scripture .passage-ref .sl {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  blockquote.scripture .verse-line { margin: 0.35rem 0; }
+  blockquote.scripture .verse-line:first-of-type { margin-top: 0; }
+  blockquote.scripture .vn {
+    font-weight: 700;
+    font-size: 0.9em;
+    color: var(--muted);
+    margin-right: 0.35rem;
+  }
+
+  /* ---------- Versionsverlauf ---------- */
+  .revision-list { list-style: none; padding-left: 0; max-width: 44rem; }
+  #verlauf > p { max-width: 44rem; }
+  .revision-list li {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    background: var(--surface);
+  }
+  .revision-list .rev-tag {
+    display: inline-block;
+    font-weight: 700;
+    margin-right: 0.5rem;
+  }
+
+  /* ---------- Fußbereich ---------- */
+  footer {
+    margin-top: 3.5rem;
+    border-top: 3px solid var(--border);
+    padding-top: 1.25rem;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  footer p { margin: 0.4rem 0; }
+
+  /* ---------- Mehr Kontrast auf Wunsch ---------- */
+  @media (prefers-contrast: more) {
+    :root { --fg: #000000; --muted: #000000; --link: #0000cc; --link-visited: #5500aa; --border: #000000; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #ffffff; --muted: #ffffff; --link: #ffffff; --link-visited: #ffffff; --border: #ffffff; }
+    }
+    a { text-decoration-thickness: 3px; }
+    nav.toc, .hint, .controls, .revision-list li { border-width: 3px; }
+    main section { border-top-width: 3px; }
+  }
+
+  /* ---------- Weniger Bewegung ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ---------- Druckansicht ---------- */
+  @media print {
+    :root { --bg: #ffffff; --fg: #000000; --muted: #000000; --link: #000000; --link-visited: #000000; --border: #000000; --surface: #ffffff; }
+    body { font-size: 12pt; padding: 0; }
+    .skip-link, .controls { display: none; }
+    .block { display: block; }
+    .verse-col { opacity: 1 !important; margin-top: 0.5rem; }
+    h2 { page-break-after: avoid; }
+    p, li { orphans: 3; widows: 3; }
+    a.verse::after {
+      content: " (bibleserver.com: " attr(href) ")";
+      font-size: 0.8em;
+      font-weight: 400;
+      word-break: break-all;
+    }
+    @page { margin: 1.5cm; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#inhalt">Direkt zum Inhalt springen</a>
+
+<header>
+  <h1>Glaubensgrundlagen</h1>
+  <p class="subtitle">Versöhnung, Heil, Gericht und Vollendung</p>
+  <p class="hint">
+    <strong>So lesen Sie diese Seite:</strong> Jeder Abschnitt zeigt links den Text
+    und rechts die zugehörigen Bibeltexte (Schlachter 2000, SLT). Jede Zitation
+    und jede Bibeltext-Kopfzeile ist als Link auf bibleserver.com gestaltet –
+    „Kontext lesen" öffnet die Stelle mit Kapitelumfeld. Sie können die Seite
+    vergrößern (Strg/Cmd + Plus), per Tab-Taste durchspringen und ausdrucken –
+    die Bibeltexte werden dann unter dem Text mitgedruckt.
+    <a href="glaubensgrundlagen-diff.html">Änderungen zur vorherigen Fassung ansehen</a>
+    oder zum <a href="#verlauf">Versionsverlauf</a>.
+  </p>
+  <div class="controls">
+    <label class="toggle" for="hover-verses">
+      <input type="checkbox" id="hover-verses">
+      Bibeltexte nur bei Hover/Fokus einblenden
+    </label>
+    <span class="note">Ihre Auswahl wird im Browser gespeichert. Auf Touch-Geräten bleiben Bibeltexte immer sichtbar.</span>
+  </div>
+</header>
+
+<nav class="toc" aria-labelledby="toc-heading">
+  <h2 id="toc-heading">Auf dieser Seite</h2>
+  <ol>
+    <li><a href="#s1">1. Gottes ewige Liebe und die universelle Ermöglichung der Versöhnung</a></li>
+    <li><a href="#s2">2. Die persönliche Zueignung durch Evangelium und Heiligen Geist</a></li>
+    <li><a href="#s3">3. Die Antwort des Menschen: Ablehnung oder rettender Glaube</a></li>
+    <li><a href="#s4">4. Die Gabe des Heils, ewige Sicherheit und Nachfolge</a></li>
+    <li><a href="#s5">5. Die Gemeinde Jesu Christi</a></li>
+    <li><a href="#s6">6. Berufung und Erwählung in Christus</a></li>
+    <li><a href="#s7">7. Gottes gerechtes Gericht und der Raum seiner Barmherzigkeit</a></li>
+    <li><a href="#s8">8. Die Wiederkunft Jesu Christi, das Tausendjährige Reich und die Vollendung</a></li>
+    <li><a href="#verlauf">Änderungen &amp; Versionsverlauf</a></li>
+  </ol>
+</nav>
+
+<main id="inhalt" tabindex="-1">
+
+  <section id="s1" aria-labelledby="h-s1">
+    <h2 id="h-s1">1. Gottes ewige Liebe und die universelle Ermöglichung der Versöhnung</h2>
+    <div class="block"><div class="text"><p>
+      In vollkommener Liebe, die von Ewigkeit her in der dreieinigen Gottheit
+      besteht und sich seiner gesamten Schöpfung zuwendet
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes17:24">Johannes 17,24</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Johannes4:8-10">1. Johannes 4,8–10</a>),
+      hat Gott den Erlösungsplan gefasst und durch das stellvertretende Sühnopfer
+      Jesu Christi die Versöhnung für alle Menschen ein für allemal vollbracht
+      und bereitgestellt
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Hebräer9:12">Hebräer 9,12</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Hebräer10:10">Hebräer 10,10</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/2.Korinther5:19">2. Korinther 5,19</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Johannes2:2">1. Johannes 2,2</a>).
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Johannes 17,24">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes17:24">Johannes 17,24</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes17:24">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">24</span>Vater, ich will, dass, wo ich bin, auch die bei mir seien, die du mir gegeben hast, damit sie meine Herrlichkeit sehen, die du mir gegeben hast; denn du hast mich geliebt vor Grundlegung der Welt.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Johannes 4,8–10">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Johannes4:8-10">1. Johannes 4,8–10</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Johannes4:8-10">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">8</span>Wer nicht liebt, der hat Gott nicht erkannt; denn Gott ist Liebe.</p>
+  <p class="verse-line"><span class="vn">9</span>Darin ist die Liebe Gottes zu uns geoffenbart worden, dass Gott seinen eingeborenen Sohn in die Welt gesandt hat, damit wir durch ihn leben sollen.</p>
+  <p class="verse-line"><span class="vn">10</span>Darin besteht die Liebe — nicht dass wir Gott geliebt haben, sondern dass er uns geliebt hat und seinen Sohn gesandt hat als Sühnopfer für unsere Sünden.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Hebräer 9,12">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Hebräer9:12">Hebräer 9,12</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Hebräer9:12">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">12</span>auch nicht mit dem Blut von Böcken und Kälbern, sondern mit seinem eigenen Blut ein für alle Mal in das Heiligtum eingegangen und hat eine ewige Erlösung erlangt.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Hebräer 10,10">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Hebräer10:10">Hebräer 10,10</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Hebräer10:10">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">10</span>Aufgrund dieses Willens sind wir geheiligt durch die Opferung des Leibes Jesu Christi, [und zwar] ein für alle Mal.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 2. Korinther 5,19">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Korinther5:19">2. Korinther 5,19</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Korinther5:19">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">19</span>weil nämlich Gott in Christus war und die Welt mit sich selbst versöhnte, indem er ihnen ihre Sünden nicht anrechnete und das Wort der Versöhnung in uns legte.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Johannes 2,2">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Johannes2:2">1. Johannes 2,2</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Johannes2:2">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">2</span>und er ist das Sühnopfer für unsere Sünden, aber nicht nur für die unseren, sondern auch für die der ganzen Welt.</p>
+</blockquote>
+</div></div>
+  </section>
+
+  <section id="s2" aria-labelledby="h-s2">
+    <h2 id="h-s2">2. Die persönliche Zueignung durch Evangelium und Heiligen Geist</h2>
+    <div class="block"><div class="text"><p>
+      Persönlich zugeeignet und wirksam wird diese Vorsorge jedoch erst dort, wo
+      das Evangelium von Jesus Christus – die rettende Botschaft von Gottes Sohn,
+      der Mensch wurde, für unsere Sünden gestorben, begraben und am dritten Tag
+      auferstanden ist
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Römer1">Römer 1,1–4.16</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther15:1-4">1. Korinther 15,1–4</a>)
+      – verkündigt wird. Durch dieses Wort wirkt der Heilige Geist am Hörer:
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Römer 1,1–4.16">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer1">Römer 1,1–4.16</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer1">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Paulus, Knecht Jesu Christi, berufener Apostel, ausgesondert für das Evangelium Gottes,</p>
+  <p class="verse-line"><span class="vn">2</span>das er zuvor verheißen hat in heiligen Schriften durch seine Propheten</p>
+  <p class="verse-line"><span class="vn">3</span>[nämlich das Evangelium] von seinem Sohn, der hervorgegangen ist aus dem Samen Davids nach dem Fleisch</p>
+  <p class="verse-line"><span class="vn">4</span>und erwiesen ist als Sohn Gottes in Kraft nach dem Geist der Heiligkeit durch die Auferstehung von den Toten, Jesus Christus, unseren Herrn,</p>
+  <p class="verse-line"><span class="vn">16</span>Denn ich schäme mich des Evangeliums von Christus nicht; denn es ist Gottes Kraft zur Errettung für jeden, der glaubt, zuerst für den Juden, dann auch für den Griechen;</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Korinther 15,1–4">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Korinther15:1-4">1. Korinther 15,1–4</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Korinther15:1-4">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Ich erinnere euch aber, ihr Brüder, an das Evangelium, das ich euch verkündigt habe, das ihr auch angenommen habt, in dem ihr auch fest steht,</p>
+  <p class="verse-line"><span class="vn">2</span>durch das ihr auch gerettet werdet, wenn ihr an dem Wort festhaltet, das ich euch verkündigt habe — es sei denn, dass ihr vergeblich geglaubt hättet.</p>
+  <p class="verse-line"><span class="vn">3</span>Denn ich habe euch zuallererst das überliefert, was ich auch empfangen habe, nämlich dass Christus für unsere Sünden gestorben ist, nach den Schriften,</p>
+  <p class="verse-line"><span class="vn">4</span>und dass er begraben worden ist und dass er auferstanden ist am dritten Tag, nach den Schriften,</p>
+</blockquote>
+</div></div>
+    <ul>
+      <li><div class="block"><div class="text">
+        Er überführt ihn von Sünde, Gerechtigkeit und Gericht
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes16:8-11">Johannes 16,8–11</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Römer10:17">Römer 10,17</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Johannes 16,8–11">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes16:8-11">Johannes 16,8–11</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes16:8-11">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">8</span>Und wenn jener kommt, wird er die Welt überführen von Sünde und von Gerechtigkeit und vom Gericht;</p>
+  <p class="verse-line"><span class="vn">9</span>von Sünde, weil sie nicht an mich glauben;</p>
+  <p class="verse-line"><span class="vn">10</span>von Gerechtigkeit aber, weil ich zu meinem Vater gehe und ihr mich nicht mehr seht;</p>
+  <p class="verse-line"><span class="vn">11</span>vom Gericht, weil der Fürst dieser Welt gerichtet ist.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 10,17">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer10:17">Römer 10,17</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer10:17">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">17</span>Demnach kommt der Glaube aus der Verkündigung, die Verkündigung aber durch Gottes Wort.</p>
+</blockquote>
+</div></div></li>
+      <li><div class="block"><div class="text">
+        Er öffnet ihm die geistlichen Augen
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte26:18">Apostelgeschichte 26,18</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 26,18">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte26:18">Apostelgeschichte 26,18</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte26:18">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">18</span>um ihnen die Augen zu öffnen, damit sie sich bekehren von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott, damit sie Vergebung der Sünden empfangen und ein Erbteil unter denen, die durch den Glauben an mich geheiligt sind!</p>
+</blockquote>
+</div></div></li>
+      <li><div class="block"><div class="text">Er befreit seinen Willen, dass er sich frei entscheiden kann.</div><div class="verse-col"></div></div></li>
+    </ul>
+  </section>
+
+  <section id="s3" aria-labelledby="h-s3">
+    <h2 id="h-s3">3. Die Antwort des Menschen: Ablehnung oder rettender Glaube</h2>
+    <div class="block"><div class="text"><p>
+      Auf dieses Wirken des Geistes antwortet der Mensch, indem er das Evangelium
+      von Christus entweder ablehnt
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte7:51">Apostelgeschichte 7,51</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Johannes12:48">Johannes 12,48</a>)
+      oder es im Glauben annimmt, indem er:
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 7,51">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte7:51">Apostelgeschichte 7,51</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte7:51">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">51</span>Ihr Halsstarrigen und Unbeschnittenen an Herz und Ohren! Ihr widerstrebt allezeit dem Heiligen Geist; wie eure Väter, so auch ihr!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Johannes 12,48">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes12:48">Johannes 12,48</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes12:48">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">48</span>Wer mich verwirft und meine Worte nicht annimmt, der hat schon seinen Richter: Das Wort, das ich geredet habe, das wird ihn richten am letzten Tag.</p>
+</blockquote>
+</div></div>
+    <ul>
+      <li><div class="block"><div class="text">in ungeheuchelter Buße seine Schuld bekennt,</div><div class="verse-col"></div></div></li>
+      <li><div class="block"><div class="text">
+        sich von der Finsternis zum Licht und von der Herrschaft des Satans zu
+        Gott bekehrt und
+      </div><div class="verse-col"></div></div></li>
+      <li><div class="block"><div class="text">
+        sich Jesus Christus als seinem Retter und Herrn anvertraut
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte3:19">Apostelgeschichte 3,19</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte16:31">Apostelgeschichte 16,31</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte26:18">Apostelgeschichte 26,18</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 3,19">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte3:19">Apostelgeschichte 3,19</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte3:19">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">19</span>So tut nun Buße und bekehrt euch, dass eure Sünden ausgetilgt werden, damit Zeiten der Erquickung vom Angesicht des Herrn kommen</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 16,31">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte16:31">Apostelgeschichte 16,31</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte16:31">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">31</span>Sie aber sprachen: Glaube an den Herrn Jesus Christus, so wirst du gerettet werden, du und dein Haus!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 26,18">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte26:18">Apostelgeschichte 26,18</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte26:18">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">18</span>um ihnen die Augen zu öffnen, damit sie sich bekehren von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott, damit sie Vergebung der Sünden empfangen und ein Erbteil unter denen, die durch den Glauben an mich geheiligt sind!</p>
+</blockquote>
+</div></div></li>
+    </ul>
+  </section>
+
+  <section id="s4" aria-labelledby="h-s4">
+    <h2 id="h-s4">4. Die Gabe des Heils, ewige Sicherheit und Nachfolge</h2>
+    <div class="block"><div class="text"><p>Im Augenblick dieses Glaubens schenkt Gott dem Menschen volles Heil:</p></div><div class="verse-col"></div></div>
+    <ul>
+      <li><div class="block"><div class="text">
+        <strong>Gotteskindschaft &amp; Wiedergeburt:</strong>
+        Gott gibt ihm das Anrecht, Kind Gottes zu werden
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes1:12">Johannes 1,12</a>),
+        und der Heilige Geist bewirkt die Wiedergeburt
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes1:13">Johannes 1,13</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Johannes3:5">Johannes 3,5</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Johannes 1,12">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes1:12">Johannes 1,12</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes1:12">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">12</span>Allen aber, die ihn aufnahmen, denen gab er das Anrecht, Kinder Gottes zu werden, denen, die an seinen Namen glauben;</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Johannes 1,13">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes1:13">Johannes 1,13</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes1:13">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">13</span>die nicht aus dem Blut, noch aus dem Willen des Fleisches, noch aus dem Willen des Mannes, sondern aus Gott geboren sind.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Johannes 3,5">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes3:5">Johannes 3,5</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes3:5">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>Jesus antwortete: Wahrlich, wahrlich, ich sage dir: Wenn jemand nicht aus Wasser und Geist geboren wird, so kann er nicht in das Reich Gottes eingehen!</p>
+</blockquote>
+</div></div></li>
+      <li><div class="block"><div class="text">
+        <strong>Versiegelung &amp; Heilsgewissheit:</strong>
+        Der Geist versiegelt den Gläubigen zu ewiger Sicherheit
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes10:28-29">Johannes 10,28–29</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:13">Epheser 1,13</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Epheser4:30">Epheser 4,30</a>)
+        und schenkt ihm Heilsgewissheit
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer8:16">Römer 8,16</a>);
+        zugleich ruft die Schrift dazu auf, sich selbst zu prüfen, ob man im
+        Glauben steht
+        (<a class="verse" href="https://www.bibleserver.com/SLT/2.Korinther13:5">2. Korinther 13,5</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Johannes 10,28–29">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes10:28-29">Johannes 10,28–29</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes10:28-29">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">28</span>und ich gebe ihnen ewiges Leben, und sie werden in Ewigkeit nicht verlorengehen, und niemand wird sie aus meiner Hand reißen.</p>
+  <p class="verse-line"><span class="vn">29</span>Mein Vater, der sie mir gegeben hat, ist größer als alle, und niemand kann sie aus der Hand meines Vaters reißen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 1,13">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser1:13">Epheser 1,13</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser1:13">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">13</span>In ihm seid auch ihr, nachdem ihr das Wort der Wahrheit, das Evangelium eurer Errettung, gehört habt — in ihm seid auch ihr, als ihr gläubig wurdet, versiegelt worden mit dem Heiligen Geist der Verheißung,</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 4,30">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser4:30">Epheser 4,30</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser4:30">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">30</span>Und betrübt nicht den Heiligen Geist Gottes, mit dem ihr versiegelt worden seid für den Tag der Erlösung!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 8,16">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer8:16">Römer 8,16</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer8:16">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">16</span>Der Geist selbst gibt Zeugnis zusammen mit unserem Geist, dass wir Gottes Kinder sind.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 2. Korinther 13,5">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Korinther13:5">2. Korinther 13,5</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Korinther13:5">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>Prüft euch selbst, ob ihr im Glauben seid; stellt euch selbst auf die Probe! Oder erkennt ihr euch selbst nicht, dass Jesus Christus in euch ist? Es sei denn, dass ihr unecht wärt!</p>
+</blockquote>
+</div></div></li>
+      <li><div class="block"><div class="text">
+        <strong>Verändertes Leben:</strong>
+        Die Wiedergeburt zeigt sich in einem veränderten Leben
+        (<a class="verse" href="https://www.bibleserver.com/SLT/2.Korinther5:17">2. Korinther 5,17</a>)
+        – berufen dazu, Christus ähnlich zu werden und in den guten Werken zu
+        wandeln, die Gott zuvor bereitet hat
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer8:29">Römer 8,29</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Epheser2:10">Epheser 2,10</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext 2. Korinther 5,17">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Korinther5:17">2. Korinther 5,17</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Korinther5:17">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">17</span>Darum: Ist jemand in Christus, so ist er eine neue Schöpfung; das Alte ist vergangen; siehe, es ist alles neu geworden!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 8,29">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer8:29">Römer 8,29</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer8:29">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">29</span>Denn die er zuvor ersehen hat, die hat er auch vorherbestimmt, dem Ebenbild seines Sohnes gleichgestaltet zu werden, damit er der Erstgeborene sei unter vielen Brüdern.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 2,10">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser2:10">Epheser 2,10</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser2:10">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">10</span>Denn wir sind seine Schöpfung, erschaffen in Christus Jesus zu guten Werken, die Gott zuvor bereitet hat, damit wir in ihnen wandeln sollen.</p>
+</blockquote>
+</div></div></li>
+    </ul>
+  </section>
+
+  <section id="s5" aria-labelledby="h-s5">
+    <h2 id="h-s5">5. Die Gemeinde Jesu Christi</h2>
+    <div class="block"><div class="text"><p>
+      Durch die Geistestaufe im Augenblick des Glaubens gliedert der Heilige Geist
+      jeden Wiedergeborenen in den einen Leib Christi ein – die weltweite
+      Gemeinde, seine Herde und Braut, deren alleiniges Haupt Jesus Christus ist
+      (<a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther12:13">1. Korinther 12,13</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:22-23">Epheser 1,22–23</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Epheser5:25-27">Epheser 5,25–27</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Johannes10:16">Johannes 10,16</a>).
+      Diese Gemeinde ist als lebendiger Tempel Gottes im Geist eine eigenständige
+      Heilsgemeinschaft aus Juden und Heiden
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Epheser2:14-22">Epheser 2,14–22</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Petrus2:5">1. Petrus 2,5</a>).
+      Sie verwirklicht sich sichtbar in örtlichen Gemeinden unter der Leitung
+      biblisch qualifizierter Ältester und Diakone
+      (<a class="verse" href="https://www.bibleserver.com/SLT/1.Timotheus3:1-13">1. Timotheus 3,1–13</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Titus1:5-9">Titus 1,5–9</a>),
+      feiert die von Christus eingesetzten Ordnungen der Gläubigentaufe und des
+      Abendmahls
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus28:19">Matthäus 28,19</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther11:23-26">1. Korinther 11,23–26</a>)
+      und ist berufen zur Anbetung Gottes, zur gegenseitigen Auferbauung sowie
+      zur Verkündigung des Evangeliums in aller Welt
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte2:42">Apostelgeschichte 2,42</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Matthäus28:18-20">Matthäus 28,18–20</a>).
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext 1. Korinther 12,13">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Korinther12:13">1. Korinther 12,13</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Korinther12:13">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">13</span>Denn wir sind ja alle durch einen Geist in einen Leib hinein getauft worden, ob wir Juden sind oder Griechen, Knechte oder Freie, und wir sind alle getränkt worden zu einem Geist.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 1,22–23">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser1:22-23">Epheser 1,22–23</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser1:22-23">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">22</span>und er hat alles seinen Füßen unterworfen und ihn als Haupt über alles der Gemeinde gegeben,</p>
+  <p class="verse-line"><span class="vn">23</span>die sein Leib ist, die Fülle dessen, der alles in allen erfüllt,</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 5,25–27">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser5:25-27">Epheser 5,25–27</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser5:25-27">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">25</span>Ihr Männer, liebt eure Frauen, gleichwie auch der Christus die Gemeinde geliebt hat und sich selbst für sie hingegeben hat,</p>
+  <p class="verse-line"><span class="vn">26</span>damit er sie heilige, nachdem er sie gereinigt hat durch das Wasserbad im Wort,</p>
+  <p class="verse-line"><span class="vn">27</span>damit er sie sich selbst darstelle als eine Gemeinde, die herrlich sei, sodass sie weder Flecken noch Runzeln noch etwas Ähnliches habe, sondern dass sie heilig und tadellos sei.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Johannes 10,16">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Johannes10:16">Johannes 10,16</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Johannes10:16">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">16</span>Und ich habe noch andere Schafe, die nicht aus dieser Schafhürde sind; auch diese muss ich führen, und sie werden meine Stimme hören, und es wird eine Herde und ein Hirte sein.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 2,14–22">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser2:14-22">Epheser 2,14–22</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser2:14-22">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">14</span>Denn Er ist unser Friede, der aus beiden eins gemacht und die Scheidewand des Zaunes abgebrochen hat,</p>
+  <p class="verse-line"><span class="vn">15</span>indem er in seinem Fleisch die Feindschaft, das Gesetz der Gebote in Satzungen, hinwegtat, um die zwei in sich selbst zu einem neuen Menschen zu schaffen und Frieden zu stiften,</p>
+  <p class="verse-line"><span class="vn">16</span>und um die beiden in einem Leib mit Gott zu versöhnen durch das Kreuz, nachdem er durch dasselbe die Feindschaft getötet hatte.</p>
+  <p class="verse-line"><span class="vn">17</span>Und er kam und verkündigte Frieden euch, den Fernen, und den Nahen;</p>
+  <p class="verse-line"><span class="vn">18</span>denn durch ihn haben wir beide den Zutritt zu dem Vater in einem Geist.</p>
+  <p class="verse-line"><span class="vn">19</span>So seid ihr nun nicht mehr Fremdlinge ohne Bürgerrecht und Gäste, sondern Mitbürger der Heiligen und Gottes Hausgenossen,</p>
+  <p class="verse-line"><span class="vn">20</span>auferbaut auf der Grundlage der Apostel und Propheten, während Jesus Christus selbst der Eckstein ist,</p>
+  <p class="verse-line"><span class="vn">21</span>in dem der ganze Bau, zusammengefügt, wächst zu einem heiligen Tempel im Herrn,</p>
+  <p class="verse-line"><span class="vn">22</span>in dem auch ihr miterbaut werdet zu einer Wohnung Gottes im Geist.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Petrus 2,5">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Petrus2:5">1. Petrus 2,5</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Petrus2:5">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>so lasst auch ihr euch nun als lebendige Steine aufbauen, als ein geistliches Haus, als ein heiliges Priestertum, um geistliche Opfer darzubringen, die Gott wohlgefällig sind durch Jesus Christus.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Timotheus 3,1–13">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Timotheus3:1-13">1. Timotheus 3,1–13</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Timotheus3:1-13">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Glaubwürdig ist das Wort: Wer nach einem Aufseherdienst trachtet, der begehrt eine vortreffliche Tätigkeit.</p>
+  <p class="verse-line"><span class="vn">2</span>Nun muss aber ein Aufseher untadelig sein, Mann einer Frau, nüchtern, besonnen, anständig, gastfreundlich, fähig zu lehren;</p>
+  <p class="verse-line"><span class="vn">3</span>nicht der Trunkenheit ergeben, nicht gewalttätig, nicht nach schändlichem Gewinn strebend, sondern gütig, nicht streitsüchtig, nicht geldgierig;</p>
+  <p class="verse-line"><span class="vn">4</span>einer, der seinem eigenen Haus gut vorsteht und die Kinder in Unterordnung hält mit aller Ehrbarkeit</p>
+  <p class="verse-line"><span class="vn">5</span>— wenn aber jemand seinem eigenen Haus nicht vorzustehen weiß, wie wird er für die Gemeinde Gottes sorgen? —,</p>
+  <p class="verse-line"><span class="vn">6</span>kein Neubekehrter, damit er nicht aufgeblasen wird und in das Gericht des Teufels fällt.</p>
+  <p class="verse-line"><span class="vn">7</span>Er muss aber auch ein gutes Zeugnis haben von denen außerhalb [der Gemeinde], damit er nicht in üble Nachrede und in die Fallstricke des Teufels gerät.</p>
+  <p class="verse-line"><span class="vn">8</span>Gleicherweise sollen auch die Diakone ehrbar sein, nicht doppelzüngig, nicht vielem Weingenuss ergeben, nicht nach schändlichem Gewinn strebend;</p>
+  <p class="verse-line"><span class="vn">9</span>sie sollen das Geheimnis des Glaubens in einem reinen Gewissen bewahren.</p>
+  <p class="verse-line"><span class="vn">10</span>Und diese sollen zuerst erprobt werden; dann sollen sie dienen, wenn sie untadelig sind.</p>
+  <p class="verse-line"><span class="vn">11</span>[Die] Frauen sollen ebenfalls ehrbar sein, nicht verleumderisch, sondern nüchtern, treu in allem.</p>
+  <p class="verse-line"><span class="vn">12</span>Die Diakone sollen jeder Mann einer Frau sein, ihren Kindern und ihrem Haus gut vorstehen;</p>
+  <p class="verse-line"><span class="vn">13</span>denn wenn sie ihren Dienst gut versehen, erwerben sie sich selbst eine gute Stufe und viel Freimütigkeit im Glauben in Christus Jesus.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Titus 1,5–9">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Titus1:5-9">Titus 1,5–9</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Titus1:5-9">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>Ich habe dich zu dem Zweck in Kreta zurückgelassen, damit du das, was noch mangelt, in Ordnung bringst und in jeder Stadt Älteste einsetzt, so wie ich dir die Anweisung gegeben habe:</p>
+  <p class="verse-line"><span class="vn">6</span>wenn einer untadelig ist, Mann einer Frau, und treue Kinder hat, über die keine Klage wegen Ausschweifung oder Aufsässigkeit vorliegt.</p>
+  <p class="verse-line"><span class="vn">7</span>Denn ein Aufseher muss untadelig sein als ein Haushalter Gottes, nicht eigenmächtig, nicht jähzornig, nicht der Trunkenheit ergeben, nicht gewalttätig, nicht nach schändlichem Gewinn strebend,</p>
+  <p class="verse-line"><span class="vn">8</span>sondern gastfreundlich, das Gute liebend, besonnen, gerecht, heilig, beherrscht;</p>
+  <p class="verse-line"><span class="vn">9</span>einer, der sich an das zuverlässige Wort hält, wie es der Lehre entspricht, damit er imstande ist, sowohl mit der gesunden Lehre zu ermahnen als auch die Widersprechenden zu überführen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Matthäus 28,19">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Matthäus28:19">Matthäus 28,19</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Matthäus28:19">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">19</span>So geht nun hin und macht zu Jüngern alle Völker, und tauft sie auf den Namen des Vaters und des Sohnes und des Heiligen Geistes</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Korinther 11,23–26">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Korinther11:23-26">1. Korinther 11,23–26</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Korinther11:23-26">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">23</span>Denn ich habe von dem Herrn empfangen, was ich auch euch überliefert habe, nämlich dass der Herr Jesus in der Nacht, als er verraten wurde, Brot nahm,</p>
+  <p class="verse-line"><span class="vn">24</span>und dankte, es brach und sprach: Nehmt, esst! Das ist mein Leib, der für euch gebrochen wird; dies tut zu meinem Gedächtnis!</p>
+  <p class="verse-line"><span class="vn">25</span>Desgleichen auch den Kelch, nach dem Mahl, indem er sprach: Dieser Kelch ist der neue Bund in meinem Blut; dies tut, sooft ihr ihn trinkt, zu meinem Gedächtnis!</p>
+  <p class="verse-line"><span class="vn">26</span>Denn sooft ihr dieses Brot esst und diesen Kelch trinkt, verkündigt ihr den Tod des Herrn, bis er kommt.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 2,42">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte2:42">Apostelgeschichte 2,42</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte2:42">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">42</span>Und sie blieben beständig in der Lehre der Apostel und in der Gemeinschaft und im Brotbrechen und in den Gebeten.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Matthäus 28,18–20">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Matthäus28:18-20">Matthäus 28,18–20</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Matthäus28:18-20">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">18</span>Und Jesus trat herzu, redete mit ihnen und sprach: Mir ist gegeben alle Macht im Himmel und auf Erden.</p>
+  <p class="verse-line"><span class="vn">19</span>So geht nun hin und macht zu Jüngern alle Völker, und tauft sie auf den Namen des Vaters und des Sohnes und des Heiligen Geistes</p>
+  <p class="verse-line"><span class="vn">20</span>und lehrt sie alles halten, was ich euch befohlen habe. Und siehe, ich bin bei euch alle Tage bis an das Ende der Weltzeit! Amen.</p>
+</blockquote>
+</div></div>
+  </section>
+
+  <section id="s6" aria-labelledby="h-s6">
+    <h2 id="h-s6">6. Berufung und Erwählung in Christus</h2>
+    <div class="block"><div class="text"><p>
+      Gott will, dass alle Menschen gerettet werden, und lädt durch die allgemeine
+      Berufung des Evangeliums alle Menschen aufrichtig ein, zu ihm zu kommen
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus22:14">Matthäus 22,14</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Timotheus2:4">1. Timotheus 2,4</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/2.Petrus3:9">2. Petrus 3,9</a>).
+      Christus selbst ist der Auserwählte und Geliebte Gottes
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Jesaja42:1">Jesaja 42,1</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Petrus2:4">1. Petrus 2,4</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:6">Epheser 1,6</a>).
+      Diejenigen, die diesem Ruf nach Gottes Vorherwissen freiwillig im Glauben
+      folgen, sind die wirksam Berufenen und erhalten „in ihm“ Anteil an seiner
+      Erwählung
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:4">Epheser 1,4</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Römer8:28-30">Römer 8,28–30</a>).
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Matthäus 22,14">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Matthäus22:14">Matthäus 22,14</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Matthäus22:14">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">14</span>Denn viele sind berufen, aber wenige sind auserwählt!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Timotheus 2,4">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Timotheus2:4">1. Timotheus 2,4</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Timotheus2:4">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">4</span>welcher will, dass alle Menschen gerettet werden und zur Erkenntnis der Wahrheit kommen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 2. Petrus 3,9">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Petrus3:9">2. Petrus 3,9</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Petrus3:9">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">9</span>Der Herr zögert nicht die Verheißung hinaus, wie etliche es für ein Hinauszögern halten, sondern er ist langmütig gegen uns, weil er nicht will, dass jemand verlorengehe, sondern dass jedermann Raum zur Buße habe.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Jesaja 42,1">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Jesaja42:1">Jesaja 42,1</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Jesaja42:1">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Siehe, das ist mein Knecht, den ich erhalte, mein Auserwählter, an dem meine Seele Wohlgefallen hat. Ich habe meinen Geist auf ihn gelegt; er wird das Recht zu den Heiden hinaustragen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Petrus 2,4">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Petrus2:4">1. Petrus 2,4</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Petrus2:4">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">4</span>Da ihr zu ihm gekommen seid, zu dem lebendigen Stein, der von den Menschen zwar verworfen, bei Gott aber auserwählt und kostbar ist,</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 1,6">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser1:6">Epheser 1,6</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser1:6">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">6</span>zum Lob der Herrlichkeit seiner Gnade, mit der er uns begnadigt hat in dem Geliebten.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Epheser 1,4">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Epheser1:4">Epheser 1,4</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Epheser1:4">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">4</span>wie er uns in ihm auserwählt hat vor Grundlegung der Welt, damit wir heilig und tadellos vor ihm seien in Liebe.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 8,28–30">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer8:28-30">Römer 8,28–30</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer8:28-30">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">28</span>Wir wissen aber, dass denen, die Gott lieben, alle Dinge zum Besten dienen, denen, die nach dem Vorsatz berufen sind.</p>
+  <p class="verse-line"><span class="vn">29</span>Denn die er zuvor ersehen hat, die hat er auch vorherbestimmt, dem Ebenbild seines Sohnes gleichgestaltet zu werden, damit er der Erstgeborene sei unter vielen Brüdern.</p>
+  <p class="verse-line"><span class="vn">30</span>Die er aber vorherbestimmt hat, die hat er auch berufen, die er aber berufen hat, die hat er auch gerechtfertigt, die er aber gerechtfertigt hat, die hat er auch verherrlicht.</p>
+</blockquote>
+</div></div>
+  </section>
+
+  <section id="s7" aria-labelledby="h-s7">
+    <h2 id="h-s7">7. Gottes gerechtes Gericht und der Raum seiner Barmherzigkeit</h2>
+    <ul>
+      <li><div class="block"><div class="text">
+        <strong>Eigene Verantwortung der Verlorenen:</strong>
+        Alle Menschen werden mit einer sündigen Natur geboren und sind in
+        Gedanken, Worten und Werken Sünder
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer5">Römer 5,12.19</a>).
+        Jeder urteilsfähige Mensch, der verloren geht, verschuldet die ewige
+        Verdammnis durch seine eigene Sünde und die Ablehnung des ihm gegebenen
+        Lichts selbst
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus25:46">Matthäus 25,46</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/2.Thessalonicher1:9">2. Thessalonicher 1,9</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung20:15">Offenbarung 20,15</a>).
+        Wer das Evangelium nie gehört hat, wird gerecht nach dem ihm gegebenen
+        Maßstab gerichtet, und niemand wird ohne Schuld verurteilt
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer1:20">Römer 1,20</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Römer2:12-16">Römer 2,12–16</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Römer 5,12.19">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer5">Römer 5,12.19</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer5">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">12</span>Darum, gleichwie durch einen Menschen die Sünde in die Welt gekommen ist und durch die Sünde der Tod, und so der Tod zu allen Menschen hingelangt ist, weil sie alle gesündigt haben</p>
+  <p class="verse-line"><span class="vn">19</span>Denn gleichwie durch den Ungehorsam des einen Menschen die Vielen zu Sündern gemacht worden sind, so werden auch durch den Gehorsam des Einen die Vielen zu Gerechten gemacht.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Matthäus 25,46">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Matthäus25:46">Matthäus 25,46</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Matthäus25:46">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">46</span>Und sie werden in die ewige Strafe hingehen, die Gerechten aber in das ewige Leben.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 2. Thessalonicher 1,9">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Thessalonicher1:9">2. Thessalonicher 1,9</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Thessalonicher1:9">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">9</span>Diese werden Strafe erleiden, ewiges Verderben, vom Angesicht des Herrn und von der Herrlichkeit seiner Kraft,</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Offenbarung 20,15">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Offenbarung20:15">Offenbarung 20,15</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Offenbarung20:15">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">15</span>Und wenn jemand nicht im Buch des Lebens eingeschrieben gefunden wurde, so wurde er in den Feuersee geworfen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 1,20">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer1:20">Römer 1,20</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer1:20">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">20</span>denn sein unsichtbares Wesen, nämlich seine ewige Kraft und Gottheit, wird seit Erschaffung der Welt an den Werken durch Nachdenken wahrgenommen, sodass sie keine Entschuldigung haben.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 2,12–16">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer2:12-16">Römer 2,12–16</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer2:12-16">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">12</span>alle nämlich, die ohne Gesetz gesündigt haben, werden auch ohne Gesetz verlorengehen; und alle, die unter dem Gesetz gesündigt haben, werden durch das Gesetz verurteilt werden</p>
+  <p class="verse-line"><span class="vn">13</span>— denn vor Gott sind nicht die gerecht, welche das Gesetz hören, sondern die, welche das Gesetz befolgen, sollen gerechtfertigt werden.</p>
+  <p class="verse-line"><span class="vn">14</span>Wenn nämlich Heiden, die das Gesetz nicht haben, doch von Natur aus tun, was das Gesetz verlangt, so sind sie, die das Gesetz nicht haben, sich selbst ein Gesetz,</p>
+  <p class="verse-line"><span class="vn">15</span>da sie ja beweisen, dass das Werk des Gesetzes in ihre Herzen geschrieben ist, was auch ihr Gewissen bezeugt, dazu ihre Überlegungen, die sich untereinander verklagen oder auch entschuldigen —</p>
+  <p class="verse-line"><span class="vn">16</span>an dem Tag, da Gott das Verborgene der Menschen durch Jesus Christus richten wird nach meinem Evangelium.</p>
+</blockquote>
+</div></div></li>
+      <li><div class="block"><div class="text">
+        <strong>Gläubige vor und unter dem Alten Bund:</strong>
+        Zugleich bekennen wir, dass Gott den Menschen in den verschiedenen Epochen
+        der Heilsgeschichte – schon vor dem Gesetz unter den Maßstäben der
+        Unschuld, des Gewissens, menschlicher Verantwortung und der Verheißung an
+        die Erzväter
+        (<a class="verse" href="https://www.bibleserver.com/SLT/1.Mose3:15">1. Mose 3,15</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/1.Mose4:4-7">1. Mose 4,4–7</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/1.Mose9:5-6">1. Mose 9,5–6</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/1.Mose12:1-3">1. Mose 12,1–3</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Römer2:14-15">Römer 2,14–15</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Römer5:13-14">Römer 5,13–14</a>)
+        sowie später unter dem Alten Bund des mosaischen Gesetzes
+        (<a class="verse" href="https://www.bibleserver.com/SLT/2.Mose19:5-6">2. Mose 19,5–6</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/3.Mose18:5">3. Mose 18,5</a>)
+        – begegnet ist und alle Gläubigen jener Zeiten durch den vorausblickenden
+        Glauben an Gott und sein verheißenes Erlösungswerk gerettet wurden
+        (<a class="verse" href="https://www.bibleserver.com/SLT/1.Mose15:6">1. Mose 15,6</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Römer4:3">Römer 4,3</a>;
+        Hebräer 11,<a class="verse" href="https://www.bibleserver.com/SLT/Hebräer11:4-13">4–13</a>.<a class="verse" href="https://www.bibleserver.com/SLT/Hebräer11:39-40">39–40</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Daniel12:2-3">Daniel 12,2–3</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext 1. Mose 3,15">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Mose3:15">1. Mose 3,15</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Mose3:15">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">15</span>Und ich will Feindschaft setzen zwischen dir und der Frau, zwischen deinem Samen und ihrem Samen: Er wird dir den Kopf zertreten, und du wirst ihn in die Ferse stechen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Mose 4,4–7">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Mose4:4-7">1. Mose 4,4–7</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Mose4:4-7">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">4</span>Und auch Abel brachte [ein Opfer] dar von den Erstlingen seiner Schafe und von ihrem Fett. Und der HERR sah Abel und sein Opfer an;</p>
+  <p class="verse-line"><span class="vn">5</span>aber Kain und sein Opfer sah er nicht an. Da wurde Kain sehr wütend, und sein Angesicht senkte sich.</p>
+  <p class="verse-line"><span class="vn">6</span>Und der HERR sprach zu Kain: Warum bist du so wütend, und warum senkt sich dein Angesicht?</p>
+  <p class="verse-line"><span class="vn">7</span>Ist es nicht so: Wenn du Gutes tust, so darfst du dein Haupt erheben? Wenn du aber nicht Gutes tust, so lauert die Sünde vor der Tür, und ihr Verlangen ist auf dich gerichtet; du aber sollst über sie herrschen!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Mose 9,5–6">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Mose9:5-6">1. Mose 9,5–6</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Mose9:5-6">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>Jedoch euer eigenes Blut will ich fordern, von der Hand aller Tiere will ich es fordern und von der Hand des Menschen, von der Hand seines Bruders will ich das Leben des Menschen fordern.</p>
+  <p class="verse-line"><span class="vn">6</span>Wer Menschenblut vergießt, dessen Blut soll auch durch Menschen vergossen werden; denn im Bild Gottes hat Er den Menschen gemacht.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Mose 12,1–3">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Mose12:1-3">1. Mose 12,1–3</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Mose12:1-3">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Der HERR aber hatte zu Abram gesprochen: Geh hinaus aus deinem Land und aus deiner Verwandtschaft und aus dem Haus deines Vaters in das Land, das ich dir zeigen werde!</p>
+  <p class="verse-line"><span class="vn">2</span>Und ich will dich zu einem großen Volk machen und dich segnen und deinen Namen groß machen, und du sollst ein Segen sein.</p>
+  <p class="verse-line"><span class="vn">3</span>Ich will segnen, die dich segnen, und verfluchen, die dich verfluchen; und in dir sollen gesegnet werden alle Geschlechter auf der Erde!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 2,14–15">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer2:14-15">Römer 2,14–15</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer2:14-15">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">14</span>Wenn nämlich Heiden, die das Gesetz nicht haben, doch von Natur aus tun, was das Gesetz verlangt, so sind sie, die das Gesetz nicht haben, sich selbst ein Gesetz,</p>
+  <p class="verse-line"><span class="vn">15</span>da sie ja beweisen, dass das Werk des Gesetzes in ihre Herzen geschrieben ist, was auch ihr Gewissen bezeugt, dazu ihre Überlegungen, die sich untereinander verklagen oder auch entschuldigen —</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 5,13–14">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer5:13-14">Römer 5,13–14</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer5:13-14">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">13</span>(denn schon vor dem Gesetz war die Sünde in der Welt; wo aber kein Gesetz ist, da wird die Sünde nicht in Rechnung gestellt.</p>
+  <p class="verse-line"><span class="vn">14</span>Dennoch herrschte der Tod von Adam bis Mose auch über die, welche nicht mit einer gleichartigen Übertretung gesündigt hatten wie Adam, der ein Vorbild dessen ist, der kommen sollte.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 2. Mose 19,5–6">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Mose19:5-6">2. Mose 19,5–6</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Mose19:5-6">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>Wenn ihr nun wirklich meiner Stimme Gehör schenken und gehorchen werdet und meinen Bund bewahrt, so sollt ihr vor allen Völkern mein besonderes Eigentum sein; denn die ganze Erde gehört mir,</p>
+  <p class="verse-line"><span class="vn">6</span>ihr aber sollt mir ein Königreich von Priestern und ein heiliges Volk sein! Das sind die Worte, die du den Kindern Israels sagen sollst.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 3. Mose 18,5">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/3.Mose18:5">3. Mose 18,5</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/3.Mose18:5">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">5</span>Darum sollt ihr meine Satzungen und meine Rechtsbestimmungen halten, denn der Mensch, der sie tut, wird durch sie leben. Ich bin der HERR!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Mose 15,6">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Mose15:6">1. Mose 15,6</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Mose15:6">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">6</span>Und [Abram] glaubte dem HERRN, und das rechnete Er ihm als Gerechtigkeit an.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Römer 4,3">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Römer4:3">Römer 4,3</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Römer4:3">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">3</span>Denn was sagt die Schrift? »Abraham aber glaubte Gott, und das wurde ihm als Gerechtigkeit angerechnet«.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Hebräer 11,4–13">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Hebräer11:4-13">Hebräer 11,4–13</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Hebräer11:4-13">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">4</span>Durch Glauben brachte Abel Gott ein besseres Opfer dar als Kain; durch ihn erhielt er das Zeugnis, dass er gerecht sei, indem Gott über seine Gaben Zeugnis ablegte, und durch ihn redet er noch, obwohl er gestorben ist.</p>
+  <p class="verse-line"><span class="vn">5</span>Durch Glauben wurde Henoch entrückt, sodass er den Tod nicht sah, und er wurde nicht mehr gefunden, weil Gott ihn entrückt hatte; denn vor seiner Entrückung wurde ihm das Zeugnis gegeben, dass er Gott wohlgefallen hatte.</p>
+  <p class="verse-line"><span class="vn">6</span>Ohne Glauben aber ist es unmöglich, ihm wohlzugefallen; denn wer zu Gott kommt, muss glauben, dass er ist und dass er die belohnen wird, welche ihn suchen.</p>
+  <p class="verse-line"><span class="vn">7</span>Durch Glauben baute Noah, als er eine göttliche Weisung empfangen hatte über die Dinge, die man noch nicht sah, von Gottesfurcht bewegt eine Arche zur Rettung seines Hauses; durch ihn verurteilte er die Welt und wurde ein Erbe der Gerechtigkeit aufgrund des Glaubens.</p>
+  <p class="verse-line"><span class="vn">8</span>Durch Glauben gehorchte Abraham, als er berufen wurde, nach dem Ort auszuziehen, den er als Erbteil empfangen sollte; und er zog aus, ohne zu wissen, wohin er kommen werde.</p>
+  <p class="verse-line"><span class="vn">9</span>Durch Glauben hielt er sich in dem Land der Verheißung auf wie in einem fremden, und wohnte in Zelten mit Isaak und Jakob, den Miterben derselben Verheißung;</p>
+  <p class="verse-line"><span class="vn">10</span>denn er wartete auf die Stadt, welche die Grundfesten hat, deren Baumeister und Schöpfer Gott ist.</p>
+  <p class="verse-line"><span class="vn">11</span>Durch Glauben erhielt auch Sarah selbst die Kraft, schwanger zu werden, und sie gebar, obwohl sie über das geeignete Alter hinaus war, weil sie den für treu achtete, der es verheißen hatte.</p>
+  <p class="verse-line"><span class="vn">12</span>Darum sind auch von einem Einzigen, der doch erstorben war, Nachkommen hervorgebracht worden, so zahlreich wie die Sterne des Himmels und wie der Sand am Ufer des Meeres, der nicht zu zählen ist.</p>
+  <p class="verse-line"><span class="vn">13</span>Diese alle sind im Glauben gestorben, ohne das Verheißene empfangen zu haben, sondern sie haben es nur von ferne gesehen und waren davon überzeugt, und haben es willkommen geheißen und bekannt, dass sie Gäste ohne Bürgerrecht und Fremdlinge sind auf Erden;</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Hebräer 11,39–40">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Hebräer11:39-40">Hebräer 11,39–40</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Hebräer11:39-40">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">39</span>Und diese alle, obgleich sie durch den Glauben ein gutes Zeugnis empfingen, haben das Verheißene nicht erlangt,</p>
+  <p class="verse-line"><span class="vn">40</span>weil Gott für uns etwas Besseres vorgesehen hat, damit sie nicht ohne uns vollendet würden.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Daniel 12,2–3">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Daniel12:2-3">Daniel 12,2–3</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Daniel12:2-3">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">2</span>Und viele von denen, die im Staub der Erde schlafen, werden aufwachen; die einen zum ewigen Leben, die anderen zur ewigen Schmach und Schande.</p>
+  <p class="verse-line"><span class="vn">3</span>Und die Verständigen werden leuchten wie der Glanz der Himmelsausdehnung, und die, welche die Vielen zur Gerechtigkeit weisen, wie die Sterne immer und ewiglich.</p>
+</blockquote>
+</div></div></li>
+      <li><div class="block"><div class="text">
+        <strong>Kinder und Menschen mit geistiger Beeinträchtigung:</strong>
+        Ebenso vertrauen wir darauf, dass kleine Kinder (Babys) sowie Menschen
+        mit geistiger Beeinträchtigung, die nicht zu einer eigenen Entscheidung
+        fähig sind, durch Gottes Gnade auf der Grundlage des Opfers Christi
+        errettet werden können
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus19:14">Matthäus 19,14</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/Matthäus18:10">Matthäus 18,10</a>;
+        <a class="verse" href="https://www.bibleserver.com/SLT/2.Samuel12:23">2. Samuel 12,23</a>).
+      </div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Matthäus 19,14">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Matthäus19:14">Matthäus 19,14</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Matthäus19:14">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">14</span>Aber Jesus sprach: Lasst die Kinder und wehrt ihnen nicht, zu mir zu kommen; denn solcher ist das Reich der Himmel!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Matthäus 18,10">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Matthäus18:10">Matthäus 18,10</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Matthäus18:10">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">10</span>Seht zu, dass ihr keinen dieser Kleinen verachtet! Denn ich sage euch: Ihre Engel im Himmel schauen allezeit das Angesicht meines Vaters im Himmel.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 2. Samuel 12,23">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Samuel12:23">2. Samuel 12,23</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Samuel12:23">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">23</span>Nun aber, da es tot ist, was soll ich fasten? Kann ich es wieder zurückholen? Ich werde wohl zu ihm gehen, es wird aber nicht wieder zu mir zurückkehren!</p>
+</blockquote>
+</div></div></li>
+    </ul>
+  </section>
+
+  <section id="s8" aria-labelledby="h-s8">
+    <h2 id="h-s8">8. Die Wiederkunft Jesu Christi, das Tausendjährige Reich und die Vollendung</h2>
+    <div class="block"><div class="text"><p>
+      Wir erwarten die persönliche, sichtbare Wiederkunft unseres Herrn Jesus
+      Christus in Macht und Herrlichkeit zur Auferweckung der Entschlafenen und
+      zur Verwandlung der lebenden Gläubigen
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte1:11">Apostelgeschichte 1,11</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther15:51-52">1. Korinther 15,51–52</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Thessalonicher4:16-17">1. Thessalonicher 4,16–17</a>).
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 1,11">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Apostelgeschichte1:11">Apostelgeschichte 1,11</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Apostelgeschichte1:11">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">11</span>die sprachen: Ihr Männer von Galiläa, was steht ihr hier und seht zum Himmel? Dieser Jesus, der von euch weg in den Himmel aufgenommen worden ist, wird in derselben Weise wiederkommen, wie ihr ihn habt in den Himmel auffahren sehen!</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Korinther 15,51–52">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Korinther15:51-52">1. Korinther 15,51–52</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Korinther15:51-52">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">51</span>Siehe, ich sage euch ein Geheimnis: Wir werden zwar nicht alle entschlafen, wir werden aber alle verwandelt werden,</p>
+  <p class="verse-line"><span class="vn">52</span>plötzlich, in einem Augenblick, zur Zeit der letzten Posaune; denn die Posaune wird erschallen, und die Toten werden auferweckt werden unverweslich, und wir werden verwandelt werden.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext 1. Thessalonicher 4,16–17">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/1.Thessalonicher4:16-17">1. Thessalonicher 4,16–17</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/1.Thessalonicher4:16-17">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">16</span>denn der Herr selbst wird, wenn der Befehl ergeht und die Stimme des Erzengels und die Posaune Gottes erschallt, vom Himmel herabkommen, und die Toten in Christus werden zuerst auferstehen.</p>
+  <p class="verse-line"><span class="vn">17</span>Danach werden wir, die wir leben und übrig bleiben, zusammen mit ihnen entrückt werden in Wolken, zur Begegnung mit dem Herrn, in die Luft, und so werden wir bei dem Herrn sein allezeit.</p>
+</blockquote>
+</div></div>
+    <div class="block"><div class="text"><p>
+      Nach seiner Wiederkunft wird Christus den Satan binden und sein
+      Tausendjähriges Friedensreich auf dieser Erde aufrichten, in dem er mit den
+      Seinen sichtbar und gerecht regiert
+      (<a class="verse" href="https://www.bibleserver.com/SLT/Jesaja2:2-4">Jesaja 2,2–4</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung19:11-16">Offenbarung 19,11–16</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung20:1-6">Offenbarung 20,1–6</a>).
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext Jesaja 2,2–4">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Jesaja2:2-4">Jesaja 2,2–4</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Jesaja2:2-4">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">2</span>Ja, es wird geschehen am Ende der Tage, da wird der Berg des Hauses des HERRN fest gegründet stehen an der Spitze der Berge, und er wird erhaben sein über alle Höhen, und alle Heiden werden zu ihm strömen.</p>
+  <p class="verse-line"><span class="vn">3</span>Und viele Völker werden hingehen und sagen: »Kommt, lasst uns hinaufziehen zum Berg des HERRN, zum Haus des Gottes Jakobs, damit er uns belehre über seine Wege und wir auf seinen Pfaden wandeln!« Denn von Zion wird das Gesetz ausgehen und das Wort des HERRN von Jerusalem.</p>
+  <p class="verse-line"><span class="vn">4</span>Und er wird Recht sprechen zwischen den Heiden und viele Völker zurechtweisen, sodass sie ihre Schwerter zu Pflugscharen schmieden werden und ihre Speere zu Rebmessern; kein Volk wird gegen das andere das Schwert erheben, und sie werden den Krieg nicht mehr erlernen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Offenbarung 19,11–16">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Offenbarung19:11-16">Offenbarung 19,11–16</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Offenbarung19:11-16">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">11</span>Und ich sah den Himmel geöffnet, und siehe, ein weißes Pferd, und der darauf saß, heißt »Der Treue und der Wahrhaftige«; und in Gerechtigkeit richtet und kämpft er.</p>
+  <p class="verse-line"><span class="vn">12</span>Seine Augen aber sind wie eine Feuerflamme, und auf seinem Haupt sind viele Kronen, und er trägt einen Namen geschrieben, den niemand kennt als nur er selbst.</p>
+  <p class="verse-line"><span class="vn">13</span>Und er ist bekleidet mit einem Gewand, das in Blut getaucht ist, und sein Name heißt: »Das Wort Gottes«.</p>
+  <p class="verse-line"><span class="vn">14</span>Und die Heere im Himmel folgten ihm nach auf weißen Pferden, und sie waren bekleidet mit weißer und reiner Leinwand.</p>
+  <p class="verse-line"><span class="vn">15</span>Und aus seinem Mund geht ein scharfes Schwert hervor, damit er die Heidenvölker mit ihm schlage, und er wird sie mit eisernem Stab weiden; und er tritt die Weinkelter des Grimmes und des Zornes Gottes, des Allmächtigen.</p>
+  <p class="verse-line"><span class="vn">16</span>Und er trägt an seinem Gewand und an seiner Hüfte den Namen geschrieben: »König der Könige und Herr der Herren«.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Offenbarung 20,1–6">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Offenbarung20:1-6">Offenbarung 20,1–6</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Offenbarung20:1-6">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Und ich sah einen Engel aus dem Himmel herabsteigen, der hatte den Schlüssel des Abgrundes und eine große Kette in seiner Hand.</p>
+  <p class="verse-line"><span class="vn">2</span>Und er ergriff den Drachen, die alte Schlange, die der Teufel und der Satan ist, und band ihn für 1 000 Jahre</p>
+  <p class="verse-line"><span class="vn">3</span>und warf ihn in den Abgrund und schloss ihn ein und versiegelte über ihm, damit er die Völker nicht mehr verführen kann, bis die 1 000 Jahre vollendet sind. Und nach diesen muss er für kurze Zeit losgelassen werden.</p>
+  <p class="verse-line"><span class="vn">4</span>Und ich sah Throne, und sie setzten sich darauf, und das Gericht wurde ihnen übergeben; und [ich sah] die Seelen derer, die enthauptet worden waren um des Zeugnisses Jesu und um des Wortes Gottes willen, und die das Tier nicht angebetet hatten, noch sein Bild, und das Malzeichen weder auf ihre Stirn noch auf ihre Hand angenommen hatten; und sie wurden lebendig und regierten die 1 000 Jahre mit Christus.</p>
+  <p class="verse-line"><span class="vn">5</span>Die Übrigen der Toten aber wurden nicht wieder lebendig, bis die 1 000 Jahre vollendet waren. Dies ist die erste Auferstehung.</p>
+  <p class="verse-line"><span class="vn">6</span>Glückselig und heilig ist, wer Anteil hat an der ersten Auferstehung! Über diese hat der zweite Tod keine Macht, sondern sie werden Priester Gottes und des Christus sein und mit ihm regieren 1 000 Jahre.</p>
+</blockquote>
+</div></div>
+    <div class="block"><div class="text"><p>
+      Nach dem endgültigen Gericht vor dem Großen Weißen Thron wird Gott einen
+      neuen Himmel und eine neue Erde schaffen, in denen Gerechtigkeit wohnt und
+      Gott für immer bei den Menschen sein wird
+      (<a class="verse" href="https://www.bibleserver.com/SLT/2.Petrus3:13">2. Petrus 3,13</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung20:11-15">Offenbarung 20,11–15</a>;
+      <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung21:1-5">Offenbarung 21,1–5</a>).
+    </p></div><div class="verse-col">
+<blockquote class="scripture" aria-label="Bibeltext 2. Petrus 3,13">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/2.Petrus3:13">2. Petrus 3,13</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/2.Petrus3:13">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">13</span>Wir erwarten aber nach seiner Verheißung neue Himmel und eine neue Erde, in denen Gerechtigkeit wohnt.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Offenbarung 20,11–15">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Offenbarung20:11-15">Offenbarung 20,11–15</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Offenbarung20:11-15">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">11</span>Und ich sah einen großen weißen Thron und den, der darauf saß; vor seinem Angesicht flohen die Erde und der Himmel, und es wurde kein Platz für sie gefunden.</p>
+  <p class="verse-line"><span class="vn">12</span>Und ich sah die Toten, Kleine und Große, vor Gott stehen, und es wurden Bücher geöffnet, und ein anderes Buch wurde geöffnet, das ist das Buch des Lebens; und die Toten wurden gerichtet gemäß ihren Werken, entsprechend dem, was in den Büchern geschrieben stand.</p>
+  <p class="verse-line"><span class="vn">13</span>Und das Meer gab die Toten heraus, die in ihm waren, und der Tod und das Totenreich gaben die Toten heraus, die in ihnen waren; und sie wurden gerichtet, ein jeder nach seinen Werken.</p>
+  <p class="verse-line"><span class="vn">14</span>Und der Tod und das Totenreich wurden in den Feuersee geworfen. Das ist der zweite Tod.</p>
+  <p class="verse-line"><span class="vn">15</span>Und wenn jemand nicht im Buch des Lebens eingeschrieben gefunden wurde, so wurde er in den Feuersee geworfen.</p>
+</blockquote>
+<blockquote class="scripture" aria-label="Bibeltext Offenbarung 21,1–5">
+  <p class="passage-ref"><a class="passage" href="https://www.bibleserver.com/SLT/Offenbarung21:1-5">Offenbarung 21,1–5</a> <span class="sl">Schlachter 2000 · <a href="https://www.bibleserver.com/SLT/Offenbarung21:1-5">Kontext lesen</a></span></p>
+  <p class="verse-line"><span class="vn">1</span>Und ich sah einen neuen Himmel und eine neue Erde; denn der erste Himmel und die erste Erde waren vergangen, und das Meer gibt es nicht mehr.</p>
+  <p class="verse-line"><span class="vn">2</span>Und ich, Johannes, sah die heilige Stadt, das neue Jerusalem, von Gott aus dem Himmel herabsteigen, zubereitet wie eine für ihren Mann geschmückte Braut.</p>
+  <p class="verse-line"><span class="vn">3</span>Und ich hörte eine laute Stimme aus dem Himmel sagen: Siehe, das Zelt Gottes bei den Menschen! Und er wird bei ihnen wohnen; und sie werden seine Völker sein, und Gott selbst wird bei ihnen sein, ihr Gott.</p>
+  <p class="verse-line"><span class="vn">4</span>Und Gott wird abwischen alle Tränen von ihren Augen, und der Tod wird nicht mehr sein, weder Leid noch Geschrei noch Schmerz wird mehr sein; denn das Erste ist vergangen.</p>
+  <p class="verse-line"><span class="vn">5</span>Und der auf dem Thron saß, sprach: Siehe, ich mache alles neu! Und er sprach zu mir: Schreibe; denn diese Worte sind wahrhaftig und gewiss!</p>
+</blockquote>
+</div></div>
+  </section>
+
+  <section id="verlauf" aria-labelledby="h-verlauf">
+    <h2 id="h-verlauf">Änderungen &amp; Versionsverlauf</h2>
+    <p>
+      Jede überarbeitete Fassung des Textes wird als Revision gespeichert und
+      kann verglichen werden. Der Vergleich zeigt Wort-für-Wort, was ergänzt
+      (grün, unterstrichen) und was entfernt (rot, durchgestrichen) wurde –
+      ergänzt durch eine Legende, damit die Anzeige nicht allein von Farben
+      abhängt.
+    </p>
+    <ul class="revision-list">
+      <li>
+        <span class="rev-tag">Revision 2 · 12.12.2026</span>
+        <strong>aktuell</strong> – Abschnitt 1 erweitert (Gottes ewige Liebe),
+        Abschnitt 4 strafft („Versiegelung &amp; Heilsgewissheit“), neuer
+        Abschnitt 5 „Die Gemeinde Jesu Christi“, neuer Abschnitt 6 „Berufung und
+        Erwählung in Christus“, Abschnitt 7 heilsgeschichtlich erweitert
+        (Epochen vor und unter dem Alten Bund).
+        <a href="glaubensgrundlagen-diff.html">Änderungen zu Revision 1 ansehen</a>
+        · Quelldatei: <a href="docs/revisions/rev2.md">rev2.md</a>
+      </li>
+      <li>
+        <span class="rev-tag">Revision 1 · 12.12.2026</span>
+        erste Fassung mit 7 Abschnitten.
+        Quelldatei: <a href="docs/revisions/rev1.md">rev1.md</a>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    <strong>Bibelstellen:</strong> ERF Bibleserver, Übersetzung Schlachter 2000
+    (SLT) – © Genfer Bibelgesellschaft, wiedergegeben mit freundlicher Genehmigung.
+    <a href="https://www.bibleserver.com/bible/SLT">Zur Übersetzung auf bibleserver.com</a>
+  </p>
+  <p>
+    <strong>Barrierefreiheit:</strong> Klare Überschriftenstruktur und
+    Sprungmarke für die Tastatur, Text links / Bibeltexte rechts pro Abschnitt,
+    hoher Farbkontrast (auch im Dunkelmodus und bei „erhöhter Kontrast“-
+    Einstellung des Systems), 18&nbsp;px Grundschrift mit Zoom bis 400&nbsp;%
+    ohne seitliches Scrollen, automatische Silbentrennung, respektiert „weniger
+    Bewegung“ und druckt Bibeltexte unter dem jeweiligen Text mit aus.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var KEY = 'glaubensgrundlagen.verses-hover';
+  var cb = document.getElementById('hover-verses');
+  if (!cb) return;
+  try {
+    if (localStorage.getItem(KEY) === '1') {
+      cb.checked = true;
+      document.body.classList.add('verses-hover');
+    }
+  } catch (e) { /* Speicher nicht verfügbar – Einstellung bleibt transient */ }
+  cb.addEventListener('change', function () {
+    document.body.classList.toggle('verses-hover', cb.checked);
+    try { localStorage.setItem(KEY, cb.checked ? '1' : '0'); } catch (e) {}
+  });
+})();
+</script>
+
+</body>
+</html>
