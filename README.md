@@ -1,51 +1,21 @@
 # Glaubensgrundlagen
 
-Barrierefreies HTML-Dokument mit 8 Abschnitten zur Versöhnung, Heil, Gericht und
-Vollendung – mit eingebetteten Bibeltexten (Schlachter 2000 / SLT) und
-Versionsverlauf.
+Eine persönliche Darstellung meines Glaubens. [Deutsch lesen](glaubensgrundlagen.html) · [Read in English](foundations-of-faith.html) · [Letzte Änderungen](glaubensgrundlagen-diff.html)
 
-## Dateien
+## Lesen und veröffentlichen
 
-| Datei | Inhalt |
-|---|---|
-| `glaubensgrundlagen.html` | Hauptseite: Text links, Bibeltexte rechts pro Block, Hover-Toggle, Versionsverlauf |
-| `glaubensgrundlagen-diff.html` | Wort-für-Wort-Vergleich Revision 1 → Revision 2 (grün/rot, mit Legende) |
-| `docs/revisions/rev1.md`, `rev2.md` | Quelltext jeder Fassung (Plain text, die Revision ist die Quelle der Wahrheit) |
-| `tools/` | Pipeline für künftige Revisionen (siehe unten) |
+Lokal öffnet man `index.html`. Die statischen Dateien im Projektstamm eignen sich für GitHub Pages. Als Veröffentlichungsquelle den gewünschten Branch und dessen Stammverzeichnis wählen. Die Adresse der deutschen Hauptseite und der bisherige Vergleichslink bleiben erhalten.
 
-## Barrierefreiheit
+Die deutsche Seite enthält die lokalen SLT-Bibeltexte. Die englische Übersetzung verwendet die NKJV über das [Bibelvers-Widget von Biblia](https://biblia.com/plugins/bibleverse). Dafür ist eine Internetverbindung erforderlich. Jede englische Zitation verlinkt zusätzlich direkt zur NKJV bei Bible Gateway. Die englische Übersetzung gibt den deutschen Text wieder. Für die Entwicklung der Glaubensaussagen ist der deutsche Revisionsverlauf maßgeblich.
 
-- Sprungmarke, semantische Überschriftenstruktur, `aria-label` je Bibeltextblock
-- WCAG-AA/AAA-Kontraste (hell/dunkel, `prefers-contrast: more`)
-- 18 px Grundschrift, Zoom bis 400 % ohne horizontales Scrollen, Silbentrennung
-- Hover-Popup: schaltet ab, ob eine Bibelstelle im Text beim Überfahren
-  (Desktop, oder per Tab-Fokus) ihren Bibeltext als Pop-up rendert; Choice
-  wird in `localStorage` gespeichert. Die rechte Spalte bleibt immer sichtbar,
-  Touch-Geräte nutzen sie direkt.
-- Druckansicht: Bibeltexte unter dem jeweiligen Text, Links als Fußnote
-- `prefers-reduced-motion` respektiert
+Bei eingeschalteter Vorschau erscheint die Stelle beim Überfahren oder beim Tastaturfokus. Andernfalls steht sie unter dem Absatz, auch innerhalb einer Aufzählung. Auf Touchgeräten ist die Absatzansicht voreingestellt. Der Browser merkt sich die Auswahl. Ohne JavaScript erscheint die Absatzansicht.
 
-## Neue Revision veröffentlichen (Pipeline)
+## Eine neue Fassung erstellen
 
-1. **Quelldatei ablegen:** neuen Text als `docs/revisions/revN.md` speichern
-   (Absätze durch Leerzeile trennen, Titelzeile `# Revision N …`).
-2. **Neue Verse holen:** fehlende Passagen in `tools/fetch_new_verses.py`
-   eintragen (URL → Label → Versnummern), ausführen → `versesN.json`.
-3. **Hauptseite neu aufbauen:** `glaubensgrundlagen.html` auf den reinen
-   Text-HTML-Zustand zurücksetzen (Zitationen als `<a class="verse">`, ohne
-   `.block`-Wrapper), dann `tools/insert_verses.py` ausführen – es wickelt jedes
-   zitierende Element in `.block` (Text links / Verse rechts) ein und fügt die
-   `<blockquote class="scripture">`-Blöcke ein. *(Nicht zweimal hintereinander
-   ausführen – es würde doppelt einfügen.)*
-4. **Diff-Seite neu erzeugen:** `tools/build_diff.py` (Vergleich der beiden
-   letzten `rev*.md`; Revisionsstand im `verlauf`-Abschnitt der Hauptseite und
-   im Diff-Titel aktualisieren).
-5. **Prüfen:** Tag-Bilanz (`<blockquote>`, `<div class="block">`, `<p>`,
-   `<li>` … open = close), Verse gegen bibleserver.com stichprobenartig
-   gegenlesen, im Browser und im Druck layout prüfen.
+1. Im Verzeichnis `docs/revisions/` eine neue deutsche Fassung als `revN.md` und ihre Übersetzung als `revN.en.md` ablegen. Alte Fassungen aufbewahren. Jede Datei beginnt mit einer Titelzeile. Abschnittsüberschriften beginnen mit einer Zahl und einem Punkt. Absätze durch Leerzeilen trennen, Listenpunkte mit `- ` einleiten.
+2. Bibelstellen in Klammern schreiben, durch Semikolon und Leerzeichen getrennt. Beispiele sind `(Johannes 17,24; 1. Johannes 4,8–10)` und `(John 17:24; 1 John 4:8–10)`. Neue deutsche Stellen im bestehenden JSON-Format als `data/versesN.json` ergänzen. Die vorhandenen Dateien zeigen das Format mit Stellenbezeichnung, URL, Versnummer und Text.
+3. Im Projektstamm `python tools/build_site.py` ausführen. Dazu genügt Python ab 3.9. Der Build erstellt beide Leseseiten, einen dauerhaft adressierbaren Vergleich für jedes aufeinanderfolgende Revisionspaar sowie die Vergleichsseite zur jüngsten Änderung.
+4. Texte, Quellen, Vergleiche und erzeugte HTML-Dateien gemeinsam einchecken. Vor der ersten öffentlichen Bereitstellung den Geltungsbereich der vorhandenen SLT-Wiedergabegenehmigung mit der Genfer Bibelgesellschaft klären.
 
-## Quellenhinweis
-
-Bibeltexte: ERF Bibleserver, Schlachter 2000 (SLT) – © Genfer Bibelgesellschaft.
-Einbindung mit freundlicher Genehmigung; für eine Weiterveröffentlichung im Web
-die Rechtelage mit der Genfer Bibelgesellschaft klären.
+Gestaltung und Interaktion liegen in `reader.css` und `reader.js`. Die ursprünglichen Abruf- und Einfügeskripte dokumentieren den Import des SLT-Bestands. Der aktuelle Build liest die Revisionsquellen und kann beliebig oft wiederholt werden.
+Datum und redaktionelle Kurzbeschreibung können pro Fassung in `docs/revisions/history.json` hinterlegt werden.

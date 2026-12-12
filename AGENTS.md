@@ -12,16 +12,10 @@ Five canonical triage roles, one label string each (`needs-triage`, `needs-info`
 
 ### Glaubensgrundlagen (deliverable + revision pipeline)
 
-`glaubensgrundlagen.html` is the main deliverable; `glaubensgrundlagen-diff.html`
-is the reader-facing rev1→rev2 comparison. Source texts live in
-`docs/revisions/revN.md` (plain text, one paragraph per blank line). When the
-underlying text is revised: add `revN.md`, fetch any new bible passages with
-`tools/fetch_new_verses.py`, reset the main HTML to plain-text state and re-run
-`tools/insert_verses.py` (it wraps citing elements in the text-left/verses-right
-`.block` grid and embeds SLT blockquotes — never run it twice in a row), then
-regenerate the diff with `tools/build_diff.py`. Steps are documented in
-`README.md`. Bible texts are SLT © Genfer Bibelgesellschaft (attribution in the
-footer).
+German and English sources live in `docs/revisions/revN.md` and
+`revN.en.md`. Run `python tools/build_site.py` to regenerate the readers and
+revision comparisons. Keep historic sources intact. See README.md for source
+format, Scripture attribution and publication details.
 
 ### Domain docs
 

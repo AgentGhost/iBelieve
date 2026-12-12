@@ -1,17 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Generate the reader-facing comparison page (rev1 → rev2) as a word-level diff."""
+"""Generate word-level comparisons of successive German revisions."""
 import html as htmllib
-import io
+from pathlib import Path
 import os
 import re
-import sys
+
 from difflib import SequenceMatcher
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REV1 = os.path.join(REPO, 'docs', 'revisions', 'rev1.md')
-REV2 = os.path.join(REPO, 'docs', 'revisions', 'rev2.md')
 OUT = os.path.join(REPO, 'glaubensgrundlagen-diff.html')
 
 TOKEN_RE = re.compile(r'\s+|\d+|[^\W\d_]+|[^\w]|\w', re.UNICODE)
@@ -45,8 +43,8 @@ def diff_inline(p1, p2):
     return ''.join(out)
 
 
-def build():
-    p1, p2 = load(REV1), load(REV2)
+def build(old, new, output):
+    p1, p2 = load(Path(REPO) / f'docs/revisions/rev{old}.md'), load(Path(REPO) / f'docs/revisions/rev{new}.md')
     sm = SequenceMatcher(None, p1, p2, autojunk=False)
     body, n_add, n_del, n_chg = [], 0, 0, 0
     esc = htmllib.escape
@@ -55,10 +53,10 @@ def build():
             for p in p2[j1:j2]:
                 body.append(f'<p class="d-para">{esc(p)}</p>')
         elif tag == 'delete':
-            n_del += 1
+            n_del += i2 - i1
             body.append('<del class="d-block">' + esc('\n\n'.join(p1[i1:i2])) + '</del>')
         elif tag == 'insert':
-            n_add += 1
+            n_add += j2 - j1
             body.append('<ins class="d-block">' + esc('\n\n'.join(p2[j1:j2])) + '</ins>')
         else:
             a, b = p1[i1:i2], p2[j1:j2]
@@ -66,21 +64,22 @@ def build():
                 n_chg += 1
                 body.append(f'<p class="d-para">{diff_inline(a[k], b[k])}</p>')
             if len(a) > len(b):
-                n_del += 1
+                n_del += len(a) - len(b)
                 body.append('<del class="d-block">' + esc('\n\n'.join(a[len(b):])) + '</del>')
             if len(b) > len(a):
-                n_add += 1
+                n_add += len(b) - len(a)
                 body.append('<ins class="d-block">' + esc('\n\n'.join(b[len(a):])) + '</ins>')
 
-    stats = (f'{n_add} Absatz/Äbsätze ergänzt, {n_del} entfernt, '
+    stats = (f'{n_add} Absätze ergänzt, {n_del} entfernt, '
              f'{n_chg} geändert, '
-             f'{sum(1 for tag, *_ in sm.get_opcodes() if tag == "equal")} unverändert')
+             f'{sum(i2-i1 for tag, i1, i2, _, _ in sm.get_opcodes() if tag == "equal")} unverändert')
 
-    page = TEMPLATE.replace('<!--STATS-->', stats).replace('<!--BODY-->', '\n'.join(body))
-    with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
+    page = (TEMPLATE.replace('{OLD}', str(old)).replace('{NEW}', str(new))
+            .replace('<!--STATS-->', stats).replace('<!--BODY-->', '\n'.join(body)))
+    with open(output, 'w', encoding='utf-8', newline='\n') as f:
         f.write(page)
-    print(f'wrote {OUT}')
-    print(f'paragraphs: rev1={len(p1)} rev2={len(p2)}; {stats}')
+    print(f'wrote {output}')
+    print(f'paragraphs: rev{old}={len(p1)} rev{new}={len(p2)}; {stats}')
 
 
 TEMPLATE = r'''<!DOCTYPE html>
@@ -88,9 +87,9 @@ TEMPLATE = r'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Wort-für-Wort-Vergleich der Revisionen 1 und 2 der Glaubensgrundlagen.">
+<meta name="description" content="Wort-für-Wort-Vergleich der Revisionen {OLD} und {NEW} der Glaubensgrundlagen.">
 <meta name="color-scheme" content="light dark">
-<title>Änderungen: Revision 1 → Revision 2 – Glaubensgrundlagen</title>
+<title>Änderungen: Revision {OLD} → Revision {NEW} – Glaubensgrundlagen</title>
 <style>
   :root {
     color-scheme: light;
@@ -175,19 +174,20 @@ TEMPLATE = r'''<!DOCTYPE html>
     @page { margin: 1.5cm; }
   }
 </style>
+<link rel="stylesheet" href="reader.css">
 </head>
 <body>
 
 <a class="skip-link" href="#inhalt">Direkt zum Inhalt springen</a>
 
 <header>
-  <h1>Änderungen: Revision 1 → Revision 2</h1>
+  <h1>Änderungen: Revision {OLD} → Revision {NEW}</h1>
   <p class="subtitle">Wort-für-Wort-Vergleich der Glaubensgrundlagen</p>
   <a class="back" href="glaubensgrundlagen.html">← Zurück zu den Glaubensgrundlagen</a>
   <p class="legend">
     <strong>Legende:</strong>
-    <span class="lg"><ins>ergänzter Text</ins></span> – neu in Revision 2 ·
-    <span class="lg"><del>entfernter Text</del></span> – nur in Revision 1 ·
+    <span class="lg"><ins>ergänzter Text</ins></span> – neu in Revision {NEW} ·
+    <span class="lg"><del>entfernter Text</del></span> – nur in Revision {OLD} ·
     unmarkierter Text ist unverändert. Absatzweise eingefügte bzw. entfernte
     Passagen sind als eigener Block hervorgehoben.
   </p>
@@ -201,8 +201,8 @@ TEMPLATE = r'''<!DOCTYPE html>
 <footer>
   <p>
     <strong>Revisionen:</strong> Der vollständige Text jeder Fassung liegt in
-    <a href="docs/revisions/rev1.md">docs/revisions/rev1.md</a> und
-    <a href="docs/revisions/rev2.md">docs/revisions/rev2.md</a>.
+    <a href="docs/revisions/rev{OLD}.md">docs/revisions/rev{OLD}.md</a> und
+    <a href="docs/revisions/rev{NEW}.md">docs/revisions/rev{NEW}.md</a>.
     Bibeltexte (Schlachter 2000) sind auf der
     <a href="glaubensgrundlagen.html">Hauptseite</a> eingebettet.
   </p>
@@ -213,4 +213,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 '''
 
 if __name__ == '__main__':
-    build()
+    revisions = sorted(int(p.stem[3:]) for p in (Path(REPO) / 'docs/revisions').glob('rev*.md') if p.stem[3:].isdigit())
+    for old, new in zip(revisions, revisions[1:]):
+        build(old, new, Path(REPO) / f'vergleich-{old}-{new}.html')
+    build(*revisions[-2:], OUT)
