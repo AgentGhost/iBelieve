@@ -18,8 +18,10 @@ Versionsverlauf.
 - Sprungmarke, semantische Überschriftenstruktur, `aria-label` je Bibeltextblock
 - WCAG-AA/AAA-Kontraste (hell/dunkel, `prefers-contrast: more`)
 - 18 px Grundschrift, Zoom bis 400 % ohne horizontales Scrollen, Silbentrennung
-- Hover-Toggle nur für Mausnutzer (speichert in `localStorage`); Touch-Geräte
-  zeigen Bibeltexte immer
+- Hover-Popup: schaltet ab, ob eine Bibelstelle im Text beim Überfahren
+  (Desktop, oder per Tab-Fokus) ihren Bibeltext als Pop-up rendert; Choice
+  wird in `localStorage` gespeichert. Die rechte Spalte bleibt immer sichtbar,
+  Touch-Geräte nutzen sie direkt.
 - Druckansicht: Bibeltexte unter dem jeweiligen Text, Links als Fußnote
 - `prefers-reduced-motion` respektiert
 

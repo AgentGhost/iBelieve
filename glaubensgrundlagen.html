@@ -137,7 +137,7 @@
     margin: 2rem 0;
     background: var(--surface);
   }
-  nav.toc h2 { font-size: 1.2rem; margin-bottom: 0.5rem; max-width: none; }
+  nav.toc h2 { font-size: 1.2rem; margin-bottom: 0.5rem; max-width: none; text-align: center; }
   nav.toc ol { margin: 0.25rem 0 0; padding-left: 1.4rem; }
   nav.toc li { margin-bottom: 0.45rem; }
 
@@ -158,7 +158,7 @@
   /* ---------- Block-Layout: Text links, Bibeltexte rechts ---------- */
   .block {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(12rem, 20rem);
+    grid-template-columns: minmax(0, 28rem) minmax(16rem, 1fr);
     gap: 0.5rem 1.75rem;
     align-items: start;
     margin: 1.1rem 0;
@@ -177,14 +177,31 @@
     .block { grid-template-columns: 1fr; }
   }
 
-  /* ---------- Hover-Modus: Bibeltexte nur bei Hover/Fokus ---------- */
-  body.verses-hover .verse-col { opacity: 0; }
-  body.verses-hover .block:hover .verse-col,
-  body.verses-hover .block:focus-within .verse-col { opacity: 1; }
-  /* Touch-Geräte kennen kein Hover – Bibeltexte bleiben dort immer sichtbar */
-  @media (hover: none) {
-    body.verses-hover .verse-col { opacity: 1; }
+  /* ---------- Popup: Bibeltext beim Überfahren der Zitation (Desktop) ---------- */
+  .verse-popup {
+    position: absolute;
+    z-index: 60;
+    max-width: min(30rem, calc(100vw - 2rem));
+    background: var(--surface);
+    color: var(--fg);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.3);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    pointer-events: none;   /* die Maus fährt hindurch, ohne es zu verdecken */
   }
+  .verse-popup[hidden] { display: none; }
+  .verse-popup blockquote.scripture {
+    background: transparent;
+    border-left: 4px solid var(--border);
+    border-radius: 0;
+    padding: 0 0 0 0.6rem;
+    font-size: 1rem;
+    margin: 0;
+  }
+  .verse-popup blockquote.scripture .passage-ref { margin-bottom: 0.35rem; }
 
   /* ---------- Bibelstellen-Links ---------- */
   a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 2px; }
@@ -271,9 +288,9 @@
   @media print {
     :root { --bg: #ffffff; --fg: #000000; --muted: #000000; --link: #000000; --link-visited: #000000; --border: #000000; --surface: #ffffff; }
     body { font-size: 12pt; padding: 0; }
-    .skip-link, .controls { display: none; }
+    .skip-link, .controls, .verse-popup { display: none; }
     .block { display: block; }
-    .verse-col { opacity: 1 !important; margin-top: 0.5rem; }
+    .verse-col { margin-top: 0.5rem; }
     h2 { page-break-after: avoid; }
     p, li { orphans: 3; widows: 3; }
     a.verse::after {
@@ -305,10 +322,12 @@
   </p>
   <div class="controls">
     <label class="toggle" for="hover-verses">
-      <input type="checkbox" id="hover-verses">
-      Bibeltexte nur bei Hover/Fokus einblenden
+      <input type="checkbox" id="hover-verses" checked>
+      Bibeltext als Popup beim Überfahren anzeigen
     </label>
-    <span class="note">Ihre Auswahl wird im Browser gespeichert. Auf Touch-Geräten bleiben Bibeltexte immer sichtbar.</span>
+    <span class="note">Auf dem Desktop erscheint der Bibeltext beim Überfahren einer
+      Bibelstelle im Text als Popup. Ihre Auswahl wird im Browser gespeichert;
+      die Bibeltexte bleiben zusätzlich rechts im Block sichtbar.</span>
   </div>
 </header>
 
@@ -335,7 +354,7 @@
       In vollkommener Liebe, die von Ewigkeit her in der dreieinigen Gottheit
       besteht und sich seiner gesamten Schöpfung zuwendet
       (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes17:24">Johannes 17,24</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/1.Johannes4:8-10">1. Johannes 4,8–10</a>),
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Johannes4:8-10">1. Johannes 4,8–10</a>),<br>
       hat Gott den Erlösungsplan gefasst und durch das stellvertretende Sühnopfer
       Jesu Christi die Versöhnung für alle Menschen ein für allemal vollbracht
       und bereitgestellt
@@ -381,7 +400,7 @@
       der Mensch wurde, für unsere Sünden gestorben, begraben und am dritten Tag
       auferstanden ist
       (<a class="verse" href="https://www.bibleserver.com/SLT/Römer1">Römer 1,1–4.16</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther15:1-4">1. Korinther 15,1–4</a>)
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther15:1-4">1. Korinther 15,1–4</a>)<br>
       – verkündigt wird. Durch dieses Wort wirkt der Heilige Geist am Hörer:
     </p></div><div class="verse-col">
 <blockquote class="scripture" aria-label="Bibeltext Römer 1,1–4.16">
@@ -437,7 +456,7 @@
       Auf dieses Wirken des Geistes antwortet der Mensch, indem er das Evangelium
       von Christus entweder ablehnt
       (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte7:51">Apostelgeschichte 7,51</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/Johannes12:48">Johannes 12,48</a>)
+      <a class="verse" href="https://www.bibleserver.com/SLT/Johannes12:48">Johannes 12,48</a>)<br>
       oder es im Glauben annimmt, indem er:
     </p></div><div class="verse-col">
 <blockquote class="scripture" aria-label="Bibeltext Apostelgeschichte 7,51">
@@ -484,7 +503,7 @@
       <li><div class="block"><div class="text">
         <strong>Gotteskindschaft &amp; Wiedergeburt:</strong>
         Gott gibt ihm das Anrecht, Kind Gottes zu werden
-        (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes1:12">Johannes 1,12</a>),
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes1:12">Johannes 1,12</a>),<br>
         und der Heilige Geist bewirkt die Wiedergeburt
         (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes1:13">Johannes 1,13</a>;
         <a class="verse" href="https://www.bibleserver.com/SLT/Johannes3:5">Johannes 3,5</a>).
@@ -507,9 +526,9 @@
         Der Geist versiegelt den Gläubigen zu ewiger Sicherheit
         (<a class="verse" href="https://www.bibleserver.com/SLT/Johannes10:28-29">Johannes 10,28–29</a>;
         <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:13">Epheser 1,13</a>;
-        <a class="verse" href="https://www.bibleserver.com/SLT/Epheser4:30">Epheser 4,30</a>)
+        <a class="verse" href="https://www.bibleserver.com/SLT/Epheser4:30">Epheser 4,30</a>)<br>
         und schenkt ihm Heilsgewissheit
-        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer8:16">Römer 8,16</a>);
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer8:16">Römer 8,16</a>);<br>
         zugleich ruft die Schrift dazu auf, sich selbst zu prüfen, ob man im
         Glauben steht
         (<a class="verse" href="https://www.bibleserver.com/SLT/2.Korinther13:5">2. Korinther 13,5</a>).
@@ -539,7 +558,7 @@
       <li><div class="block"><div class="text">
         <strong>Verändertes Leben:</strong>
         Die Wiedergeburt zeigt sich in einem veränderten Leben
-        (<a class="verse" href="https://www.bibleserver.com/SLT/2.Korinther5:17">2. Korinther 5,17</a>)
+        (<a class="verse" href="https://www.bibleserver.com/SLT/2.Korinther5:17">2. Korinther 5,17</a>)<br>
         – berufen dazu, Christus ähnlich zu werden und in den guten Werken zu
         wandeln, die Gott zuvor bereitet hat
         (<a class="verse" href="https://www.bibleserver.com/SLT/Römer8:29">Römer 8,29</a>;
@@ -570,19 +589,19 @@
       (<a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther12:13">1. Korinther 12,13</a>;
       <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:22-23">Epheser 1,22–23</a>;
       <a class="verse" href="https://www.bibleserver.com/SLT/Epheser5:25-27">Epheser 5,25–27</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/Johannes10:16">Johannes 10,16</a>).
+      <a class="verse" href="https://www.bibleserver.com/SLT/Johannes10:16">Johannes 10,16</a>).<br>
       Diese Gemeinde ist als lebendiger Tempel Gottes im Geist eine eigenständige
       Heilsgemeinschaft aus Juden und Heiden
       (<a class="verse" href="https://www.bibleserver.com/SLT/Epheser2:14-22">Epheser 2,14–22</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/1.Petrus2:5">1. Petrus 2,5</a>).
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Petrus2:5">1. Petrus 2,5</a>).<br>
       Sie verwirklicht sich sichtbar in örtlichen Gemeinden unter der Leitung
       biblisch qualifizierter Ältester und Diakone
       (<a class="verse" href="https://www.bibleserver.com/SLT/1.Timotheus3:1-13">1. Timotheus 3,1–13</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/Titus1:5-9">Titus 1,5–9</a>),
+      <a class="verse" href="https://www.bibleserver.com/SLT/Titus1:5-9">Titus 1,5–9</a>),<br>
       feiert die von Christus eingesetzten Ordnungen der Gläubigentaufe und des
       Abendmahls
       (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus28:19">Matthäus 28,19</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther11:23-26">1. Korinther 11,23–26</a>)
+      <a class="verse" href="https://www.bibleserver.com/SLT/1.Korinther11:23-26">1. Korinther 11,23–26</a>)<br>
       und ist berufen zur Anbetung Gottes, zur gegenseitigen Auferbauung sowie
       zur Verkündigung des Evangeliums in aller Welt
       (<a class="verse" href="https://www.bibleserver.com/SLT/Apostelgeschichte2:42">Apostelgeschichte 2,42</a>;
@@ -678,11 +697,11 @@
       Berufung des Evangeliums alle Menschen aufrichtig ein, zu ihm zu kommen
       (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus22:14">Matthäus 22,14</a>;
       <a class="verse" href="https://www.bibleserver.com/SLT/1.Timotheus2:4">1. Timotheus 2,4</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/2.Petrus3:9">2. Petrus 3,9</a>).
+      <a class="verse" href="https://www.bibleserver.com/SLT/2.Petrus3:9">2. Petrus 3,9</a>).<br>
       Christus selbst ist der Auserwählte und Geliebte Gottes
       (<a class="verse" href="https://www.bibleserver.com/SLT/Jesaja42:1">Jesaja 42,1</a>;
       <a class="verse" href="https://www.bibleserver.com/SLT/1.Petrus2:4">1. Petrus 2,4</a>;
-      <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:6">Epheser 1,6</a>).
+      <a class="verse" href="https://www.bibleserver.com/SLT/Epheser1:6">Epheser 1,6</a>).<br>
       Diejenigen, die diesem Ruf nach Gottes Vorherwissen freiwillig im Glauben
       folgen, sind die wirksam Berufenen und erhalten „in ihm“ Anteil an seiner
       Erwählung
@@ -733,13 +752,13 @@
         <strong>Eigene Verantwortung der Verlorenen:</strong>
         Alle Menschen werden mit einer sündigen Natur geboren und sind in
         Gedanken, Worten und Werken Sünder
-        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer5">Römer 5,12.19</a>).
+        (<a class="verse" href="https://www.bibleserver.com/SLT/Römer5">Römer 5,12.19</a>).<br>
         Jeder urteilsfähige Mensch, der verloren geht, verschuldet die ewige
         Verdammnis durch seine eigene Sünde und die Ablehnung des ihm gegebenen
         Lichts selbst
         (<a class="verse" href="https://www.bibleserver.com/SLT/Matthäus25:46">Matthäus 25,46</a>;
         <a class="verse" href="https://www.bibleserver.com/SLT/2.Thessalonicher1:9">2. Thessalonicher 1,9</a>;
-        <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung20:15">Offenbarung 20,15</a>).
+        <a class="verse" href="https://www.bibleserver.com/SLT/Offenbarung20:15">Offenbarung 20,15</a>).<br>
         Wer das Evangelium nie gehört hat, wird gerecht nach dem ihm gegebenen
         Maßstab gerichtet, und niemand wird ohne Schuld verurteilt
         (<a class="verse" href="https://www.bibleserver.com/SLT/Römer1:20">Römer 1,20</a>;
@@ -786,10 +805,10 @@
         <a class="verse" href="https://www.bibleserver.com/SLT/1.Mose9:5-6">1. Mose 9,5–6</a>;
         <a class="verse" href="https://www.bibleserver.com/SLT/1.Mose12:1-3">1. Mose 12,1–3</a>;
         <a class="verse" href="https://www.bibleserver.com/SLT/Römer2:14-15">Römer 2,14–15</a>;
-        <a class="verse" href="https://www.bibleserver.com/SLT/Römer5:13-14">Römer 5,13–14</a>)
+        <a class="verse" href="https://www.bibleserver.com/SLT/Römer5:13-14">Römer 5,13–14</a>)<br>
         sowie später unter dem Alten Bund des mosaischen Gesetzes
         (<a class="verse" href="https://www.bibleserver.com/SLT/2.Mose19:5-6">2. Mose 19,5–6</a>;
-        <a class="verse" href="https://www.bibleserver.com/SLT/3.Mose18:5">3. Mose 18,5</a>)
+        <a class="verse" href="https://www.bibleserver.com/SLT/3.Mose18:5">3. Mose 18,5</a>)<br>
         – begegnet ist und alle Gläubigen jener Zeiten durch den vorausblickenden
         Glauben an Gott und sein verheißenes Erlösungswerk gerettet wurden
         (<a class="verse" href="https://www.bibleserver.com/SLT/1.Mose15:6">1. Mose 15,6</a>;
@@ -1021,31 +1040,92 @@
     (SLT) – © Genfer Bibelgesellschaft, wiedergegeben mit freundlicher Genehmigung.
     <a href="https://www.bibleserver.com/bible/SLT">Zur Übersetzung auf bibleserver.com</a>
   </p>
-  <p>
-    <strong>Barrierefreiheit:</strong> Klare Überschriftenstruktur und
-    Sprungmarke für die Tastatur, Text links / Bibeltexte rechts pro Abschnitt,
-    hoher Farbkontrast (auch im Dunkelmodus und bei „erhöhter Kontrast“-
-    Einstellung des Systems), 18&nbsp;px Grundschrift mit Zoom bis 400&nbsp;%
-    ohne seitliches Scrollen, automatische Silbentrennung, respektiert „weniger
-    Bewegung“ und druckt Bibeltexte unter dem jeweiligen Text mit aus.
-  </p>
 </footer>
 
 <script>
 (function () {
-  var KEY = 'glaubensgrundlagen.verses-hover';
+  var KEY = 'glaubensgrundlagen.verse-popup';
   var cb = document.getElementById('hover-verses');
   if (!cb) return;
+
+  var enabled = true;
   try {
-    if (localStorage.getItem(KEY) === '1') {
-      cb.checked = true;
-      document.body.classList.add('verses-hover');
-    }
+    var stored = localStorage.getItem(KEY);
+    if (stored === '0') enabled = false;
+    else if (stored === '1') enabled = true;
   } catch (e) { /* Speicher nicht verfügbar – Einstellung bleibt transient */ }
+  cb.checked = enabled;
+
+  /* Popup-Element anlegen */
+  var popup = document.createElement('div');
+  popup.className = 'verse-popup';
+  popup.hidden = true;
+  popup.setAttribute('aria-hidden', 'true'); /* Text steht schon rechts im Block */
+  document.body.appendChild(popup);
+
+  var currentLink = null;
+
+  function hide() {
+    popup.hidden = true;
+    currentLink = null;
+  }
+
+  function blockquoteFor(link) {
+    var href = link.getAttribute('href');
+    var scope = link.closest('.block') || document;
+    var quotes = scope.querySelectorAll('.verse-col blockquote.scripture');
+    for (var i = 0; i < quotes.length; i++) {
+      var a = quotes[i].querySelector('a.passage');
+      if (a && a.getAttribute('href') === href) return quotes[i];
+    }
+    return null;
+  }
+
+  function show(link) {
+    if (!enabled || currentLink === link) return;
+    var src = blockquoteFor(link);
+    if (!src) { hide(); return; }
+    popup.textContent = '';
+    popup.appendChild(src.cloneNode(true));
+    popup.hidden = false;
+
+    /* Position: unter der Zitation, im Viewport begrenzt */
+    var r = link.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var vh = document.documentElement.clientHeight;
+    var pw = popup.offsetWidth;
+    var ph = popup.offsetHeight;
+    var left = r.left;
+    if (left + pw > vw - 8) left = Math.max(8, vw - pw - 8);
+    var top = r.bottom + 8;
+    if (top + ph > vh - 8) top = Math.max(8, r.top - ph - 8); /* oben einblenden */
+    popup.style.left = (left + window.scrollX) + 'px';
+    popup.style.top = (top + window.scrollY) + 'px';
+    currentLink = link;
+  }
+
   cb.addEventListener('change', function () {
-    document.body.classList.toggle('verses-hover', cb.checked);
-    try { localStorage.setItem(KEY, cb.checked ? '1' : '0'); } catch (e) {}
+    enabled = cb.checked;
+    hide();
+    try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
   });
+
+  document.addEventListener('mouseover', function (e) {
+    if (!enabled) return;
+    var link = e.target && e.target.closest ? e.target.closest('a.verse') : null;
+    if (link) show(link);
+  });
+  document.addEventListener('mouseout', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a.verse') : null;
+    if (link && currentLink === link) hide();
+  });
+  /* Tastatur: Fokus auf einer Zitation zeigt ebenfalls das Popup */
+  document.addEventListener('focusin', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a.verse') : null;
+    if (link) show(link);
+  });
+  document.addEventListener('focusout', hide);
+  window.addEventListener('scroll', hide, { passive: true });
 })();
 </script>
 
