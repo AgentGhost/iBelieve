@@ -1,156 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Wort-für-Wort-Vergleich der Revisionen 1 und 2 der Glaubensgrundlagen.">
-<meta name="color-scheme" content="light dark">
-<title>Änderungen: Revision 1 → Revision 2 – Glaubensgrundlagen</title>
-<style>
-  :root {
-    color-scheme: light;
-    --bg: #ffffff; --fg: #1a1a1a; --muted: #3d3d3d;
-    --link: #0b4f9e; --link-visited: #5b2d8e; --focus: #b34700;
-    --border: #5a5a5a; --surface: #f2f2f2;
-    --ins-bg: #d9f2e0; --ins-fg: #0b3d1f;
-    --del-bg: #fbdcdc; --del-fg: #5c1010;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #121212; --fg: #eaeaea; --muted: #c5c5c5;
-      --link: #a8d0ff; --link-visited: #d9c2ff; --focus: #ffb454;
-      --border: #8a8a8a; --surface: #1e1e1e;
-      --ins-bg: #10331f; --ins-fg: #a9f0c4;
-      --del-bg: #3d1414; --del-fg: #ffb3b3;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; padding: 0 1.25rem 4rem;
-    background: var(--bg); color: var(--fg);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 1.125rem; line-height: 1.65;
-    hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
-  }
-  header, main, footer { max-width: 52rem; margin-inline: auto; }
-  header p, footer p { max-width: 44rem; }
-  .skip-link {
-    position: absolute; left: -9999px; top: 0;
-    background: var(--fg); color: var(--bg);
-    padding: 0.85rem 1.25rem; font-weight: 700; z-index: 100; text-decoration: none;
-  }
-  .skip-link:focus { left: 0; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
-  #inhalt:focus { outline: none; }
-  h1 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); line-height: 1.25; margin: 2rem 0 0.5rem; text-wrap: balance; }
-  h2 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
-  .subtitle { color: var(--muted); margin-top: 0; }
-  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 2px; }
-  a:visited { color: var(--link-visited); }
-  a:hover, a:focus { text-decoration-thickness: 3px; }
-  .back { display: inline-block; margin-top: 1.25rem; font-weight: 600; }
-  .legend {
-    background: var(--surface); border: 2px solid var(--border); border-radius: 10px;
-    padding: 0.85rem 1rem; margin: 1.5rem 0; max-width: 44rem;
-  }
-  .legend .lg { padding: 0.1rem 0.3rem; border-radius: 4px; font-weight: 600; }
-  .stats { color: var(--muted); font-size: 1rem; }
-  .d-para { margin: 0.9rem 0; }
-  ins, del { padding: 0.05em 0.15em; border-radius: 3px; text-decoration-thickness: 2px; }
-  ins { background: var(--ins-bg); color: var(--ins-fg); text-decoration: underline; }
-  del { background: var(--del-bg); color: var(--del-fg); text-decoration: line-through; }
-  ins.d-block, del.d-block {
-    display: block; padding: 0.75rem 1rem; margin: 1rem 0;
-    border-radius: 8px; white-space: pre-wrap;
-  }
-  ins.d-block { border-left: 6px solid var(--ins-fg); }
-  del.d-block { border-left: 6px solid var(--del-fg); }
-  footer { margin-top: 3.5rem; border-top: 3px solid var(--border); padding-top: 1.25rem; font-size: 1rem; color: var(--muted); }
-  footer p { margin: 0.4rem 0; }
-  @media (prefers-contrast: more) {
-    :root { --fg: #000; --muted: #000; --link: #0000cc; --border: #000; --ins-fg: #000; --del-fg: #000; }
-    @media (prefers-color-scheme: dark) {
-      :root { --fg: #fff; --muted: #fff; --link: #fff; --border: #fff; --ins-fg: #fff; --del-fg: #fff; }
-    }
-    ins, del { border: 1px solid currentColor; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-  }
-  @media print {
-    :root { --bg: #fff; --fg: #000; --muted: #000; --link: #000; --border: #000; --surface: #fff;
-            --ins-bg: #fff; --ins-fg: #000; --del-bg: #fff; --del-fg: #000; }
-    body { font-size: 12pt; padding: 0; }
-    .skip-link, .back { display: none; }
-    ins, del { background: transparent !important; color: #000 !important; }
-    ins.d-block::before { content: "[ergänzt] "; font-weight: 700; }
-    del.d-block::before { content: "[entfernt] "; font-weight: 700; }
-    @page { margin: 1.5cm; }
-  }
-</style>
-<link rel="stylesheet" href="reader.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Revision 2 → 3 · iBelieve</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
 </head>
-<body>
-
-<a class="skip-link" href="#inhalt">Direkt zum Inhalt springen</a>
-
-<header>
-  <h1>Änderungen: Revision 1 → Revision 2</h1>
-  <p class="subtitle">Wort-für-Wort-Vergleich der Glaubensgrundlagen</p>
-  <a class="back" href="glaubensgrundlagen.html">← Zurück zu den Glaubensgrundlagen</a>
-  <p class="legend">
-    <strong>Legende:</strong>
-    <span class="lg"><ins>ergänzter Text</ins></span> – neu in Revision 2 ·
-    <span class="lg"><del>entfernter Text</del></span> – nur in Revision 1 ·
-    unmarkierter Text ist unverändert. Absatzweise eingefügte bzw. entfernte
-    Passagen sind als eigener Block hervorgehoben.
-  </p>
-  <p class="stats">1 Absätze ergänzt, 1 entfernt, 7 geändert, 12 unverändert</p>
-</header>
-
-<main id="inhalt" tabindex="-1">
-<p class="d-para">1. <del>Die</del><ins>Gottes ewige Liebe und die</ins> universelle Ermöglichung der Versöhnung
-<del>Durch</del><ins>In vollkommener Liebe, die von Ewigkeit her in der dreieinigen Gottheit besteht und sich seiner gesamten Schöpfung zuwendet (Johannes 17,24; 1. Johannes 4,8–10), hat Gott den Erlösungsplan gefasst und durch</ins> das stellvertretende Sühnopfer Jesu Christi<del> hat Gott</del> die Versöhnung für alle Menschen ein für allemal vollbracht und bereitgestellt (Hebräer 9,12; 10,10; 2. Korinther 5,19; 1. Johannes 2,2).</p>
-<p class="d-para">2. Die persönliche Zueignung durch Evangelium und Heiligen Geist
-Persönlich zugeeignet und wirksam wird diese Vorsorge jedoch erst dort, wo das Evangelium von Jesus Christus – die rettende Botschaft von Gottes Sohn, der Mensch wurde, für unsere Sünden gestorben, begraben und am dritten Tag auferstanden ist (Römer 1,1–4.16; 1. Korinther 15,1–4) – verkündigt wird. Durch dieses Wort wirkt der Heilige Geist am Hörer:</p>
-<p class="d-para">Er überführt ihn von Sünde, Gerechtigkeit und Gericht (Johannes 16,8–11; Römer 10,17).</p>
-<p class="d-para">Er öffnet ihm die geistlichen Augen (Apostelgeschichte 26,18).</p>
-<p class="d-para">Er befreit seinen Willen, dass er sich frei entscheiden kann.</p>
-<p class="d-para">3. Die Antwort des Menschen: Ablehnung oder rettender Glaube
-Auf dieses Wirken des Geistes antwortet der Mensch, indem er das Evangelium von Christus entweder ablehnt (Apostelgeschichte 7,51; Johannes 12,48) oder es im Glauben annimmt, indem er:</p>
-<p class="d-para">in ungeheuchelter Buße seine Schuld bekennt,</p>
-<p class="d-para">sich von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott bekehrt und</p>
-<p class="d-para">sich Jesus Christus als seinem Retter und Herrn anvertraut (Apostelgeschichte 3,19; 16,31; 26,18).</p>
-<p class="d-para">4. Die Gabe des Heils, ewige Sicherheit und Nachfolge
-Im Augenblick dieses Glaubens schenkt Gott dem Menschen volles Heil:</p>
-<p class="d-para">Gotteskindschaft &amp; Wiedergeburt: Gott gibt ihm das Anrecht, Kind Gottes zu werden (Johannes 1,12), und der Heilige Geist bewirkt die Wiedergeburt (Johannes 1,13; 3,5).</p>
-<p class="d-para"><del>Gemeinde</del><ins>Versiegelung</ins> &amp; <del>Versiegelung</del><ins>Heilsgewissheit</ins>: Der Geist <del>gliedert ihn in</del><ins>versiegelt</ins> den <del>Leib Christi – die Gemeinde, seine Herde – ein (1. Korinther 12,13; Epheser 1,22–23; Johannes 10,16.27–28) und versiegelt ihn</del><ins>Gläubigen</ins> zu ewiger Sicherheit (Johannes 10,28–29; Epheser 1,13; 4,30)<ins> und schenkt ihm Heilsgewissheit (Römer 8,16); zugleich ruft die Schrift dazu auf, sich selbst zu prüfen, ob man im Glauben steht (2</ins>.<ins> Korinther 13,5).</ins></p>
-<del class="d-block">Heilsgewissheit &amp; Bewährung: Der Geist schenkt dem Kind Gottes Heilsgewissheit (Römer 8,16); zugleich ruft die Schrift dazu auf, sich selbst zu prüfen, ob man im Glauben steht (2. Korinther 13,5).</del>
-<p class="d-para">Verändertes Leben: Die Wiedergeburt zeigt sich in einem veränderten Leben (2. Korinther 5,17) – berufen dazu, Christus ähnlich zu werden und in den guten Werken zu wandeln, die Gott zuvor bereitet hat (Römer 8,29; Epheser 2,10).</p>
-<p class="d-para">5. <del>Erwählung</del><ins>Die Gemeinde Jesu Christi
-Durch die Geistestaufe im Augenblick des Glaubens gliedert der Heilige Geist jeden Wiedergeborenen</ins> in <ins>den einen Leib Christi ein – die weltweite Gemeinde, seine Herde und Braut, deren alleiniges Haupt Jesus </ins>Christus<del>
-Christus selbst</del> ist <del>der</del><ins>(1.</ins> <del>Auserwählte</del><ins>Korinther 12,13; Epheser 1,22–23; 5,25–27; Johannes 10,16). Diese Gemeinde ist als lebendiger Tempel Gottes im Geist eine eigenständige Heilsgemeinschaft aus Juden</ins> und <del>Geliebte Gottes</del><ins>Heiden</ins> (<ins>Epheser 2,14–22; </ins>1. Petrus 2,<del>4</del><ins>5). Sie verwirklicht sich sichtbar in örtlichen Gemeinden unter der Leitung biblisch qualifizierter Ältester und Diakone (1. Timotheus 3,1–13</ins>; <del>Epheser</del><ins>Titus</ins> 1,<del>6</del><ins>5–9</ins>)<del>.</del><ins>,</ins> <del>Nur diejenigen,</del><ins>feiert</ins> die <del>das</del><ins>von</ins> <del>Heil</del><ins>Christus</ins> <del>nach</del><ins>eingesetzten Ordnungen der Gläubigentaufe und des Abendmahls (Matthäus 28,19; 1. Korinther 11,23–26) und ist berufen zur Anbetung</ins> Gottes<del> Vorherwissen freiwillig annehmen</del>, <del>erhalten</del><ins>zur</ins> <del>„</del><ins>gegenseitigen Auferbauung sowie zur Verkündigung des Evangeliums </ins>in <del>ihm“</del><ins>aller</ins> <del>Anteil an seiner Erwählung</del><ins>Welt</ins> (<del>Epheser</del><ins>Apostelgeschichte</ins> <del>1</del><ins>2</ins>,<del>4</del><ins>42</ins>; <del>Römer</del><ins>Matthäus</ins> <del>8</del><ins>28</ins>,<del>29</del><ins>18–20</ins>).</p>
-<p class="d-para">6. <del>Gottes gerechtes Gericht</del><ins>Berufung</ins> und <ins>Erwählung in Christus
-Gott will, dass alle Menschen gerettet werden, und lädt durch die allgemeine Berufung des Evangeliums alle Menschen aufrichtig ein, zu ihm zu kommen (Matthäus 22,14; 1. Timotheus 2,4; 2. Petrus 3,9). Christus selbst ist </ins>der <del>Raum</del><ins>Auserwählte und Geliebte Gottes (Jesaja 42,1; 1. Petrus 2,4; Epheser 1,6). Diejenigen, die diesem Ruf nach Gottes Vorherwissen freiwillig im Glauben folgen, sind die wirksam Berufenen und erhalten „in ihm“ Anteil an</ins> seiner <del>Barmherzigkeit</del><ins>Erwählung (Epheser 1,4; Römer 8,28–30).</ins></p>
-<p class="d-para"><del>Eigene</del><ins>7.</ins> <del>Verantwortung</del><ins>Gottes gerechtes Gericht und</ins> der <del>Verlorenen:</del><ins>Raum</ins> <del>Alle</del><ins>seiner</ins> <del>Menschen werden mit einer sündigen Natur geboren und sind in Gedanken, Worten und Werken Sünder (Römer 5,12.19). Jeder urteilsfähige Mensch, der verloren geht, verschuldet die ewige Verdammnis durch seine eigene Sünde und die Ablehnung des ihm gegebenen Lichts selbst (Matthäus 25,46; 2. Thessalonicher 1,9; Offenbarung 20,15). Wer das Evangelium nie gehört hat, wird gerecht gerichtet, und niemand wird ohne Schuld verurteilt (Römer 1,20; 2,14–16).</del><ins>Barmherzigkeit</ins></p>
-<p class="d-para"><del>Gläubige</del><ins>Eigene</ins> <del>des</del><ins>Verantwortung</ins> <del>Alten</del><ins>der</ins> <del>Bundes</del><ins>Verlorenen</ins>: <del>Zugleich</del><ins>Alle</ins> <del>bekennen</del><ins>Menschen</ins> <del>wir</del><ins>werden mit einer sündigen Natur geboren und sind in Gedanken</ins>, <del>dass</del><ins>Worten</ins> <del>die</del><ins>und</ins> <del>Gläubigen</del><ins>Werken</ins> <del>des Alten Bundes durch den vorausblickenden Glauben an Gottes Erlösungswerk gerettet wurden</del><ins>Sünder</ins> (Römer <del>4</del><ins>5</ins>,<del>3</del><ins>12.19). Jeder urteilsfähige Mensch, der verloren geht, verschuldet die ewige Verdammnis durch seine eigene Sünde und die Ablehnung des ihm gegebenen Lichts selbst (Matthäus 25,46</ins>; <del>Hebräer</del><ins>2.</ins> <del>11</del><ins>Thessalonicher 1,9</ins>; <del>Daniel</del><ins>Offenbarung</ins> <del>12</del><ins>20</ins>,<del>2–3</del><ins>15</ins>).<ins> Wer das Evangelium nie gehört hat, wird gerecht nach dem ihm gegebenen Maßstab gerichtet, und niemand wird ohne Schuld verurteilt (Römer 1,20; 2,12–16).</ins></p>
-<ins class="d-block">Gläubige vor und unter dem Alten Bund: Zugleich bekennen wir, dass Gott den Menschen in den verschiedenen Epochen der Heilsgeschichte – schon vor dem Gesetz unter den Maßstäben der Unschuld, des Gewissens, menschlicher Verantwortung und der Verheißung an die Erzväter (1. Mose 3,15; 4,4–7; 9,5–6; 12,1–3; Römer 2,14–15; 5,13–14) sowie später unter dem Alten Bund des mosaischen Gesetzes (2. Mose 19,5–6; 3. Mose 18,5) – begegnet ist und alle Gläubigen jener Zeiten durch den vorausblickenden Glauben an Gott und sein verheißenes Erlösungswerk gerettet wurden (1. Mose 15,6; Römer 4,3; Hebräer 11,4–13.39–40; Daniel 12,2–3).</ins>
-<p class="d-para">Kinder und Menschen mit geistiger Beeinträchtigung: Ebenso vertrauen wir darauf, dass kleine Kinder (Babys) sowie Menschen mit geistiger Beeinträchtigung, die nicht zu einer eigenen Entscheidung fähig sind, durch Gottes Gnade auf der Grundlage des Opfers Christi errettet werden können (Matthäus 19,14; Matthäus 18,10; 2. Samuel 12,23).</p>
-<p class="d-para"><del>7</del><ins>8</ins>. Die Wiederkunft Jesu Christi, das Tausendjährige Reich und die Vollendung
-Wir erwarten die persönliche, sichtbare Wiederkunft unseres Herrn Jesus Christus in Macht und Herrlichkeit zur Auferweckung der Entschlafenen und zur Verwandlung der lebenden Gläubigen (Apostelgeschichte 1,11; 1. Korinther 15,51–52; 1. Thessalonicher 4,16–17). Nach seiner Wiederkunft wird Christus den Satan binden und sein Tausendjähriges Friedensreich auf dieser Erde aufrichten, in dem er mit den Seinen sichtbar und gerecht regiert (Jesaja 2,2–4; Offenbarung 19,11–16; 20,1–6). Nach dem endgültigen Gericht vor dem Großen Weißen Thron wird Gott einen neuen Himmel und eine neue Erde schaffen, in denen Gerechtigkeit wohnt und Gott für immer bei den Menschen sein wird (2. Petrus 3,13; Offenbarung 20,11–15; 21,1–5).</p>
-</main>
-
-<footer>
-  <p>
-    <strong>Revisionen:</strong> Der vollständige Text jeder Fassung liegt in
-    <a href="docs/revisions/rev1.md">docs/revisions/rev1.md</a> und
-    <a href="docs/revisions/rev2.md">docs/revisions/rev2.md</a>.
-    Bibeltexte (Schlachter 2000) sind auf der
-    <a href="glaubensgrundlagen.html">Hauptseite</a> eingebettet.
-  </p>
-</footer>
-
+<body id="top" data-view="history">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header class="masthead">
+      <div class="wrap bar">
+        <a class="home" href="glaubensgrundlagen.html"><span class="brand"><svg aria-hidden="true" viewBox="0 0 44 40" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 3v19M16 9h12M6 14q10 1 16 11 6-10 16-11v16q-10 0-16 6-6-6-16-6zM22 25v11"/>
+        <path d="M2 19v15q11-1 20 3 9-4 20-3V19"/></svg>iBelieve</span></a>
+        <nav class="tabs" aria-label="Hauptmenü"><a href="glaubensgrundlagen.html" data-page="reader"><svg class="icon i-book" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Bekenntnis</a><a href="glaubensgrundlagen.html#verlauf" data-page="history" aria-current="page"><svg class="icon i-history" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>Versionen</a><a href="design-system.html" data-page="design"><svg class="icon i-grid" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Design-System</a></nav>
+        <div class="tools">
+          <details class="menu resize" hidden>
+            <summary class="tool" aria-label="Schriftgröße" title="Schriftgröße">Aa</summary>
+            <div class="popover"><strong>Schriftgröße</strong>
+              <div class="stepper">
+                <button data-step="-1" aria-label="Kleiner"><svg class="icon i-minus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+                <button data-step="0" aria-label="Größe zurücksetzen"><output>100%</output></button>
+                <button data-step="1" aria-label="Größer"><svg class="icon i-plus" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+            </div>
+          </details>
+          <button class="tool theme" hidden aria-label="Dunkelmodus" title="Dunkelmodus"><svg class="icon i-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2a9.1 9.1 0 1 0 11.1 11.1Z"/></svg><svg class="icon i-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        </div>
+      </div>
+      <div class="progress"></div>
+    </header>
+  <main class="wrap comparison" id="inhalt" tabindex="-1">
+      <a class="action" href="glaubensgrundlagen.html#verlauf"><svg class="icon i-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Zum Versionsverlauf</a>
+      <h1>Revision 2 → 3</h1>
+      <nav class="chooser" aria-label="Fassungen vergleichen"><a href="vergleich-1-2.html">Revision 1 → 2</a><a href="vergleich-2-3.html" aria-current="page">Revision 2 → 3</a></nav>
+      <p class="stats">Absätze und Überschriften · 13 ergänzt · 0 entfernt · 27 geändert · 0 gleich</p>
+      <div class="diff-tools"><div class="legend"><ins>Ergänzt</ins><del>Entfernt</del></div>
+        <div hidden class="filter"></div>
+      </div>
+      <div class="diff-text"><h2 class="whole"><ins>1. Die Heilige Schrift – Gottes inspiriertes und irrtumsloses Wort</ins></h2>
+<p class="whole"><ins>Wir glauben, dass die gesamte Heilige Schrift – bestehend aus den 66 kanonischen Büchern des Alten und Neuen Testaments ohne Apokryphen – durch den Heiligen Geist wörtlich und vollständig eingegeben (verbalinspiriert) ist (2. Timotheus 3,16–17; 2. Petrus 1,20–21; 1. Korinther 2,13).</ins></p>
+<p class="whole"><ins>In den ursprünglichen Handschriften ist die Bibel in allen ihren Aussagen – sowohl in Glaubens- und Lebensfragen als auch in allen geschichtlichen und naturwissenschaftlichen Angaben – absolut unfehlbar und unbeschränkt irrtumslos (Psalm 119,160; Matthäus 5,18; Johannes 10,35; 17,17). Da der biblische Kanon mit dem apostolischen Zeugnis abgeschlossen ist (Judas 3; Offenbarung 22,18–19), erwarten wir keine neuen außerbiblischen Offenbarungen oder Prophetien. Die Schrift allein ist das vollmächtige Wort Gottes und unsere höchste, unfehlbare Autorität für Glauben (Lehre &amp; Verkündigung) und Lebensführung.</ins></p>
+<h2><del>1</del><ins>2</ins>. <del>Gottes</del><ins>Der dreieinige Gott, seine Schöpfung und seine</ins> ewige Liebe<del> und die universelle Ermöglichung der Versöhnung</del></h2>
+<p class="whole"><ins>Wir bekennen den einen, lebendigen und wahren Gott, der von Ewigkeit her in drei gleichwesentlichen, gleichmächtigen und gleichen Personen – Vater, Sohn und Heiliger Geist – in vollkommener Gemeinschaft und selbstloser Liebe besteht (5. Mose 6,4; Matthäus 28,19; Johannes 17,24; 1. Johannes 4,8.16).</ins></p>
+<p class="whole"><ins>Aus freiem Überfließen seiner Liebe und zu seiner eigenen Verherrlichung hat Gott Himmel, Erde und alles, was darin ist, durch sein allmächtiges Wort aus dem Nichts in sechs buchstäblichen Tagen erschaffen und alles als sehr gut beurteilt (1. Mose 1,1.31; 2,1–3; 2. Mose 20,11; Hebräer 11,3). Als Krone der Schöpfung schuf er den Menschen als Mann und Frau nach seinem Bild und Gleichnis zur Gemeinschaft mit ihm (1. Mose 1,26–27; 2,7.18–24).</ins></p>
+<p>In <del>vollkommener</del><ins>derselben ewigen</ins> Liebe, die <del>von Ewigkeit her in der dreieinigen Gottheit besteht und </del>sich seiner <del>gesamten</del><ins>gefallenen</ins> Schöpfung <ins>erbarmend </ins>zuwendet<del> (Johannes 17,24; 1. Johannes 4,8–10)</del>, hat Gott den Erlösungsplan gefasst und durch das stellvertretende Sühnopfer <del>Jesu</del><ins>seines</ins> <del>Christi</del><ins>menschgewordenen Sohnes Jesus Christus</ins> die Versöhnung für alle Menschen ein für allemal vollbracht und bereitgestellt (<ins>Johannes 3,16; 1. Johannes 4,9–10; </ins>Hebräer 9,12; 10,10; 2. Korinther 5,19; 1. Johannes 2,2).</p>
+<h2><del>2</del><ins>3</ins>. Die persönliche Zueignung durch Evangelium und Heiligen Geist</h2>
+<p><del>Persönlich</del><ins>Obwohl</ins> <del>zugeeignet</del><ins>die</ins> <del>und</del><ins>Versöhnung</ins> <del>wirksam</del><ins>in Christus für alle Menschen vollbracht ist,</ins> wird diese Vorsorge <del>jedoch </del>erst dort<ins> persönlich zugeeignet und wirksam</ins>, wo das Evangelium von Jesus Christus – die rettende Botschaft von Gottes <ins>ewigem </ins>Sohn, der<ins> wahrer</ins> Mensch wurde, für unsere Sünden<ins> am Kreuz</ins> gestorben, begraben und am dritten Tag<ins> leiblich</ins> auferstanden ist (Römer 1,1–4.16; 1. Korinther 15,1–4) – verkündigt wird.<del> Durch dieses Wort wirkt der Heilige Geist am Hörer:</del></p>
+<p class="whole"><ins>Obwohl der gefallene Mensch von Natur aus geistlich tot und in Sünden verstrickt ist (Römer 3,10–12; Epheser 2,1–3), wirkt der Heilige Geist durch das Wort der Verkündigung gnädig am Hörer:</ins></p>
+<p><ins>- </ins>Er überführt ihn von Sünde, Gerechtigkeit und Gericht (Johannes 16,8–11; Römer 10,17).</p>
+<p><ins>- </ins>Er öffnet ihm die geistlichen Augen <ins>für die Wahrheit des Evangeliums </ins>(Apostelgeschichte 26,18<ins>; 2. Korinther 4,6</ins>).</p>
+<p><ins>- </ins>Er befreit seinen Willen<ins> durch vorausgehende Gnade innerlich so</ins>, dass er sich <ins>ohne Zwang </ins>frei entscheiden kann<ins> (Johannes 12,32)</ins>.</p>
+<h2><del>3</del><ins>4</ins>. Die Antwort des Menschen: Ablehnung oder rettender Glaube</h2>
+<p>Auf dieses<ins> überführende und befreiende</ins> Wirken des <ins>Heiligen </ins>Geistes antwortet <del>der</del><ins>jeder</ins> <del>Mensch</del><ins>Hörer selbstverantwortlich</ins>, indem er das Evangelium von Christus entweder<ins> verstockt</ins> ablehnt (Apostelgeschichte 7,51; Johannes 12,48) oder es im Glauben annimmt, indem er:</p>
+<p><ins>- </ins>in ungeheuchelter Buße <ins>– einer tiefgreifenden Sinnesänderung und Herzensumkehr – </ins>seine Schuld <ins>vor Gott </ins>bekennt<ins> (Apostelgeschichte 3</ins>,<ins>19; 17,30),</ins></p>
+<p><ins>- </ins>sich von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott bekehrt <ins>(Apostelgeschichte 26,18; 1. Thessalonicher 1,9) </ins>und</p>
+<p><ins>- </ins>sich<ins> allein</ins> Jesus Christus als seinem <ins>persönlichen </ins>Retter und Herrn <ins>im Vertrauen </ins>anvertraut (Apostelgeschichte<del> 3,19;</del> 16,31; <del>26</del><ins>Römer 10</ins>,<del>18</del><ins>9–10</ins>).</p>
+<p class="whole"><ins>Dieser rettende Glaube ist kein menschliches Verdienst und keine Vorleistung durch gute Werke, sondern allein der durch Christus vermittelte Kanal, durch den das freie Geschenk der Gnade empfangen wird (Epheser 2,8–9; Titus 3,5).</ins></p>
+<h2><del>4</del><ins>5</ins>. Die Gabe des Heils, ewige Sicherheit und <del>Nachfolge</del><ins>Heiligung</ins></h2>
+<p>Im<ins> selben</ins> Augenblick dieses Glaubens schenkt Gott dem Menschen <del>volles</del><ins>das vollständige</ins> Heil<ins> in Christus (Kolosser 2,9–10; Epheser 1,3; 2. Petrus 1,3)</ins>:</p>
+<p><ins>- </ins>Gotteskindschaft &amp; Wiedergeburt: Gott<ins> spricht ihn aus Gnade gerecht (Römer 3,24.28),</ins> gibt ihm das Anrecht, Kind Gottes zu werden (Johannes 1,12), und der Heilige Geist bewirkt die Wiedergeburt <ins>zu neuem, unvergänglichem Leben </ins>(Johannes 1,13; 3,5<ins>; 1. Petrus 1,23</ins>).</p>
+<p class="whole"><ins>- Versiegelung &amp; ewige Sicherheit: Der Heilige Geist nimmt dauerhaft Wohnung im Gläubigen (Römer 8,9; 1. Korinther 6,19) und versiegelt ihn auf den Tag der Erlösung hin zu unverlierbarer, ewiger Sicherheit in der Hand des Vaters und des Sohnes (Johannes 10,28–29; Epheser 1,13–14; 4,30; 2. Timotheus 2,13).</ins></p>
+<p><del>Versiegelung</del><ins>- Heilsgewissheit</ins> &amp; <del>Heilsgewissheit</del><ins>Selbstprüfung</ins>: Der Geist <del>versiegelt</del><ins>bezeugt</ins> <del>den</del><ins>dem</ins> <del>Gläubigen</del><ins>Kind</ins> <del>zu</del><ins>Gottes</ins> <del>ewiger Sicherheit (Johannes 10,28–29; Epheser 1,13; 4,30) und schenkt ihm</del><ins>die</ins> Heilsgewissheit (Römer 8,16<ins>; 1. Johannes 5,13</ins>); zugleich ruft die Schrift dazu auf, sich selbst<ins> nüchtern</ins> zu prüfen, ob man im Glauben steht (2. Korinther 13,5).</p>
+<p><del>Verändertes</del><ins>- Heiligung &amp; verändertes</ins> Leben: Die<ins> echte</ins> Wiedergeburt zeigt sich in einem veränderten <del>Leben</del><ins>Lebenswandel</ins> (2. Korinther 5,17)<ins>. Da die sündige Natur (das Fleisch) bis zur Erlösung unseres Leibes bestehen bleibt, steht der Gläubige auf dieser Erde in einem lebenslangen Wachstumsprozess der Heiligung</ins> –<ins> ohne sündlose Vollkommenheit zu erreichen (Römer 7,18–25; Galater 5,16–17; Philipper 3,12–14; 1. Johannes 1,8–10) –,</ins> berufen dazu, <del>Christus</del><ins>dem</ins> <del>ähnlich</del><ins>Ebenbild Christi immer ähnlicher</ins> zu werden und in den guten Werken zu wandeln, die Gott zuvor bereitet hat (Römer 8,29; Epheser 2,10).</p>
+<h2><del>5</del><ins>6</ins>. Die Gemeinde Jesu Christi<ins> und der Dienst des Heiligen Geistes</ins></h2>
+<p>Durch die<ins> einmalige</ins> Geistestaufe im Augenblick <del>des</del><ins>der</ins> <del>Glaubens</del><ins>Bekehrung</ins> gliedert der Heilige Geist jeden Wiedergeborenen in den einen Leib Christi ein – die weltweite Gemeinde, seine Herde und Braut, deren alleiniges Haupt Jesus Christus ist (1. Korinther 12,13; Epheser 1,22–23; 5,25–27; Johannes 10,16). Diese Gemeinde ist als lebendiger Tempel Gottes im Geist eine eigenständige Heilsgemeinschaft aus Juden und Heiden (Epheser 2,14–22; 1. Petrus 2,5).<del> Sie verwirklicht sich sichtbar in örtlichen Gemeinden unter der Leitung biblisch qualifizierter Ältester und Diakone (1. Timotheus 3,1–13; Titus 1,5–9), feiert die von Christus eingesetzten Ordnungen der Gläubigentaufe und des Abendmahls (Matthäus 28,19; 1. Korinther 11,23–26) und ist berufen zur Anbetung Gottes, zur gegenseitigen Auferbauung sowie zur Verkündigung des Evangeliums in aller Welt (Apostelgeschichte 2,42; Matthäus 28,18–20).</del></p>
+<p class="whole"><ins>Sie verwirklicht sich sichtbar in verbindlichen örtlichen Gemeinden unter der geistlichen Leitung biblisch qualifizierter Ältester und dem Dienst von Diakonen (Apostelgeschichte 14,23; 1. Timotheus 3,1–13; Titus 1,5–9). Sie feiert die von Christus eingesetzten Ordnungen der Gläubigentaufe durch Untertauchen als Bekenntnis des Glaubens (Matthäus 28,19; Apostelgeschichte 2,41; Römer 6,3–4) und des Abendmahls zum Gedächtnis in der Verkündigung des Todes des Herrn (1. Korinther 11,23–26).</ins></p>
+<p class="whole"><ins>Die apostolischen Beglaubigungszeichen (wie Zungenreden und Wunderheilungen) dienten der Bestätigung der ersten Verkündigung und der Grundlegung der Gemeinde (2. Korinther 12,12; Epheser 2,20; Hebräer 2,3–4; 1. Korinther 13,8–10). Heute baut Christus seine Gemeinde durch die Gaben des Geistes im Dienst der Liebe sowie durch die klare, verständliche Auslegung seines Wortes in Nüchternheit, Ordnung und geistlicher Prüfung (1. Korinther 14,19.26.33.40; 1. Thessalonicher 5,6.21; 1. Johannes 4,1), berufen zur Anbetung Gottes, zur gegenseitigen Auferbauung und zur weltweiten Evangelisation (Apostelgeschichte 2,42; Matthäus 28,18–20).</ins></p>
+<h2><del>6</del><ins>7</ins>.<ins> Allgemeine</ins> Berufung und Erwählung in Christus</h2>
+<p class="whole"><ins>Gott will, dass alle Menschen gerettet werden und zur Erkenntnis der Wahrheit kommen, und lädt durch die allgemeine Berufung des Evangeliums alle Menschen aufrichtig ein, zu ihm zu kommen (Matthäus 22,14; 1. Timotheus 2,4; 2. Petrus 3,9). Gott hat keinen Menschen vorab zur Verdammnis bestimmt (Hesekiel 18,23; 33,11).</ins></p>
+<p><del>Gott will, dass alle Menschen gerettet werden, und lädt durch die allgemeine Berufung des Evangeliums alle Menschen aufrichtig ein, zu ihm zu kommen (Matthäus 22,14; 1. Timotheus 2,4; 2. Petrus 3,9). </del>Christus selbst ist der Auserwählte und Geliebte Gottes (Jesaja 42,1; <ins>Matthäus 12,18; </ins>1. Petrus 2,4<ins>.6</ins>; Epheser 1,6). Diejenigen, die <del>diesem</del><ins>dem</ins> Ruf<ins> des Evangeliums</ins> nach Gottes Vorherwissen freiwillig im Glauben folgen, sind die wirksam Berufenen und erhalten „in ihm“ Anteil an seiner Erwählung <ins>vor Grundlegung der Welt </ins>(Epheser 1,4; Römer 8,28–30<ins>; 1. Petrus 1,1–2</ins>).</p>
+<h2><del>7</del><ins>8</ins>. Gottes gerechtes Gericht und der Raum seiner Barmherzigkeit</h2>
+<p><ins>- </ins>Eigene Verantwortung der Verlorenen: <del>Alle</del><ins>Durch den Sündenfall Adams werden alle</ins> Menschen<del> werden</del> mit einer sündigen Natur geboren und sind in Gedanken, Worten und Werken Sünder <ins>vor Gott </ins>(Römer<ins> 3,23;</ins> 5,12.19). Jeder urteilsfähige Mensch, der verloren geht, verschuldet die ewige Verdammnis durch seine eigene Sünde und die Ablehnung des ihm gegebenen Lichts selbst (Matthäus 25,46; 2. Thessalonicher 1,9; Offenbarung 20,15). Wer das Evangelium <ins>zu Lebzeiten </ins>nie gehört hat, wird gerecht nach dem ihm gegebenen Maßstab <ins>der allgemeinen Offenbarung in Schöpfung und Gewissen </ins>gerichtet, und niemand wird ohne <ins>eigene </ins>Schuld verurteilt (Römer 1,<ins>19–</ins>20; 2,12–16).</p>
+<p><ins>- </ins>Gläubige vor und unter dem Alten Bund: Zugleich bekennen wir, dass Gott den Menschen in den verschiedenen <del>Epochen</del><ins>Haushaltungen</ins> der Heilsgeschichte – schon vor dem Gesetz unter den Maßstäben der Unschuld, des Gewissens, menschlicher Verantwortung und der Verheißung an die Erzväter (1. Mose 3,15; 4,4–7; 9,5–6; 12,1–3; Römer 2,14–15; 5,13–14) sowie später unter dem Alten Bund des mosaischen Gesetzes (2. Mose 19,5–6; 3. Mose 18,5) – begegnet ist und alle Gläubigen jener Zeiten durch den vorausblickenden Glauben an Gott und sein verheißenes Erlösungswerk gerettet wurden (1. Mose 15,6; Römer 4,3; Hebräer 11,4–13.39–40; Daniel 12,2–3).</p>
+<p><ins>- </ins>Kinder und Menschen mit geistiger Beeinträchtigung: Ebenso vertrauen wir darauf, dass kleine Kinder (Babys) sowie Menschen mit <ins>schwerer </ins>geistiger Beeinträchtigung, die<ins> noch nicht oder</ins> nicht zu einer eigenen<ins> sittlichen</ins> Entscheidung fähig sind, durch Gottes <ins>souveräne </ins>Gnade auf der Grundlage des <del>Opfers</del><ins>vollbrachten Sühnopfers</ins> Christi errettet werden können (<del>Matthäus</del><ins>2.</ins> <del>19</del><ins>Samuel 12</ins>,<del>14</del><ins>23</ins>; Matthäus 18,10; <del>2. Samuel 12</del><ins>19</ins>,<del>23</del><ins>14</ins>).</p>
+<h2><del>8</del><ins>9</ins>. Die <ins>Entrückung, das Hochzeitsmahl des Lammes, die </ins>Wiederkunft<del> Jesu</del> Christi, das Tausendjährige Reich und die Vollendung</h2>
+<p class="whole"><ins>Am Beginn der endzeitlichen Ereignisse erwarten wir die jederzeit mögliche Entrückung der Gemeinde vor der kommenden Trübsalszeit, bei der Jesus Christus die in ihm Entschlafenen auferweckt, die lebenden Gläubigen in einem Augenblick verwandelt und sie zu sich in den Himmel aufnimmt, wo sie vor seinem Richterstuhl für ihren Dienst belohnt werden und mit ihrem Bräutigam das Hochzeitsmahl des Lammes feiern (Johannes 14,1–3; 1. Korinther 3,12–15; 15,51–52; 2. Korinther 5,10; Epheser 5,25–27; 1. Thessalonicher 1,10; 4,13–18; Offenbarung 3,10; 19,7–9).</ins></p>
+<p><del>Wir</del><ins>Nach der Trübsalszeit</ins> erwarten<ins> wir</ins> die persönliche, sichtbare Wiederkunft unseres Herrn Jesus Christus in <ins>großer </ins>Macht und Herrlichkeit <del>zur</del><ins>mit</ins> <del>Auferweckung</del><ins>den</ins> <del>der Entschlafenen und</del><ins>Seinen</ins> zur <del>Verwandlung</del><ins>Erde,</ins> <del>der</del><ins>um</ins> <del>lebenden</del><ins>seine</ins> <del>Gläubigen</del><ins>Feinde</ins> <del>(Apostelgeschichte</del><ins>zu</ins> <del>1</del><ins>richten</ins>,<del>11; 1. Korinther 15,51–52; 1. Thessalonicher 4,16–17). Nach seiner Wiederkunft wird Christus</del> den Satan<ins> für tausend Jahre zu</ins> binden und sein Tausendjähriges Friedensreich auf dieser Erde <del>aufrichten</del><ins>aufzurichten</ins>, in dem er <del>mit</del><ins>auf</ins> <del>den</del><ins>dem</ins> <del>Seinen</del><ins>Thron Davids</ins> sichtbar und gerecht regiert <ins>und Israel seine verheißenen Bundessegnungen empfängt </ins>(<del>Jesaja</del><ins>Sacharja</ins> <del>2</del><ins>14</ins>,<del>2</del><ins>4</ins>–<del>4</del><ins>9; Lukas 1,32–33; Apostelgeschichte 1,11; Römer 11,25–27</ins>; Offenbarung 19,11–16; 20,1–6).<del> Nach dem endgültigen Gericht vor dem Großen Weißen Thron wird Gott einen neuen Himmel und eine neue Erde schaffen, in denen Gerechtigkeit wohnt und Gott für immer bei den Menschen sein wird (2. Petrus 3,13; Offenbarung 20,11–15; 21,1–5).</del></p>
+<p class="whole"><ins>Nach dem letzten Aufstand Satans und dem endgültigen Gericht über alle Ungläubigen vor dem Großen Weißen Thron wird Gott einen neuen Himmel und eine neue Erde schaffen, in denen Gerechtigkeit wohnt und Gott für immer bei den erlösten Menschen sein wird (2. Petrus 3,13; Offenbarung 20,7–15; 21,1–5).</ins></p></div>
+      <p class="empty" hidden>Beide Fassungen haben denselben Wortlaut.</p>
+    </main>
+  <footer class="wrap footer">
+    <div><a href="docs/revisions/rev2.md">Original der Revision 2</a> · <a href="docs/revisions/rev3.md">Original der Revision 3</a></div>
+    <a class="action" href="#top">Nach oben<svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+  <div class="toast" role="status" hidden></div>
 </body>
 </html>

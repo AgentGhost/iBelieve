@@ -1,112 +1,277 @@
-(function () {
-  var KEY = 'glaubensgrundlagen.verse-popup';
-  var cb = document.getElementById('hover-verses');
-  if (!cb) return;
+(() => {
+  const root = document.documentElement;
+  const en = root.lang === 'en';
+  const view = document.body.dataset.view;
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
 
-  var enabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  try {
-    var stored = localStorage.getItem(KEY);
-    if (stored === '0') enabled = false;
-    else if (stored === '1') enabled = true;
-  } catch (e) { /* Speicher nicht verfügbar – Einstellung bleibt transient */ }
-  function applyMode() {
-    cb.checked = enabled;
-    document.documentElement.classList.toggle('hover-mode', enabled);
+  function read(key) {
+    try { return localStorage.getItem('glaubensgrundlagen.' + key); }
+    catch { return null; }
   }
-  cb.closest('.controls').hidden = false;
-  applyMode();
 
-  /* Popup-Element anlegen */
-  var popup = document.createElement('div');
+  function save(key, value) {
+    try { localStorage.setItem('glaubensgrundlagen.' + key, value); }
+    catch { /* Browser storage is optional. */ }
+  }
+
+  // Appearance is shared across the reader, archive and specimens.
+  const theme = one('.theme');
+  const darkMode = matchMedia('(prefers-color-scheme: dark)');
+  function setTheme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed', String(dark));
+    for (const tile of all('[data-token]')) {
+      const color = getComputedStyle(root).getPropertyValue(tile.dataset.token).trim();
+      tile.querySelector('output').textContent = color.toUpperCase();
+    }
+  }
+  theme.hidden = false;
+  setTheme((read('theme') || (darkMode.matches ? 'dark' : 'light')) === 'dark');
+  theme.addEventListener('click', () => {
+    setTheme(root.dataset.theme !== 'dark');
+    save('theme', root.dataset.theme);
+  });
+  darkMode.addEventListener('change', event => {
+    if (!read('theme')) setTheme(event.matches);
+  });
+
+  let scale = Number(read('size')) || 100;
+  const steps = all('[data-step]');
+  function typeMetrics() {
+    for (const label of all('.type-spec code')) {
+      const style = getComputedStyle(label.nextElementSibling);
+      const metrics = label.querySelector('span') || label.appendChild(document.createElement('span'));
+      metrics.textContent = Math.round(parseFloat(style.fontSize)) + ' px / ' + Math.round(parseFloat(style.lineHeight)) + ' px';
+    }
+  }
+  function setSize(value) {
+    scale = Math.min(150, Math.max(80, value));
+    root.style.setProperty('--scale', scale / 100);
+    typeMetrics();
+    for (const button of steps) {
+      const step = Number(button.dataset.step);
+      if (!step) button.querySelector('output').textContent = scale + '%';
+      button.disabled = (step < 0 && scale <= 80) || (step > 0 && scale >= 150);
+    }
+  }
+  one('.resize').hidden = false;
+  setSize(scale);
+  window.addEventListener('resize', typeMetrics);
+  steps.forEach(button => button.addEventListener('click', () => {
+    const step = Number(button.dataset.step);
+    setSize(step ? scale + step * 10 : 100);
+    save('size', scale);
+  }));
+
+  const menus = all('.menu');
+  const contents = one('.layout > .contents details');
+  const compact = matchMedia('(max-width: 820px)');
+  function closeMenus(except) {
+    menus.forEach(menu => {
+      if (menu !== except) menu.open = false;
+    });
+    if (compact.matches && contents && contents !== except) contents.open = false;
+  }
+  document.addEventListener('click', event => closeMenus(event.target.closest('details')));
+  document.addEventListener('focusin', event => closeMenus(event.target.closest('details')));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = menus.find(menu => menu.open) || (compact.matches && contents?.open && contents);
+    if (open) open.querySelector('summary').focus();
+    closeMenus();
+  });
+
+  // Keep the highlighted chapter in view in short, independently scrollable rails.
+  const links = all('.layout > .contents a');
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
+  const tabs = all('.masthead [data-page]');
+  const progress = one('.progress');
+  let active;
+  function updatePosition() {
+    const distance = root.scrollHeight - innerHeight;
+    const ratio = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+    progress.style.setProperty('--progress', ratio);
+    if (!contents) return;
+    const offset = parseFloat(getComputedStyle(chapters[0]).scrollMarginTop) + 32;
+    let index = 0;
+    for (let i = 1; i < chapters.length; i++) {
+      if (chapters[i].getBoundingClientRect().top <= offset || ratio >= .999) index = i;
+    }
+    const current = links[index];
+    if (view === 'reader') {
+      const target = scrollY > 50 ? current.hash : '';
+      for (const link of all('.masthead .language a')) {
+        if (link.hash !== target) link.hash = target;
+      }
+    }
+    if (current === active) return;
+    active?.removeAttribute('aria-current');
+    active = current;
+    active.setAttribute('aria-current', 'location');
+    if (!compact.matches && contents.open) {
+      const rail = contents.querySelector('ol');
+      const bounds = rail.getBoundingClientRect();
+      const rect = active.getBoundingClientRect();
+      if (rect.top < bounds.top) rail.scrollTop += rect.top - bounds.top;
+      if (rect.bottom > bounds.bottom) rail.scrollTop += rect.bottom - bounds.bottom;
+    }
+    if (view === 'reader') {
+      const page = current.hash === '#verlauf' ? 'history' : 'reader';
+      for (const tab of tabs) {
+        if (tab.dataset.page === page) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+      }
+    }
+  }
+  if (contents) {
+    contents.open = !compact.matches;
+    compact.addEventListener('change', () => { contents.open = !compact.matches; });
+    links.forEach(link => link.addEventListener('click', () => {
+      if (compact.matches) contents.open = false;
+    }));
+  }
+  window.addEventListener('scroll', updatePosition, { passive: true });
+  new ResizeObserver(updatePosition).observe(document.body);
+  updatePosition();
+
+  const toast = one('.toast');
+  let messageTimer;
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      toast.textContent = en ? 'Copied' : 'Kopiert';
+      toast.hidden = false;
+      clearTimeout(messageTimer);
+      messageTimer = setTimeout(() => { toast.hidden = true; }, 1800);
+    } catch {
+      window.prompt(en ? 'Copy manually' : 'Manuell kopieren', value);
+    }
+  }
+  all('[data-token]').forEach(tile => {
+    tile.addEventListener('click', () => copy(tile.querySelector('output').textContent));
+  });
+  for (const button of all('[data-link]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => copy(new URL('#' + button.dataset.link, location.href).href));
+  }
+  all('.print').forEach(button => button.addEventListener('click', () => window.print()));
+
+  const filter = one('#changes-only');
+  if (filter) {
+    one('.filter').hidden = false;
+    filter.addEventListener('change', () => {
+      one('.diff-text').classList.toggle('changes-only', filter.checked);
+      const empty = one('.empty');
+      if (empty) empty.hidden = !filter.checked || Boolean(one('.diff-text ins, .diff-text del'));
+    });
+  }
+
+  const toggle = one('#hover-verses');
+  if (!toggle) return;
+  const key = 'verse-popup';
+  const preference = view === 'design' ? '1' : read(key);
+  toggle.checked = preference === null ? matchMedia('(hover: hover) and (pointer: fine)').matches : preference === '1';
+  root.classList.toggle('hover-mode', toggle.checked);
+  toggle.closest('.reader-tools').hidden = false;
+
+  const popup = document.createElement('div');
   popup.className = 'verse-popup';
-  popup.hidden = true;
   popup.id = 'verse-preview';
   popup.setAttribute('role', 'tooltip');
+  popup.hidden = true;
   document.body.appendChild(popup);
-
-  var currentLink = null;
-
-  var closeTimer;
-  function cancelClose() { clearTimeout(closeTimer); }
-  function scheduleClose() { cancelClose(); closeTimer = setTimeout(hide, 220); }
-
+  let currentLink;
+  let closeTimer;
   function hide() {
-    cancelClose();
+    clearTimeout(closeTimer);
     popup.hidden = true;
-    if (currentLink) currentLink.removeAttribute('aria-describedby');
+    popup.replaceChildren();
+    currentLink?.removeAttribute('aria-describedby');
     currentLink = null;
   }
-
-  function blockquoteFor(link) {
-    var href = link.getAttribute('href');
-    var scope = link.closest('.block') || document;
-    var quotes = scope.querySelectorAll('.verse-col blockquote.scripture');
-    for (var i = 0; i < quotes.length; i++) {
-      var a = quotes[i].querySelector('a.passage');
-      if (a && a.getAttribute('href') === href) return quotes[i];
-    }
-    return null;
+  function scheduleClose() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(hide, 230);
   }
-
   function show(link) {
-    cancelClose();
-    if (!enabled || currentLink === link) return;
-    var src = blockquoteFor(link);
-    if (!src) { hide(); return; }
+    if (!toggle.checked || !link) return;
+    clearTimeout(closeTimer);
+    if (currentLink === link) return;
     hide();
-    popup.textContent = '';
-    var copy = src.cloneNode(true);
-    copy.querySelectorAll('a').forEach(function (a) { a.replaceWith(a.textContent); });
-    copy.querySelectorAll('iframe').forEach(function (frame) { frame.loading = 'eager'; frame.tabIndex = -1; });
+    const block = link.closest('.block');
+    if (!block) return;
+    const passage = [...block.querySelectorAll('.passage')].find(item => item.href === link.href);
+    if (!passage) return;
+    const copy = passage.closest('blockquote').cloneNode(true);
+    copy.querySelector('.context').remove();
+    copy.querySelector('.passage').replaceWith(passage.textContent);
+    const frame = copy.querySelector('iframe');
+    if (frame) {
+      frame.loading = 'eager';
+      frame.tabIndex = -1;
+    }
     popup.appendChild(copy);
     popup.hidden = false;
-
-    /* Position: unter der Zitation, im Viewport begrenzt */
-    var r = link.getBoundingClientRect();
-    var vw = document.documentElement.clientWidth;
-    var vh = document.documentElement.clientHeight;
-    var below = vh - r.bottom - 12;
-    var above = r.top - 12;
-    popup.style.maxHeight = Math.max(48, below, above) + 'px';
-    var pw = popup.offsetWidth;
-    var ph = popup.offsetHeight;
-    var left = r.left;
-    if (left + pw > vw - 8) left = Math.max(8, vw - pw - 8);
-    var top = r.bottom + 8;
-    if (top + ph > vh - 8) top = Math.max(8, r.top - ph - 8); /* oben einblenden */
-    popup.style.left = (left + window.scrollX) + 'px';
-    popup.style.top = (top + window.scrollY) + 'px';
+    popup.scrollTop = 0;
+    const rect = link.getBoundingClientRect();
+    const below = innerHeight - rect.bottom - 20;
+    const above = rect.top - one('.masthead').offsetHeight - 20;
+    popup.style.maxHeight = Math.max(60, below, above) + 'px';
+    const left = Math.max(12, Math.min(rect.left, root.clientWidth - popup.offsetWidth - 12));
+    const top = popup.offsetHeight <= below || below > above ? rect.bottom + 8 : rect.top - popup.offsetHeight - 8;
+    popup.style.left = left + scrollX + 'px';
+    popup.style.top = top + scrollY + 'px';
     currentLink = link;
     link.setAttribute('aria-describedby', popup.id);
   }
-
-  cb.addEventListener('change', function () {
-    enabled = cb.checked;
-    applyMode();
+  toggle.addEventListener('change', () => {
     hide();
-    try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
+    const offset = parseFloat(getComputedStyle(chapters[0]).scrollMarginTop);
+    const anchor = all('main .block, main .chapter-bar, #verlauf').find(element =>
+      element.getBoundingClientRect().bottom > offset);
+    const before = anchor?.getBoundingClientRect().top;
+    root.classList.toggle('hover-mode', toggle.checked);
+    if (view === 'reader') {
+      save(key, toggle.checked ? '1' : '0');
+      if (anchor && scrollY > 0) {
+        const target = Math.max(before, offset - anchor.offsetHeight + 48);
+        window.scrollBy(0, anchor.getBoundingClientRect().top - target);
+      }
+    }
   });
-
-  document.addEventListener('mouseover', function (e) {
-    if (!enabled) return;
-    var link = e.target && e.target.closest ? e.target.closest('a.verse') : null;
-    if (link) show(link);
+  document.addEventListener('mouseover', event => show(event.target.closest('a.verse')));
+  document.addEventListener('focusin', event => {
+    const link = event.target.closest('a.verse');
+    if (link) requestAnimationFrame(() => {
+      if (document.activeElement === link) show(link);
+    });
   });
-  document.addEventListener('mouseout', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a.verse') : null;
-    if (link && currentLink === link) scheduleClose();
+  // The first tap previews the verse. A second tap follows its source link.
+  let previewOnTap = false;
+  document.addEventListener('pointerdown', event => {
+    const link = event.target.closest('.block a.verse');
+    previewOnTap = event.pointerType === 'touch' && toggle.checked && link && currentLink !== link;
+    if (!link && !popup.contains(event.target)) hide();
   });
-  /* Tastatur: Fokus auf einer Zitation zeigt ebenfalls das Popup */
-  document.addEventListener('focusin', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a.verse') : null;
-    if (link) show(link);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('.block a.verse');
+    if (previewOnTap && link && event.detail) {
+      event.preventDefault();
+      show(link);
+    }
+    previewOnTap = false;
   });
-  document.addEventListener('focusout', scheduleClose);
-  popup.addEventListener('mouseenter', cancelClose);
+  document.addEventListener('mouseout', event => {
+    if (currentLink && event.target === currentLink) scheduleClose();
+  });
+  document.addEventListener('focusout', event => {
+    if (currentLink && event.target === currentLink) scheduleClose();
+  });
+  popup.addEventListener('mouseenter', () => clearTimeout(closeTimer));
   popup.addEventListener('mouseleave', scheduleClose);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') hide();
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hide();
   });
   window.addEventListener('resize', hide);
-
 })();

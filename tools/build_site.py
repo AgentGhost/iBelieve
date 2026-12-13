@@ -6,11 +6,12 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 from build_diff import build as build_diff
+from ui import (ENGLISH, GERMAN, copy_link, date_label, hero, icon, page,
+                revision_row, sidebar, verse_switch)
+from design_system import design_page
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "docs/revisions"
-GERMAN = "glaubensgrundlagen.html"
-ENGLISH = "foundations-of-faith.html"
 REFERENCE = re.compile(r"(?:[1-3] )?[A-Z][a-z]+ \d+:\d+(?:[–,]\d+)*")
 
 
@@ -42,6 +43,23 @@ def german_refs(group, catalog):
     return refs
 
 
+def verse_card(label, href, verses, english):
+    version = "NKJV" if english else "SLT"
+    lines = "".join(f'<p><span class="vn">{v["n"]}</span>{escape(v["t"])}</p>' for v in verses)
+    if english:
+        widget = "https://biblia.com/api/plugins/bibleverse?" + urlencode({
+            "theme": "header", "resourceName": "nkjv", "reference": label.replace("–", "-"), "width": "auto"
+        })
+        lines = f'<iframe loading="lazy" referrerpolicy="no-referrer" title="{escape(label)} (NKJV)" src="{escape(widget, quote=True)}"></iframe>'
+    action = "Read on Bible Gateway" if english else "Kontext lesen"
+    return f"""<blockquote class="scripture">
+      <div class="passage-ref">{icon("book")}<a class="passage" href="{href}">{escape(label)}</a>
+      <span class="badge">{version}</span>
+      <a class="context" href="{href}">{action}{icon("external")}</a></div>
+      {lines}
+    </blockquote>"""
+
+
 def paragraph(text, english, catalog):
     cards = []
     def citation(match):
@@ -62,15 +80,7 @@ def paragraph(text, english, catalog):
         for label, url, verses in refs:
             href = escape(url, quote=True)
             links.append(f'<a class="verse" href="{href}">{escape(label)}</a>')
-            version = "NKJV" if english else "SLT"
-            lines = "".join(f'<p><span class="vn">{v["n"]}</span>{escape(v["t"])}</p>' for v in verses)
-            if english:
-                widget = "https://biblia.com/api/plugins/bibleverse?" + urlencode({
-                    "theme": "header", "resourceName": "nkjv", "reference": label.replace("–", "-"), "width": "auto"
-                })
-                lines = f'<iframe loading="lazy" referrerpolicy="no-referrer" title="{escape(label)} (NKJV)" src="{escape(widget, quote=True)}"></iframe>'
-            action = "Read on Bible Gateway" if english else "Kontext lesen"
-            cards.append(f'<blockquote class="scripture"><p class="passage-ref"><a class="passage" href="{href}">{escape(label)}</a> · {version}</p>{lines}<a href="{href}">{action}</a></blockquote>')
+            cards.append(verse_card(label, href, verses, english))
         return "(" + "; ".join(links) + ")"
     pieces = re.split(r"(\([^()]*\))", text)
     prose = "".join(citation(re.fullmatch(r"\((.*)\)", part)) if part.startswith("(") else escape(part) for part in pieces)
@@ -78,73 +88,79 @@ def paragraph(text, english, catalog):
     return f'<div class="block"><p class="text">{prose}</p>{notes}</div>'
 
 
-def reader(revision, english, revisions, catalog):
-    suffix = ".en" if english else ""
-    source = SOURCES / f"rev{revision}{suffix}.md"
+def section_body(body, revision, number, en, catalog):
+    blocks = []
+    listing = False
+    for i, para in enumerate(re.split(r"\n\s*\n", body.strip())):
+        # The original German sources predate explicit Markdown list markers.
+        legacy = not en and revision == 2 and (number == "7" or (number in {"2", "3", "4"} and i > 0))
+        item = legacy or para.startswith("- ")
+        if item != listing:
+            blocks.append('<ul class="points">' if item else "</ul>")
+            listing = item
+        block = paragraph(para.removeprefix("- "), en, catalog)
+        blocks.append(f"<li>{block}</li>" if item else block)
+    if listing:
+        blocks.append("</ul>")
+    return "\n".join(blocks)
+
+
+def reader(revision, en, revisions, catalog, metadata):
+    source = SOURCES / f'rev{revision}{".en" if en else ""}.md'
     content = source.read_text("utf-8-sig").split("\n", 1)[1]
-    chunks = re.split(r"^(\d+\. [^\n]+)$", content, flags=re.M)
+    chunks = re.split(r"^(\d+)\. ([^\n]+)$", content, flags=re.M)
     sections, toc = [], []
-    for title, body in zip(chunks[1::2], chunks[2::2]):
-        number = title.split(".")[0]
-        toc.append(f'<li><a href="#s{number}">{escape(title)}</a></li>')
-        blocks = []
-        listing = False
-        for i, para in enumerate(re.split(r"\n\s*\n", body.strip())):
-            # The original German sources predate explicit Markdown list markers.
-            legacy = not english and revision == 2 and (number == "7" or (number in {"2","3","4"} and i > 0))
-            item = legacy or para.startswith("- ")
-            if item != listing:
-                blocks.append('<ul class="points">' if item else "</ul>")
-                listing = item
-            block = paragraph(para.removeprefix("- "), english, catalog)
-            blocks.append(f"<li>{block}</li>" if item else block)
-        if listing:
-            blocks.append("</ul>")
-        sections.append(f'<section id="s{number}"><h2>{escape(title)}</h2>{"".join(blocks)}</section>')
-    lang = "en" if english else "de"
-    title = "Foundations of My Faith" if english else "Glaubensgrundlagen"
-    history = "Revision history" if english else "Versionsverlauf"
-    toc.append(f'<li><a href="#verlauf">{history}</a></li>')
-    intro = ("These convictions shape my faith. This is how I understand Scripture today. Earlier versions show where my understanding has changed."
-             if english else "Diese Überzeugungen prägen meinen Glauben. Hier halte ich fest, wie ich die Bibel heute verstehe. In früheren Fassungen lässt sich nachlesen, wo sich mein Verständnis verändert hat.")
-    switch = f'<a lang="de" hreflang="de" href="{GERMAN}">Deutsch</a>' if english else f'<a lang="en" hreflang="en" href="{ENGLISH}">English</a>'
-    controls = ('<div class="controls" hidden><label><input id="hover-verses" type="checkbox"> Preview Scripture on hover</label><span class="note">Hover over a reference or focus it with the keyboard to preview the NKJV. Switch this off to read passages beneath each paragraph. Verse text is loaded from Biblia.com.</span></div>' if english else
-        '<div class="controls" hidden><label><input id="hover-verses" type="checkbox"> Bibeltexte beim Überfahren anzeigen</label><span class="note">Bei aktiviertem Schalter erscheint der Vers an der Bibelstelle, auch beim Navigieren mit der Tab-Taste. Bei ausgeschaltetem Schalter stehen die Verse unter dem jeweiligen Absatz.</span></div>')
-    metadata = json.loads((SOURCES / "history.json").read_text("utf-8-sig"))
-    items = []
+    entry = metadata.get(str(revision), {})
+    short_titles = entry.get("contents_en" if en else "contents_de", {})
+    for number, title, body in zip(chunks[1::3], chunks[2::3], chunks[3::3]):
+        section_id = f"s{number}"
+        prefix = number.zfill(2)
+        toc.append((section_id, short_titles.get(number, title), prefix))
+        blocks = section_body(body, revision, number, en, catalog)
+        sections.append(f"""<section class="chapter" id="{section_id}">
+          <div class="chapter-bar"><span class="eyebrow">{'Section' if en else 'Abschnitt'} {prefix}</span>
+            {copy_link(section_id, en)}
+          </div>
+          <h2>{escape(title)}</h2>
+          {blocks}
+        </section>""")
+
+    history = "Revision history" if en else "Versionsverlauf"
+    toc.append(("verlauf", history, icon("history")))
+    entries = []
     for i, n in reversed(list(enumerate(revisions))):
-        source_lang = ".en" if english and (SOURCES / f"rev{n}.en.md").exists() else ""
-        label = "English text" if source_lang else ("German original" if english else "Deutscher Originaltext")
-        item = f'Revision {n} · <a href="docs/revisions/rev{n}{source_lang}.md">{label}</a>'
-        if i:
-            prev = revisions[i-1]
-            compare = f"Compare with revision {prev} (German)" if english else f"Mit Revision {prev} vergleichen"
-            item += f' · <a href="vergleich-{prev}-{n}.html">{compare}</a>'
-        entry = metadata.get(str(n), {})
-        if entry.get(lang):
-            item += f'<p>{escape(entry[lang])}</p>'
-        date = entry.get("date")
-        if date:
-            item = f'<time datetime="{escape(date)}">{escape(date)}</time> · ' + item
-        items.append(f"<li>{item}</li>")
-    sections.append(f'<section id="verlauf"><h2>{history}</h2><ul>{"".join(items)}</ul></section>')
-    footer = ('Scripture references open the New King James Version® (NKJV®), © 1982 by Thomas Nelson.' if english else
-              'Bibeltexte aus der Schlachter 2000 (SLT), © Genfer Bibelgesellschaft. <a href="https://www.bibleserver.com/bible/SLT">Zur Übersetzung auf ERF Bibleserver</a>')
-    return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script></head>
-<body><a class="skip-link" href="#inhalt">{'Skip to content' if english else 'Zum Inhalt'}</a>
-<header><div class="language">{switch}</div><h1>{title}</h1><p class="subtitle">{intro}</p>{controls}</header>
-<nav class="toc" aria-labelledby="toc"><h2 id="toc">{'Contents' if english else 'Inhalt'}</h2><ol>{"".join(toc)}</ol></nav>
-<main id="inhalt" tabindex="-1">{chr(10).join(sections)}</main><footer>{footer}</footer></body></html>
-"""
+        translated = en and (SOURCES / f"rev{n}.en.md").exists()
+        entries.append(revision_row(n, revisions[i-1] if i else None, metadata, en, n == revision, translated))
+    sections.append(f'<section class="chapter" id="verlauf"><h2>{history}</h2>{"".join(entries)}</section>')
+    title = "Foundations of My Faith" if en else "Bekenntnis des Glaubens"
+    display = "Foundations of <em>My Faith</em>" if en else "Bekenntnis <em>des Glaubens</em>"
+    intro = ("These convictions shape my faith. They reflect how I understand Scripture today. Earlier versions show how my understanding has changed."
+             if en else "Diese Überzeugungen prägen meinen Glauben. Hier halte ich fest, wie ich die Bibel heute verstehe. Frühere Fassungen zeigen, wo sich mein Verständnis verändert hat.")
+    credit = ('New King James Version® (NKJV®), © 1982 Thomas Nelson. Verse previews by <a href="https://biblia.com/">Biblia</a>.'
+              if en else 'Schlachter 2000 (SLT), © Genfer Bibelgesellschaft · <a href="https://www.bibleserver.com/bible/SLT">ERF Bibleserver</a>')
+    date = date_label(entry.get('date'), en)
+    meta = f'Revision {revision}' + (f'<span class="dot"></span>{date}' if date else '')
+    content = f"""{hero(display, intro, meta)}
+    <div class="wrap layout">
+      {sidebar(toc, en, verse_switch(en))}
+      <main id="inhalt" tabindex="-1">{chr(10).join(sections)}</main>
+    </div>"""
+    return page(title, content, "reader", en, credit)
 
 
 def build():
     revisions = sorted(int(p.stem[3:]) for p in SOURCES.glob("rev*.md") if p.stem[3:].isdigit())
     latest = revisions[-1]
     catalog = passages()
-    pages = {name: reader(latest, en, revisions, catalog) for name, en in [(GERMAN, False), (ENGLISH, True)]}
+    metadata = json.loads((SOURCES / "history.json").read_text("utf-8-sig"))
+    sample_label = "1. Johannes 4,8–10"
+    url, verses = catalog[sample_label]
+    pages = {
+        GERMAN: reader(latest, False, revisions, catalog, metadata),
+        ENGLISH: reader(latest, True, revisions, catalog, metadata),
+        "design-system.html": design_page(paragraph("Gott ist Liebe (1. Johannes 4,8–10).", False, catalog),
+                                         verse_card(sample_label, escape(url), verses, False), revisions, metadata),
+    }
     for name, page in pages.items():
         (ROOT / name).write_text(page, encoding="utf-8")
     for old, new in zip(revisions, revisions[1:]):
