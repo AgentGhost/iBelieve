@@ -43,6 +43,8 @@ def diff_inline(before, after):
         else:
             if old:
                 pieces.append(f"<del>{old}</del>")
+            if old and new:
+                pieces.append('<span class="replacement" aria-hidden="true"> → </span>')
             if new:
                 pieces.append(f"<ins>{new}</ins>")
     return "".join(pieces)
