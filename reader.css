@@ -243,6 +243,57 @@ em { font-weight: 400; }
 .switch input:checked + .track::before { transform: translateX(16px); }
 .switch input:focus-visible + .track { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+/* The psalm route shares the left rail with the chapter index. */
+.rail-switch {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px;
+  margin: 6px 2px 12px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.rail-switch button { padding: 8px 11px; border-radius: 7px; color: var(--accent); font-size: .85rem; font-weight: 600; }
+.rail-switch button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.rail-switch [aria-pressed="true"] { background: var(--paper); color: var(--heading); box-shadow: 0 1px 4px #182f2221; }
+.rail-intro { font-size: .8rem; color: var(--muted); padding: 0 12px; }
+.ascents h3 {
+  color: var(--gold);
+  font: 650 .82rem/1.35 var(--sans);
+  margin: 14px 12px 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ascents .ascent-link { grid-template-columns: 2.2rem 1fr; align-items: baseline; font-weight: 600; }
+.ascents .ascent-link span { color: var(--gold); }
+.ascent-link small { grid-column: 2; font-size: .78rem; font-weight: 450; color: var(--muted); margin-top: 3px; }
+.ascents .ascent-link[aria-current] { border-radius: var(--radius) var(--radius) 0 0; }
+.ascents .ascent-link:not([aria-current]) + blockquote { display: none; }
+.ascents blockquote {
+  background: var(--soft);
+  border-radius: 0 0 var(--radius) var(--radius);
+  font: italic calc(1.05rem * var(--scale))/1.4 var(--serif);
+  padding: 0 14px 12px;
+}
+.contents .ascents blockquote a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 3px 0;
+  color: var(--accent);
+  font: 650 .8rem var(--sans);
+}
+.ascents blockquote a:hover { text-decoration: underline; }
+.ascents a:focus-visible { outline-offset: -3px; }
+@media (min-width: 821px) {
+  .layout > .contents .rail-switch ~ ol { max-height: max(150px, calc(100dvh - var(--offset) - 194px)); }
+}
+@media (max-width: 820px) {
+  .layout > .contents .rail-switch ~ ol { overflow: auto; max-height: max(120px, calc(100dvh - var(--header) - 135px)); }
+}
+
 /* Chapters and Scripture */
 .layout main { max-width: 48rem; }
 .chapter + .chapter { margin-top: var(--space-12); border-top: 1px solid var(--line); padding-top: var(--space-12); }

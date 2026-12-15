@@ -116,6 +116,67 @@ def section_body(body, revision, number, en, catalog):
     return "\n".join(blocks)
 
 
+# Published chapter anchors, independent of the order in the confession.
+ASCENTS = [
+    ("s1", 2, "Wahrheit und Lüge", "Truth and lies"),
+    ("s2", 2, "Hilfe vom Schöpfer", "Help from the Creator"),
+    ("s13", 5, "Recht und Ordnung", "Justice and order"),
+    ("s7", 3, "Die Bitte um Gnade", "A plea for grace"),
+    ("s5", 7, "Aus der Schlinge befreit", "Freed from the snare"),
+    ("s8", 1, "Geborgen wie der Zion", "Secure like Mount Zion"),
+    ("s6", 5, "Saat und Ernte", "Sowing and reaping"),
+    ("s3", 1, "Der Herr baut das Haus", "The Lord builds the house"),
+    ("s9", 1, "Auf Gottes Wegen", "Walking in God’s ways"),
+    ("s4", 4, "Zerbrochene Fesseln", "Broken bonds"),
+    ("s14", 4, "Vergebung bei Gott", "Forgiveness with God"),
+    ("s12", 2, "Vertrauen wie ein Kind", "Trust like a child"),
+    ("s10", 13, "Gottes Wohnung", "God’s dwelling place"),
+    ("s11", 1, "Eintracht unter Brüdern", "Living in unity"),
+    ("s15", 2, "Anbetung", "Worship"),
+]
+GROUPS = [
+    ("Aus der Fremde zu Gott", "From exile to God"),
+    ("Von der Not zur Geborgenheit", "From distress to safety"),
+    ("Von der Erneuerung zum Segen", "From renewal to blessing"),
+    ("Von der Bedrängnis zur Ruhe", "From affliction to rest"),
+    ("Von der Verheißung zur Anbetung", "From promise to worship"),
+]
+
+
+def ascent_list(toc, en, catalog, *, example=False):
+    chapters = {target: (label, prefix) for target, label, prefix in toc}
+    route = ASCENTS[:1] if example else ASCENTS
+    if set(chapters) != {item[0] for item in route}:
+        raise ValueError("Update the Songs of Ascent mapping for the new chapter anchors")
+    intro = "Reading themes for the 15 chapters" if en else "Lesemotive zu den 15 Kapiteln"
+    rows = []
+    for index, (target, verse, de_title, en_title) in enumerate(route):
+        psalm = 120 + index
+        label, number = chapters[target]
+        group = ""
+        if index % 3 == 0:
+            group = f'<h3>{GROUPS[index // 3][en]}</h3>'
+        if index == 0 and not example:
+            group = f'<div class="rail-intro">{intro}</div>' + group
+        if en:
+            url = f"https://www.biblegateway.com/passage/?search=Psalm+{psalm}&amp;version=NKJV"
+            text = nkjv_preview(f"Psalm {psalm}:{verse}")
+        else:
+            url = f"https://www.bibleserver.com/SLT/Psalm{psalm}"
+            text = escape(catalog[f"Psalm {psalm},{verse}"][1][0]["t"])
+        attrs = 'aria-current="location"' if example else ''
+        href = (GERMAN if example else "") + "#" + target
+        rows.append(f"""<li>{group}
+          <a class="ascent-link" href="{href}" {attrs}><span>{psalm}</span>{escape(en_title if en else de_title)}
+            <small>{number} · {escape(label)}</small></a>
+          <blockquote>{text}
+            <a href="{url}" target="_blank" rel="noopener">Psalm {psalm}{':' if en else ','}{verse} · {'NKJV' if en else 'SLT'} {icon('external')}</a>
+          </blockquote></li>""")
+    hidden = "" if example else "hidden"
+    return f'<ol class="ascents" {hidden} aria-label="{intro}">{"".join(rows)}</ol>'
+
+
+
 def reader(revision, en, revisions, catalog, metadata):
     source = SOURCES / f'rev{revision}{".en" if en else ""}.md'
     content = source.read_text("utf-8-sig").split("\n", 1)[1]
@@ -138,6 +199,7 @@ def reader(revision, en, revisions, catalog, metadata):
         </section>""")
 
     history = "Revision history" if en else "Versionsverlauf"
+    ascent = ascent_list(toc, en, catalog)
     toc.append(("verlauf", history, icon("history")))
     entries = []
     for i, n in reversed(list(enumerate(revisions))):
@@ -154,7 +216,7 @@ def reader(revision, en, revisions, catalog, metadata):
     meta = f'Revision {revision}' + (f'<span class="dot"></span>{date}' if date else '')
     content = f"""{hero(display, intro, meta)}
     <div class="wrap layout">
-      {sidebar(toc, en, verse_switch(en))}
+      {sidebar(toc, en, verse_switch(en), ascent)}
       <main id="inhalt" tabindex="-1">{chr(10).join(sections)}</main>
     </div>"""
     return page(title, content, "reader", en, credit)
@@ -167,11 +229,12 @@ def build():
     metadata = json.loads((SOURCES / "history.json").read_text("utf-8-sig"))
     sample_label = "1. Johannes 4,8–10"
     url, verses = catalog[sample_label]
+    motif = ascent_list([("s1", metadata[str(latest)]["contents_de"]["1"], "01")], False, catalog, example=True)
     pages = {
         GERMAN: reader(latest, False, revisions, catalog, metadata),
         ENGLISH: reader(latest, True, revisions, catalog, metadata),
         "design-system.html": design_page(paragraph("Gott ist Liebe (1. Johannes 4,8–10).", False, catalog),
-                                         verse_card(sample_label, escape(url), verses, False), revisions, metadata),
+                                         verse_card(sample_label, escape(url), verses, False), revisions, metadata, motif),
     }
     for name, page in pages.items():
         (ROOT / name).write_text(page, encoding="utf-8")

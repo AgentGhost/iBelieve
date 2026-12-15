@@ -83,7 +83,40 @@
   });
 
   // Keep the highlighted chapter in view in short, independently scrollable rails.
-  const links = all('.layout > .contents a');
+  const links = all('.layout > .contents ol:not(.ascents) a');
+  const switcher = contents?.querySelector('.rail-switch');
+  const psalms = contents?.querySelector('.ascents');
+  const motifs = all('.layout > .contents .ascent-link');
+  const chapterList = contents?.querySelector('ol');
+  function revealRow() {
+    if (!contents?.open) return;
+    const rail = contents.querySelector('ol:not([hidden])');
+    const row = rail.querySelector('[aria-current]')?.closest('li');
+    if (!row) return;
+    const bounds = rail.getBoundingClientRect();
+    const rect = row.getBoundingClientRect();
+    if (rect.top < bounds.top || rect.height > bounds.height) rail.scrollTop += rect.top - bounds.top;
+    else if (rect.bottom > bounds.bottom) rail.scrollTop += rect.bottom - bounds.bottom;
+  }
+  function selectRail(usePsalms) {
+    psalms.hidden = !usePsalms;
+    chapterList.hidden = usePsalms;
+    for (const button of switcher.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', (button.dataset.rail === 'psalms') === usePsalms);
+    }
+    revealRow();
+  }
+  if (switcher) {
+    switcher.hidden = false;
+    selectRail(read('rail') === 'psalms');
+    switcher.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      selectRail(button.dataset.rail === 'psalms');
+      save('rail', button.dataset.rail);
+    });
+    contents.addEventListener('toggle', revealRow);
+  }
   const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
   const tabs = all('.masthead [data-page]');
   const progress = one('.progress');
@@ -109,13 +142,11 @@
     active?.removeAttribute('aria-current');
     active = current;
     active.setAttribute('aria-current', 'location');
-    if (!compact.matches && contents.open) {
-      const rail = contents.querySelector('ol');
-      const bounds = rail.getBoundingClientRect();
-      const rect = active.getBoundingClientRect();
-      if (rect.top < bounds.top) rail.scrollTop += rect.top - bounds.top;
-      if (rect.bottom > bounds.bottom) rail.scrollTop += rect.bottom - bounds.bottom;
+    for (const link of motifs) {
+      if (link.hash === current.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
+    revealRow();
     if (view === 'reader') {
       const page = current.hash === '#verlauf' ? 'history' : 'reader';
       for (const tab of tabs) {
@@ -127,7 +158,7 @@
   if (contents) {
     contents.open = !compact.matches;
     compact.addEventListener('change', () => { contents.open = !compact.matches; });
-    links.forEach(link => link.addEventListener('click', () => {
+    [...links, ...motifs].forEach(link => link.addEventListener('click', () => {
       if (compact.matches) contents.open = false;
     }));
   }
@@ -274,7 +305,9 @@
         loadPassage(entry.target);
       }
     }, { rootMargin: '240px' });
-    all('.block .nkjv').forEach(container => nearby.observe(container));
+    all('.block .nkjv, .ascents .nkjv').forEach(container => nearby.observe(container));
+    const verseSize = new ResizeObserver(revealRow);
+    all('.ascents .nkjv').forEach(verse => verseSize.observe(verse));
   }
 
   function show(link) {

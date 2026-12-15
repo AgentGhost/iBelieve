@@ -20,7 +20,7 @@ def specimen(title, content):
     return f'<div class="specimen"><h3>{title}</h3><div class="sample">{content}</div></div>'
 
 
-def design_page(example, card, revisions, metadata):
+def design_page(example, card, revisions, metadata, motif):
     sections, toc = [], []
 
     def section(target, label, content):
@@ -56,7 +56,8 @@ def design_page(example, card, revisions, metadata):
         <nav class="contents example-nav" aria-label="Beispiel für die Kapitelnavigation"><ol>
           <li><a href="#navigation" aria-current="location"><span>01</span>Navigation</a></li>
           <li><a href="#aktionen"><span>02</span>Bedienelemente</a></li>
-        </ol></nav>"""))
+        </ol></nav>""") + specimen("Stufenpsalmen · aktives Lesemotiv", f"""
+        <nav class="contents example-nav" aria-label="Beispiel für die Stufenpsalmen">{motif}</nav>"""))
     section("aktionen", "Bedienelemente", specimen("Links und Schaltflächen", f"""
         <div class="row"><a class="action" href="{GERMAN}">{icon("left")}Zum Bekenntnis</a>
           <a class="verse" href="{GERMAN}#s1">Die Heilige Schrift</a>
