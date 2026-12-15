@@ -242,6 +242,24 @@ def build():
     if len(revisions) > 1:
         build_diff(*revisions[-2:], ROOT / "glaubensgrundlagen-diff.html")
 
+    names = list(pages) + [f"vergleich-{a}-{b}.html" for a, b in zip(revisions, revisions[1:])]
+    if len(revisions) > 1:
+        names.append("glaubensgrundlagen-diff.html")
+    versions = {}
+    for name in names:
+        html = (ROOT / name).read_text("utf-8")
+        versions[name] = re.search(r'data-build="([a-f0-9]{12})"', html)[1]
+    (ROOT / "versions.json").write_text(json.dumps(versions, indent=2) + "\n", encoding="utf-8")
+    de, en = (f"{name}?v={versions[name]}" for name in (GERMAN, ENGLISH))
+    index = f"""<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaubensgrundlagen</title>
+<script>location.replace("{de}" + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url={de}"></noscript></head>
+<body><a href="{de}">Glaubensgrundlagen lesen</a> · <a lang="en" href="{en}">Read in English</a></body></html>
+"""
+    (ROOT / "index.html").write_text(index, encoding="utf-8")
+
 
 if __name__ == "__main__":
     build()

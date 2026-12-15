@@ -1,6 +1,14 @@
 """Shared markup for the static reader, comparisons and component catalogue."""
 from datetime import date
 from html import escape
+from hashlib import sha256
+from pathlib import Path
+
+
+def asset_url(name):
+    source = (Path(__file__).resolve().parents[1] / name).read_text("utf-8")
+    return f"{name}?v={sha256(source.encode()).hexdigest()[:12]}"
+
 
 GERMAN = "glaubensgrundlagen.html"
 ENGLISH = "foundations-of-faith.html"
@@ -90,15 +98,15 @@ def topbar(active, en):
 
 def page(title, content, active, en=False, credit=""):
     lang = "en" if en else "de"
-    return f"""<!doctype html>
+    html = f"""<!doctype html>
 <html lang="{lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{escape(title)} · iBelieve</title>
-  <link rel="stylesheet" href="reader.css">
-  <script defer src="reader.js"></script>
+  <link rel="stylesheet" href="{asset_url("reader.css")}">
+  <script defer src="{asset_url("reader.js")}"></script>
 </head>
 <body id="top" data-view="{active}">
   <a class="skip" href="#inhalt">{'Skip to content' if en else 'Zum Inhalt'}</a>
@@ -112,6 +120,8 @@ def page(title, content, active, en=False, credit=""):
 </body>
 </html>
 """
+    version = sha256(html.encode()).hexdigest()[:12]
+    return html.replace('<html lang=', f'<html data-build="{version}" lang=', 1)
 
 
 def hero(title, subtitle, eyebrow):

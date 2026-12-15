@@ -5,6 +5,24 @@
   const one = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
 
+  // Revalidate bookmarked pages without downloading the entire reader on every visit.
+  async function checkBuild() {
+    if (!root.dataset.build || !/^https?:$/.test(location.protocol)) return;
+    try {
+      const response = await fetch('versions.json?check=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) return;
+      const versions = await response.json();
+      const url = new URL(location.href);
+      const latest = versions[url.pathname.split('/').pop()];
+      if (!/^[a-f0-9]{12}$/.test(latest) || latest === root.dataset.build) return;
+      // A rollout can briefly serve older HTML even for the new URL.
+      if (url.searchParams.get('v') === latest) return;
+      url.searchParams.set('v', latest);
+      location.replace(url);
+    } catch { /* Keep the current copy readable offline. */ }
+  }
+  window.addEventListener('pageshow', checkBuild);
+
   function read(key) {
     try { return localStorage.getItem('glaubensgrundlagen.' + key); }
     catch { return null; }

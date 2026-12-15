@@ -6,9 +6,11 @@ Eine persönliche Darstellung meines Glaubens. [Deutsch lesen](glaubensgrundlage
 
 Lokal öffnet man `index.html`. Die statischen Dateien im Projektstamm eignen sich für GitHub Pages. Als Veröffentlichungsquelle den gewünschten Branch und dessen Stammverzeichnis wählen. Die Adresse der deutschen Hauptseite und der bisherige Vergleichslink bleiben erhalten.
 
+Der Build erzeugt auch `index.html` und `versions.json`. Beide Dateien gehören zu jeder Veröffentlichung. Beim Öffnen über HTTP oder HTTPS prüft die Seite anhand von `versions.json`, ob eine neuere Fassung verfügbar ist. Beim Wechsel bleiben Kapitel und URL-Parameter erhalten. Ohne Netzverbindung bleibt die geladene Fassung lesbar.
+
 Die deutsche Seite enthält die lokalen SLT-Bibeltexte. Die englische Übersetzung verwendet die NKJV über die [Versvorschau von Bible Gateway](https://www.biblegateway.com/share/tooltips/). Dafür ist eine Internetverbindung erforderlich. Jede englische Zitation verlinkt zusätzlich direkt zur NKJV bei Bible Gateway. Die englische Übersetzung gibt den deutschen Text wieder. Für die Entwicklung der Glaubensaussagen ist der deutsche Revisionsverlauf maßgeblich.
 
-Bei eingeschalteter Vorschau erscheint die Stelle beim Überfahren oder beim Tastaturfokus. Andernfalls steht sie unter dem Absatz, auch innerhalb einer Aufzählung. Auf Touchgeräten ist die Absatzansicht voreingestellt. Der Browser merkt sich die Auswahl. Ohne JavaScript erscheint die Absatzansicht.
+Bei eingeschaltetem „Verse im Text“ stehen die Verse unter dem Absatz, auch innerhalb einer Aufzählung. Bei ausgeschaltetem Schalter öffnet sich die Vorschau per Maus, Tastatur oder Antippen. Auf Touchgeräten ist die Absatzansicht voreingestellt. Der Browser merkt sich die Auswahl. Ohne JavaScript erscheint die Absatzansicht.
 
 ## Gestaltung und Bedienung
 
