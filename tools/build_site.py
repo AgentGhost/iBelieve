@@ -124,7 +124,8 @@ def reader(revision, en, revisions, catalog, metadata):
     entry = metadata.get(str(revision), {})
     short_titles = entry.get("contents_en" if en else "contents_de", {})
     for number, title, body in zip(chunks[1::3], chunks[2::3], chunks[3::3]):
-        section_id = f"s{number}"
+        # Keep published chapter links intact when sections change position.
+        section_id = entry.get("section_ids", {}).get(number, f"s{number}")
         prefix = number.zfill(2)
         toc.append((section_id, short_titles.get(number, title), prefix))
         blocks = section_body(body, revision, number, en, catalog)

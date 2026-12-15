@@ -1,0 +1,161 @@
+# Revision 7 — Foundations of My Faith
+
+1. Holy Scripture
+
+We believe that the whole Holy Scripture – consisting of the 66 canonical books of the Old and New Testaments without the Apocrypha (70 books if the five books of Psalms are counted separately) – was given verbally and completely by the Holy Spirit (verbally inspired) (2 Timothy 3:16–17; 2 Peter 1:20–21; 1 Corinthians 2:13; 1 Thessalonians 2:13).
+
+We understand this verbal inspiration to be organic and dynamic. Throughout their lives God prepared the authors for their task. Under the guidance of the Holy Spirit, each author’s personality remained fully intact. God deliberately drew on each writer’s character, temperament, language and cultural background. In their own distinctive styles, they chose the very words God intended to communicate to us.
+
+At the beginning of his Gospel, Luke explains how he carefully investigated everything so that he could write an orderly account (Luke 1:1–4). Paul addresses the Galatians as his children and expresses his deep concern for them (Galatians 4:19–20). Peter illustrates the ministry of elders with the image of a shepherd caring for his flock (1 Peter 5:2–4).
+
+In the original manuscripts the Bible is infallible and entirely free from error in all its statements, including all historical and scientific claims (Psalm 119:160; Matthew 5:18; John 10:35; John 17:17). Since the biblical canon was closed with the apostolic testimony (Jude 1:3; Revelation 22:18–19), we expect no new extra-biblical revelations or prophecies. Scripture alone is the authoritative word of God and our highest, inerrant authority for what we believe, teach and proclaim, and for how we live.
+
+God’s word endures forever. Through Scripture God makes us wise for salvation through faith in Jesus Christ and equips us for every good work (Psalm 119:89; 2 Timothy 3:15–17).
+
+2. The triune God, his nature and his eternal love
+
+We confess the one living and true God, who exists eternally in three persons – the Father, the Son and the Holy Spirit. They are of one essence and equal in power, and they live in perfect fellowship and selfless love (Deuteronomy 6:4; Matthew 28:19; John 14:16; John 17:24; 1 John 4:8,16).
+
+God revealed his name יהוה (Yahweh) to Moses. He is spirit, eternal and unchanging. He knows all things, is present everywhere and rules over all things by his almighty power (Exodus 3:14–15; John 4:24; Psalm 90:2; Psalm 139:1–10; Psalm 115:3; James 1:17).
+
+God is holy and just, faithful, gracious and merciful. He alone is worthy of all honour and worship (Isaiah 6:3; Exodus 34:6–7; Revelation 4:11).
+
+In perfect love, which exists eternally within the triune God and reaches out to his whole creation (John 17:24; 1 John 4:8–10), God devised the plan of redemption. In this love he shows mercy to his fallen creation (John 3:16; 1 John 4:9–10). Through the substitutionary sacrifice of his incarnate Son, Jesus Christ, he accomplished reconciliation once for all and made it available to everyone (Hebrews 9:12; Hebrews 10:10; 2 Corinthians 5:19; 1 John 2:2).
+
+3. Creation, humanity and the fall
+
+Out of the overflowing fullness of his love and for his own glory, God created heaven, earth and everything in it by his almighty word out of nothing in six literal days and judged everything to be very good (Genesis 1:1,31; Genesis 2:1–3; Exodus 20:11; Hebrews 11:3). As the crown of creation he made man and woman in his image and likeness for fellowship with him (Genesis 1:26–27; Genesis 2:7,18–24).
+
+The Holy Spirit was active in creation (Genesis 1:1–3). We believe that God created Adam and Eve, the first human beings, directly and that they did not come into being through evolution (Genesis 1:26–27; Genesis 2:7,18–24).
+
+God created Adam and Eve in holiness and gave them his command. Tempted by Satan, they freely chose to disobey God (Genesis 2:16–17; Genesis 3:1–7).
+
+Since Adam’s fall, sin has pervaded every part of human nature. By nature we are spiritually dead and entangled in sin. We cannot redeem ourselves and are eternally lost without redemption through Jesus Christ (Romans 3:10–12; Romans 5:12,19; Ephesians 2:1–3; 2 Thessalonians 1:9; Luke 16:26).
+
+4. Angels, Satan and the fallen spirits
+
+God created the angels as holy spirits. They serve him, and he sends them to minister to those who will inherit salvation. We must not worship angels (Colossians 1:16; Hebrews 1:14; Revelation 22:8–9).
+
+Some angels rebelled against God. Satan is a liar and God’s adversary. He and the demons wage war against believers (2 Peter 2:4; Jude 1:6; John 8:44; Ephesians 6:10–12).
+
+Jesus Christ triumphed over the powers of darkness on the cross. Satan will be bound for a thousand years and, after his final rebellion, will be cast into the lake of fire forever (John 12:31; Colossians 2:15; Revelation 20:1–3,10).
+
+5. The person and redeeming work of Jesus Christ
+
+We confess that Jesus Christ, the eternal Son of God, became human for our sake. He was conceived by the Holy Spirit and born of the virgin Mary. In one person he is fully God and fully human (John 1:1,14; Isaiah 7:14; Matthew 1:18–25; Luke 1:35; Colossians 2:9).
+
+He lived without sin in perfect obedience to his Father, fulfilled God’s law and is the only mediator between God and humanity (Hebrews 4:15; Philippians 2:5–8; 1 Timothy 2:5).
+
+We are redeemed from sin solely through his sacrificial death in our place on the cross. He bore our guilt and shed his precious blood for us (Isaiah 53:4–5; 2 Corinthians 5:21; Ephesians 1:7; 1 Peter 1:18–19).
+
+We believe that Jesus Christ died for our sins, was buried and rose bodily from the dead on the third day (Romans 1:1–4,16; 1 Corinthians 15:1–4; Acts 2:32–36). He ascended into heaven and was exalted to the right hand of God the Father. There he intercedes for us as our High Priest and Advocate (Acts 1:9–11; Romans 8:34; Hebrews 7:25; 1 John 2:1).
+
+6. The work of the Holy Spirit and the proclamation of the gospel
+
+Although Christ has accomplished reconciliation for all people, it becomes personally effective only where the gospel of Jesus Christ is proclaimed. Through this saving message of his death for our sins and his bodily resurrection, the Holy Spirit works graciously in those who hear it (1 Corinthians 15:1–4; Romans 10:17):
+
+- He convicts him of sin, righteousness and judgment (John 16:8–11; Romans 10:17).
+
+- He opens his spiritual eyes to the truth of the gospel (Acts 26:18; 2 Corinthians 4:6).
+
+- He inwardly frees his will through preceding grace so that he can decide freely without coercion (John 12:32).
+
+7. The human response – repentance and saving faith
+
+In response to this convicting and liberating work of the Holy Spirit, every hearer answers on his own responsibility, by either stubbornly rejecting the gospel of Christ (Acts 7:51; John 12:48) or receiving it in faith, by:
+
+- confessing his guilt before God in unfeigned repentance – a profound change of mind and heart (Acts 3:19; Acts 17:30),
+
+- turning from darkness to light and from the dominion of Satan to God (Acts 26:18; 1 Thessalonians 1:9) and
+
+- entrusting himself to Jesus Christ alone as his personal Savior and Lord in trust (Acts 16:31; Romans 10:9–10).
+
+This saving faith is no human merit and no prior achievement through good works, but solely the channel mediated through Christ by which the free gift of grace is received (Ephesians 2:8–9; Titus 3:5).
+
+Repentance and faith are inseparable. The gracious work of the Holy Spirit makes them possible, and each person is responsible for making this response to the gospel freely and personally (Acts 11:18; Acts 16:31; Ephesians 2:8–9).
+
+8. Justification, the new birth, eternal security and sanctification
+
+In the same moment of this faith God grants the person complete salvation in Christ (Colossians 2:9–10; Ephesians 1:3; 2 Peter 1:3):
+
+- Justification: In justification God forgives all the believer’s sins and credits the perfect righteousness of Jesus Christ to the believer by grace alone through faith. The believer thus has peace with God (Romans 3:24,28; Romans 4:4–8; Romans 5:1,9,19; Philippians 3:9).
+
+- Becoming God’s child and the new birth: God gives the believer the right to become his child (John 1:12). Everyone must be born again to enter the kingdom of God (John 3:3–6). The new birth is the work of the Holy Spirit alone. Through it he gives believers the very life of Jesus Christ – a new, imperishable life that is eternal and therefore can never be lost (John 1:13; Romans 8:10; Galatians 2:20; 1 Peter 1:23; 1 John 5:11–13).
+
+- Sealing and eternal security: The Holy Spirit permanently dwells in the believer (Romans 8:9; 1 Corinthians 6:19) and seals him for the day of redemption into unloseable, eternal security in the hand of the Father and the Son (John 10:28–29; Ephesians 1:13–14; Ephesians 4:30; 2 Timothy 2:13).
+
+- Assurance of salvation and self-examination: The Spirit testifies to the child of God the assurance of salvation (Romans 8:16; 1 John 5:13); at the same time Scripture calls him to examine himself soberly whether he stands in the faith (2 Corinthians 13:5).
+
+- Sanctification and a changed life: The genuine new birth shows itself in a changed way of life (2 Corinthians 5:17). Since the sinful nature (the flesh) remains until the redemption of our body, the believer on this earth is in a lifelong process of growth in sanctification – without reaching sinless perfection (Romans 7:18–25; Galatians 5:16–17; Philippians 3:12–14; 1 John 1:8–10) – called to become ever more like the image of Christ and to walk in the good works that God prepared in advance (Romans 8:29; Ephesians 2:10).
+
+Even in this life Christ frees us from the guilt and penalty of sin and breaks its dominion over us (Ephesians 1:7; Romans 8:1; Romans 6:14). Those who die in Christ are with him and free from the presence of sin (Philippians 1:23; Hebrews 12:23). When those who have fallen asleep are raised and living believers are transformed, our bodies too will be redeemed (Romans 8:23; 1 Corinthians 15:51–52; 1 Corinthians 15:53).
+
+The Holy Spirit teaches and guides us and intercedes for us in our weakness (John 14:26; Romans 8:26). We grow in faith as we listen to God’s word, pray, keep watch, deny ourselves and follow Christ daily (2 Timothy 3:15–17; Matthew 26:41; Luke 9:23).
+
+Our heavenly Father disciplines us in love so that we may share in his holiness. Our love for our brothers and sisters shows that we belong to Christ (Hebrews 12:5–11; John 13:34–35; 1 John 3:14).
+
+9. The universal call, election and predestination
+
+God desires all people to be saved and to come to a knowledge of the truth, and through the general call of the gospel he sincerely invites everyone to come to him (Matthew 22:14; 1 Timothy 2:4; 2 Peter 3:9). God has not predetermined anyone for condemnation (Ezekiel 18:23; Ezekiel 33:11).
+
+Christ himself is God's chosen and beloved one (Isaiah 42:1; Matthew 12:18; 1 Peter 2:4,6; Ephesians 1:6). Those who, in accordance with God's foreknowledge, freely respond to the call of the gospel in faith are the effectually called and receive a share in his election “in him” before the foundation of the world (Ephesians 1:4; Romans 8:28–30; 1 Peter 1:1–2).
+
+In accordance with God’s foreknowledge, those united with Christ by faith are predestined to be conformed to the image of his Son, sanctified and ultimately glorified with him (Romans 8:28–30; Ephesians 1:4; 1 Peter 1:1–2).
+
+10. Law and gospel
+
+We confess that God’s moral will expresses his unchanging, holy character. God gave the law of Moses to Israel under the old covenant. The law is holy, yet it cannot justify the sinner. God accomplished through his Son what the law could not accomplish because of the weakness of the flesh (Romans 3:24,28; Romans 7:12; Romans 8:3–4).
+
+The believer lives under grace and is called by the Holy Spirit to obey the law of Christ. We fulfil this law by bearing one another’s burdens (Romans 6:14; 1 Corinthians 9:20–21; Galatians 6:2).
+
+11. The church of Jesus Christ and the gifts of the Holy Spirit
+
+Through the one-time baptism of the Spirit at the moment of conversion, the Holy Spirit unites every born-again person into the one body of Christ – the worldwide church, his flock and bride, whose sole head is Jesus Christ (1 Corinthians 12:13; Ephesians 1:22–23; Ephesians 5:25–27; John 10:16). As God's living temple in the Spirit, this church is a distinct community of salvation made up of Jews and Gentiles (Ephesians 2:14–22; 1 Peter 2:5).
+
+It takes visible form in binding local congregations under the spiritual leadership and ministry of biblically qualified elders and deacons (Acts 14:23; 1 Timothy 3:1–13; Titus 1:5–9).
+
+We meet regularly to pray, hear God’s word, break bread and encourage one another. Following the example of the early Christians, we gather on the first day of the week. We are free from the Sabbath obligation of the old covenant (Acts 2:42; Acts 20:7; Hebrews 10:24–25; Colossians 2:16–17).
+
+The Holy Spirit dwells permanently in everyone who has been born again (John 14:16; Romans 8:9; Ephesians 1:13–14). Every believer is also called to surrender fully to God, trust his promises and be filled with the Holy Spirit again and again (Romans 12:1–2; Ephesians 3:16–19; Ephesians 5:18–21). This filling is evident in a life shaped by Christ, in the fruit of the Spirit and in the power to serve (Galatians 5:22–23; Acts 4:31).
+
+The apostolic attestation signs (such as tongues and miraculous healings) served to confirm the first proclamation and the foundation of the church (2 Corinthians 12:12; Ephesians 2:20; Hebrews 2:3–4; 1 Corinthians 13:8–10). Today Christ builds his church through the gifts of the Spirit in the service of love as well as through the clear, understandable exposition of his word in sobriety, order and spiritual discernment (1 Corinthians 14:19,26,33,40; 1 Thessalonians 5:6,21; 1 John 4:1), called to the worship of God, to mutual edification and to worldwide evangelization (Acts 2:42; Matthew 28:18–20).
+
+12. Baptism and the Lord’s Supper
+
+Jesus Christ gave his church baptism and the Lord’s Supper. Those who believe in him publicly confess their faith through baptism by immersion in the name of the Father, the Son and the Holy Spirit. Baptism pictures their death and burial with Christ and their resurrection with him to new life (Matthew 28:19; Acts 2:41; Romans 6:3–4; Colossians 2:12).
+
+Believer’s baptism is required for membership in a local church (Acts 2:41).
+
+In the Lord’s Supper we remember Jesus Christ and proclaim his death until he comes. The bread and the cup signify his body given for us and his blood shed for us. The elements remain unchanged. (1 Corinthians 11:23–26).
+
+The Lord’s Supper always involves judgment. Either we judge ourselves or the Lord judges us. Each of us should therefore examine ourselves before eating the bread and drinking from the cup. Whoever eats and drinks without discerning the Lord’s body eats and drinks judgment upon themselves (1 Corinthians 11:27–29). When the Lord judges us, he disciplines us so that we may not be condemned with the world (1 Corinthians 11:30–32).
+
+13. Christians, civil authorities and conscience
+
+We confess that God has appointed civil authorities to maintain public order and restrain evil. Christians are called to pray for those who govern, treat them with respect and obey their lawful commands (Romans 13:1–7; 1 Timothy 2:1–4; 1 Peter 2:13–17).
+
+When human demands conflict with God’s revealed will, we must obey God rather than human beings. Jesus Christ alone is Lord of our conscience (Acts 5:29).
+
+14. God’s righteous judgment and the scope of his mercy
+
+- The responsibility of those who are lost: Through Adam's fall all people are born with a sinful nature and are sinners before God in thought, word and deed (Romans 3:23; Romans 5:12,19). Every person capable of moral judgment who is lost bears responsibility for eternal condemnation through personal sin and rejection of the light given to them (Matthew 25:46; 2 Thessalonians 1:9; Revelation 20:15). Those who have never heard the gospel in their lifetime are judged justly according to the standard of general revelation in creation and conscience given to them, and no one is condemned without guilt (Romans 1:19–20; Romans 2:12–16).
+
+- Believers before and under the old covenant: We also confess that God has dealt with people throughout the different dispensations of salvation history. Before the law, he dealt with them according to innocence, conscience, human responsibility and the promise to the patriarchs (Genesis 3:15; Genesis 4:4–7; Genesis 9:5–6; Genesis 12:1–3; Romans 2:14–15; Romans 5:13–14), and later under the old covenant of the Mosaic law (Exodus 19:5–6; Leviticus 18:5). All believers in those times were saved through faith in God that looked ahead to his promised work of redemption (Genesis 15:6; Romans 4:3; Hebrews 11:4–13,39–40; Daniel 12:2–3).
+
+- Children and people with intellectual disabilities: We likewise trust that infants and people with severe intellectual disabilities, who are not yet or not capable of a decision of their own, can be saved by God's sovereign grace on the basis of Christ's completed sacrifice (2 Samuel 12:23; Matthew 18:10; Matthew 19:14).
+
+15. The return of Jesus Christ and the eternal consummation
+
+Our living hope is that our Lord Jesus Christ will come in person to take his church to himself. We believe this rapture may occur at any moment before the coming tribulation. Christ will raise those who have fallen asleep in him, transform living believers in an instant and take them all together to be with him in heaven (John 14:1–3; 1 Corinthians 15:51–52; 1 Thessalonians 1:10; 1 Thessalonians 4:13–18; Revelation 3:10).
+
+Before the judgment seat of Christ, each believer will personally give an account of their life and service. Christ will test their works. They may receive a reward or lose it, yet their eternal salvation remains secure (Romans 14:10–12; 2 Corinthians 5:10; 1 Corinthians 3:11–15). The church will celebrate the marriage supper of the Lamb with her Bridegroom (Ephesians 5:25–27; Revelation 19:7–9).
+
+A time of great tribulation will come upon the earth. During that time the man of lawlessness will be revealed and will deceive many. Scripture foretells the day of the Lord as a day of wrath and judgment (2 Thessalonians 2:3–4,7–10; Zephaniah 1:14–18).
+
+After the tribulation we expect our Lord Jesus Christ to return personally and visibly to the earth with his people in great power and glory (Matthew 24:30; Revelation 1:7; Zechariah 12:10; Acts 1:11). He will judge his enemies, bind Satan for a thousand years and establish his thousand-year kingdom of peace on this earth. He will reign visibly and justly on David’s throne, and Israel will receive the blessings God promised in his covenants (Zechariah 14:4–9; Luke 1:32–33; Romans 11:25–27; Revelation 19:11–16; Revelation 20:1–6).
+
+After the thousand-year reign and Satan’s final rebellion, the unredeemed dead will rise bodily and be judged according to their works before the great white throne. Anyone whose name is not found in the book of life will be cast into the lake of fire. This is the second death, eternal punishment (John 5:28–29; Revelation 20:7–15; Revelation 21:8).
+
+Heaven and earth will pass away (Matthew 24:35; 2 Peter 3:7). God will create a new heaven and a new earth in which righteousness dwells (Isaiah 65:17; 2 Peter 3:13).
+
+We look forward to the eternal kingdom of God in all its glory. God will dwell with the redeemed forever, and they will see his face. God will be all in all (Revelation 21:1–5; Revelation 22:3–5; 1 Corinthians 15:24–28).

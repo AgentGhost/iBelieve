@@ -1,0 +1,161 @@
+# Revision 7 — Bekenntnis des Glaubens
+
+1. Die Heilige Schrift
+
+Wir glauben, dass die gesamte Heilige Schrift – bestehend aus den 66 kanonischen Büchern des Alten und Neuen Testaments ohne Apokryphen (70 Bücher, wenn man die fünf Bücher des Psalters einzeln zählt) – durch den Heiligen Geist wörtlich und vollständig eingegeben (verbalinspiriert) ist (2. Timotheus 3,16–17; 2. Petrus 1,20–21; 1. Korinther 2,13; 1. Thessalonicher 2,13).
+
+Wir verstehen diese Verbalinspiration als organisch und dynamisch. Gott bereitete die Verfasser durch ihre ganze Lebensgeschichte auf ihren Dienst vor. Unter der Leitung des Heiligen Geistes blieb ihre Persönlichkeit vollständig erhalten. Gott gebrauchte bewusst ihren Charakter, ihr Temperament, ihre Sprache und ihren kulturellen Hintergrund. So wählten sie in ihrem eigenen Stil genau die Worte, die Gott uns mitteilen wollte.
+
+So beschreibt Lukas zu Beginn seines Evangeliums, wie er allem sorgfältig nachging, um die Ereignisse der Reihe nach darzustellen (Lukas 1,1–4). Paulus spricht die Galater als seine Kinder an und lässt sie seine tiefe Sorge um sie spüren (Galater 4,19–20). Petrus veranschaulicht den Dienst der Ältesten am Bild des Hirten, der für seine Herde sorgt (1. Petrus 5,2–4).
+
+In den ursprünglichen Handschriften ist die Bibel in allen ihren Aussagen – einschließlich aller geschichtlichen und naturwissenschaftlichen Angaben – absolut unfehlbar und unbeschränkt irrtumslos (Psalm 119,160; Matthäus 5,18; Johannes 10,35; 17,17). Da der biblische Kanon mit dem apostolischen Zeugnis abgeschlossen ist (Judas 3; Offenbarung 22,18–19), erwarten wir keine neuen außerbiblischen Offenbarungen oder Prophetien. Die Schrift allein ist das vollmächtige Wort Gottes und unsere höchste, unfehlbare Autorität für unseren Glauben, unsere Lehre und Verkündigung sowie unsere Lebensführung.
+
+Gottes Wort bleibt in Ewigkeit. Durch die Heilige Schrift macht Gott uns weise zur Errettung durch den Glauben an Jesus Christus und rüstet uns zu jedem guten Werk aus (Psalm 119,89; 2. Timotheus 3,15–17).
+
+2. Der dreieinige Gott, sein Wesen und seine ewige Liebe
+
+Wir bekennen den einen, lebendigen und wahren Gott, der von Ewigkeit her in drei Personen besteht – Vater, Sohn und Heiliger Geist. Sie sind wesensgleich und von gleicher Macht. Sie leben in vollkommener Gemeinschaft und selbstloser Liebe (5. Mose 6,4; Matthäus 28,19; Johannes 14,16; 17,24; 1. Johannes 4,8.16).
+
+Gott hat sich Mose mit seinem Namen יהוה (Jahwe) offenbart. Er ist Geist, ewig und unveränderlich. Er weiß alles, ist überall gegenwärtig und regiert in seiner Allmacht über alles (2. Mose 3,14–15; Johannes 4,24; Psalm 90,2; Psalm 139,1–10; Psalm 115,3; Jakobus 1,17).
+
+Gott ist heilig und gerecht, treu, gnädig und barmherzig. Ihm allein gebühren alle Ehre und Anbetung (Jesaja 6,3; 2. Mose 34,6–7; Offenbarung 4,11).
+
+In vollkommener Liebe, die von Ewigkeit her in der dreieinigen Gottheit besteht und sich seiner gesamten Schöpfung zuwendet (Johannes 17,24; 1. Johannes 4,8–10), hat Gott den Erlösungsplan gefasst. In dieser Liebe erbarmt er sich seiner gefallenen Schöpfung (Johannes 3,16; 1. Johannes 4,9–10). Durch das stellvertretende Sühnopfer seines menschgewordenen Sohnes Jesus Christus hat er die Versöhnung für alle Menschen ein für allemal vollbracht und bereitgestellt (Hebräer 9,12; 10,10; 2. Korinther 5,19; 1. Johannes 2,2).
+
+3. Die Schöpfung, der Mensch und der Sündenfall
+
+Aus freiem Überfließen seiner Liebe und zu seiner eigenen Verherrlichung hat Gott Himmel, Erde und alles, was darin ist, durch sein allmächtiges Wort aus dem Nichts in sechs buchstäblichen Tagen erschaffen und alles als sehr gut beurteilt (1. Mose 1,1.31; 2,1–3; 2. Mose 20,11; Hebräer 11,3). Als Krone der Schöpfung schuf er den Menschen als Mann und Frau nach seinem Bild und Gleichnis zur Gemeinschaft mit ihm (1. Mose 1,26–27; 2,7.18–24).
+
+Der Heilige Geist wirkte bei der Schöpfung mit (1. Mose 1,1–3). Wir glauben, dass Adam und Eva als die ersten Menschen unmittelbar von Gott erschaffen wurden und nicht durch Evolution entstanden sind (1. Mose 1,26–27; 2,7.18–24).
+
+Gott schuf Adam und Eva in Heiligkeit und gab ihnen sein Gebot. Von Satan versucht, entschieden sie sich freiwillig zum Ungehorsam gegen Gott (1. Mose 2,16–17; 3,1–7).
+
+Seit dem Sündenfall Adams ist die gesamte menschliche Natur von der Sünde durchdrungen. Der Mensch ist von Natur aus geistlich tot und in Sünden verstrickt. Er kann sich aus eigener Kraft nicht erlösen und ist ohne die Erlösung durch Jesus Christus ewig verloren (Römer 3,10–12; 5,12.19; Epheser 2,1–3; 2. Thessalonicher 1,9; Lukas 16,26).
+
+4. Die Engel, Satan und die gefallenen Geistwesen
+
+Gott erschuf die Engel als heilige Geistwesen. Sie dienen ihm und werden von ihm zum Dienst an denen ausgesandt, die das Heil erben werden. Wir dürfen Engel nicht anbeten (Kolosser 1,16; Hebräer 1,14; Offenbarung 22,8–9).
+
+Ein Teil der Engel fiel von Gott ab. Satan ist ein Lügner und der Widersacher Gottes. Er und die Dämonen kämpfen gegen die Gläubigen (2. Petrus 2,4; Judas 6; Johannes 8,44; Epheser 6,10–12).
+
+Jesus Christus hat am Kreuz über die Mächte der Finsternis triumphiert. Satan wird für tausend Jahre gebunden und nach seinem letzten Aufstand für immer in den Feuersee geworfen werden (Johannes 12,31; Kolosser 2,15; Offenbarung 20,1–3.10).
+
+5. Die Person und das Erlösungswerk Jesu Christi
+
+Wir bekennen, dass Jesus Christus, der ewige Sohn Gottes, um unsertwillen Mensch wurde. Er wurde durch den Heiligen Geist gezeugt und von der Jungfrau Maria geboren. Er ist in einer Person vollkommen Gott und vollkommen Mensch (Johannes 1,1.14; Jesaja 7,14; Matthäus 1,18–25; Lukas 1,35; Kolosser 2,9).
+
+Er lebte ohne Sünde und in vollkommenem Gehorsam gegenüber seinem Vater, erfüllte das Gesetz Gottes und ist der einzige Mittler zwischen Gott und den Menschen (Hebräer 4,15; Philipper 2,5–8; 1. Timotheus 2,5).
+
+Allein durch seinen stellvertretenden Opfertod am Kreuz sind wir von der Sünde erlöst. Er trug unsere Schuld und vergoss sein kostbares Blut für uns (Jesaja 53,4–5; 2. Korinther 5,21; Epheser 1,7; 1. Petrus 1,18–19).
+
+Wir glauben, dass Jesus Christus für unsere Sünden gestorben ist, begraben wurde und am dritten Tag leibhaftig von den Toten auferstanden ist (Römer 1,1–4.16; 1. Korinther 15,1–4; Apostelgeschichte 2,32–36). Er ist in den Himmel aufgefahren und zur Rechten Gottes, des Vaters, erhöht worden. Dort tritt er als unser Hoherpriester und Fürsprecher für uns ein (Apostelgeschichte 1,9–11; Römer 8,34; Hebräer 7,25; 1. Johannes 2,1).
+
+6. Das Wirken des Heiligen Geistes und die Verkündigung des Evangeliums
+
+Die in Christus für alle Menschen vollbrachte Versöhnung wird dem Einzelnen erst dort zugeeignet und in seinem Leben wirksam, wo das Evangelium von Jesus Christus verkündigt wird. Durch diese rettende Botschaft von seinem Tod für unsere Sünden und seiner leiblichen Auferstehung wirkt der Heilige Geist gnädig am Hörer (1. Korinther 15,1–4; Römer 10,17):
+
+- Er überführt ihn von Sünde, Gerechtigkeit und Gericht (Johannes 16,8–11; Römer 10,17).
+
+- Er öffnet ihm die geistlichen Augen für die Wahrheit des Evangeliums (Apostelgeschichte 26,18; 2. Korinther 4,6).
+
+- Er befreit seinen Willen durch vorausgehende Gnade innerlich so, dass er sich ohne Zwang frei entscheiden kann (Johannes 12,32).
+
+7. Die Antwort des Menschen – Buße und rettender Glaube
+
+Auf dieses überführende und befreiende Wirken des Heiligen Geistes antwortet jeder Hörer selbstverantwortlich, indem er das Evangelium von Christus entweder verstockt ablehnt (Apostelgeschichte 7,51; Johannes 12,48) oder es im Glauben annimmt, indem er:
+
+- in ungeheuchelter Buße – einer tiefgreifenden Sinnesänderung und Herzensumkehr – seine Schuld vor Gott bekennt (Apostelgeschichte 3,19; 17,30),
+
+- sich von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott bekehrt (Apostelgeschichte 26,18; 1. Thessalonicher 1,9) und
+
+- sich allein Jesus Christus als seinem persönlichen Retter und Herrn im Vertrauen anvertraut (Apostelgeschichte 16,31; Römer 10,9–10).
+
+Dieser rettende Glaube ist kein menschliches Verdienst und keine Vorleistung durch gute Werke, sondern allein der durch Christus vermittelte Kanal, durch den das freie Geschenk der Gnade empfangen wird (Epheser 2,8–9; Titus 3,5).
+
+Buße und Glaube sind untrennbar miteinander verbunden. Sie werden durch das gnädige Wirken des Heiligen Geistes ermöglicht und sind zugleich die persönliche, freiwillige und verantwortliche Antwort des Menschen auf das Evangelium (Apostelgeschichte 11,18; 16,31; Epheser 2,8–9).
+
+8. Rechtfertigung, Wiedergeburt, Heilssicherheit und Heiligung
+
+Im selben Augenblick dieses Glaubens schenkt Gott dem Menschen das vollständige Heil in Christus (Kolosser 2,9–10; Epheser 1,3; 2. Petrus 1,3):
+
+- Rechtfertigung: In der Rechtfertigung vergibt Gott dem Glaubenden alle seine Sünden und rechnet ihm allein aus Gnade durch den Glauben die vollkommene Gerechtigkeit Jesu Christi zu. So hat der Glaubende Frieden mit Gott (Römer 3,24.28; 4,4–8; 5,1.9.19; Philipper 3,9).
+
+- Gotteskindschaft & Wiedergeburt: Gott gibt dem Glaubenden das Anrecht, Kind Gottes zu werden (Johannes 1,12). Jeder Mensch muss von Neuem geboren werden, um in das Reich Gottes einzugehen (Johannes 3,3–6). Die Wiedergeburt ist allein das Werk des Heiligen Geistes. Durch sie schenkt er dem Glaubenden das Leben Jesu Christi selbst – ein neues, unvergängliches Leben, das ewig und deshalb unverlierbar ist (Johannes 1,13; Römer 8,10; Galater 2,20; 1. Petrus 1,23; 1. Johannes 5,11–13).
+
+- Versiegelung & ewige Sicherheit: Der Heilige Geist nimmt dauerhaft Wohnung im Gläubigen (Römer 8,9; 1. Korinther 6,19) und versiegelt ihn auf den Tag der Erlösung hin zu unverlierbarer, ewiger Sicherheit in der Hand des Vaters und des Sohnes (Johannes 10,28–29; Epheser 1,13–14; 4,30; 2. Timotheus 2,13).
+
+- Heilsgewissheit & Selbstprüfung: Der Geist bezeugt dem Kind Gottes die Heilsgewissheit (Römer 8,16; 1. Johannes 5,13); zugleich ruft die Schrift dazu auf, sich selbst nüchtern zu prüfen, ob man im Glauben steht (2. Korinther 13,5).
+
+- Heiligung & verändertes Leben: Die echte Wiedergeburt zeigt sich in einem veränderten Lebenswandel (2. Korinther 5,17). Da die sündige Natur (das Fleisch) bis zur Erlösung unseres Leibes bestehen bleibt, steht der Gläubige auf dieser Erde in einem lebenslangen Wachstumsprozess der Heiligung – ohne sündlose Vollkommenheit zu erreichen (Römer 7,18–25; Galater 5,16–17; Philipper 3,12–14; 1. Johannes 1,8–10) –, berufen dazu, dem Ebenbild Christi immer ähnlicher zu werden und in den guten Werken zu wandeln, die Gott zuvor bereitet hat (Römer 8,29; Epheser 2,10).
+
+Schon in diesem Leben befreit uns Christus von der Schuld und Strafe der Sünde und bricht ihre Herrschaft über uns (Epheser 1,7; Römer 8,1; 6,14). Wer in Christus stirbt, ist bei ihm und von der Gegenwart der Sünde befreit (Philipper 1,23; Hebräer 12,23). Bei der Auferstehung der Entschlafenen und der Verwandlung der lebenden Gläubigen wird auch unser Leib erlöst (Römer 8,23; 1. Korinther 15,51–52; 15,53).
+
+Der Heilige Geist lehrt und leitet uns und tritt in unserer Schwachheit für uns ein (Johannes 14,26; Römer 8,26). Wir wachsen im Glauben, indem wir auf Gottes Wort hören, beten, wachen, uns selbst verleugnen und Christus täglich nachfolgen (2. Timotheus 3,15–17; Matthäus 26,41; Lukas 9,23).
+
+Unser himmlischer Vater erzieht uns aus Liebe, damit wir an seiner Heiligkeit Anteil haben. An der Liebe zu unseren Brüdern und Schwestern wird erkennbar, dass wir zu Christus gehören (Hebräer 12,5–11; Johannes 13,34–35; 1. Johannes 3,14).
+
+9. Allgemeine Berufung, Erwählung und Vorherbestimmung
+
+Gott will, dass alle Menschen gerettet werden und zur Erkenntnis der Wahrheit kommen, und lädt durch die allgemeine Berufung des Evangeliums alle Menschen aufrichtig ein, zu ihm zu kommen (Matthäus 22,14; 1. Timotheus 2,4; 2. Petrus 3,9). Gott hat keinen Menschen vorab zur Verdammnis bestimmt (Hesekiel 18,23; 33,11).
+
+Christus selbst ist der Auserwählte und Geliebte Gottes (Jesaja 42,1; Matthäus 12,18; 1. Petrus 2,4.6; Epheser 1,6). Diejenigen, die dem Ruf des Evangeliums nach Gottes Vorherwissen freiwillig im Glauben folgen, sind die wirksam Berufenen und erhalten „in ihm“ Anteil an seiner Erwählung vor Grundlegung der Welt (Epheser 1,4; Römer 8,28–30; 1. Petrus 1,1–2).
+
+Diejenigen, die durch den Glauben mit Christus verbunden sind, sind nach dem Vorherwissen Gottes dazu vorherbestimmt, dem Bild seines Sohnes gleichgestaltet, geheiligt und schließlich mit ihm verherrlicht zu werden (Römer 8,28–30; Epheser 1,4; 1. Petrus 1,1–2).
+
+10. Gesetz und Evangelium
+
+Wir bekennen, dass Gottes moralischer Wille Ausdruck seines unveränderlichen heiligen Wesens ist. Das mosaische Gesetz wurde Israel im Rahmen des Alten Bundes gegeben. Es ist heilig, kann aber den Sünder nicht rechtfertigen. Was das Gesetz wegen der Schwachheit des Fleisches nicht vermochte, hat Gott durch seinen Sohn getan (Römer 3,24.28; 7,12; 8,3–4).
+
+Der Gläubige steht unter der Gnade und ist durch den Heiligen Geist zu einem Leben im Gehorsam gegenüber dem Gesetz Christi berufen. Wir erfüllen dieses Gesetz, indem wir die Lasten der anderen tragen (Römer 6,14; 1. Korinther 9,20–21; Galater 6,2).
+
+11. Die Gemeinde Jesu Christi und die Gaben des Heiligen Geistes
+
+Durch die einmalige Geistestaufe im Augenblick der Bekehrung gliedert der Heilige Geist jeden Wiedergeborenen in den einen Leib Christi ein – die weltweite Gemeinde, seine Herde und Braut, deren alleiniges Haupt Jesus Christus ist (1. Korinther 12,13; Epheser 1,22–23; 5,25–27; Johannes 10,16). Diese Gemeinde ist als lebendiger Tempel Gottes im Geist eine eigenständige Heilsgemeinschaft aus Juden und Heiden (Epheser 2,14–22; 1. Petrus 2,5).
+
+Sie verwirklicht sich sichtbar in verbindlichen örtlichen Gemeinden unter der geistlichen Leitung und dem Dienst biblisch qualifizierter Ältester und Diakone (Apostelgeschichte 14,23; 1. Timotheus 3,1–13; Titus 1,5–9).
+
+Wir versammeln uns regelmäßig zum Gebet, zum Hören auf Gottes Wort, zum Brotbrechen und zur gegenseitigen Ermutigung. Nach dem Vorbild der ersten Christen kommen wir am ersten Tag der Woche zusammen. Wir stehen dabei nicht unter dem Sabbatgebot des Alten Bundes (Apostelgeschichte 2,42; 20,7; Hebräer 10,24–25; Kolosser 2,16–17).
+
+Der Heilige Geist wohnt dauerhaft in jedem Wiedergeborenen (Johannes 14,16; Römer 8,9; Epheser 1,13–14). Zugleich ist jeder Gläubige dazu berufen, sich in vollständiger Hingabe an Gott und im Glauben an seine Verheißungen immer wieder mit dem Heiligen Geist erfüllen zu lassen (Römer 12,1–2; Epheser 3,16–19; 5,18–21). Diese Erfüllung zeigt sich in einem von Christus geprägten Leben, in der Frucht des Geistes und in der Befähigung zum Dienst (Galater 5,22–23; Apostelgeschichte 4,31).
+
+Die apostolischen Beglaubigungszeichen (wie Zungenreden und Wunderheilungen) dienten der Bestätigung der ersten Verkündigung und der Grundlegung der Gemeinde (2. Korinther 12,12; Epheser 2,20; Hebräer 2,3–4; 1. Korinther 13,8–10). Heute baut Christus seine Gemeinde durch die Gaben des Geistes im Dienst der Liebe sowie durch die klare, verständliche Auslegung seines Wortes in Nüchternheit, Ordnung und geistlicher Prüfung (1. Korinther 14,19.26.33.40; 1. Thessalonicher 5,6.21; 1. Johannes 4,1), berufen zur Anbetung Gottes, zur gegenseitigen Auferbauung und zur weltweiten Evangelisation (Apostelgeschichte 2,42; Matthäus 28,18–20).
+
+12. Taufe und Abendmahl
+
+Jesus Christus hat seiner Gemeinde die Taufe und das Abendmahl gegeben. Wer an ihn glaubt, bekennt seinen Glauben öffentlich durch die Taufe. Der Gläubige wird auf den Namen des Vaters, des Sohnes und des Heiligen Geistes untergetaucht. Die Taufe veranschaulicht, dass er mit Christus gestorben, begraben und zu einem neuen Leben auferweckt worden ist (Matthäus 28,19; Apostelgeschichte 2,41; Römer 6,3–4; Kolosser 2,12).
+
+Die Gläubigentaufe ist Voraussetzung für die Mitgliedschaft in einer örtlichen Gemeinde (Apostelgeschichte 2,41).
+
+Im Abendmahl gedenken wir Jesu Christi und verkündigen seinen Tod, bis er kommt. Brot und Kelch sind Zeichen seines für uns hingegebenen Leibes und seines vergossenen Blutes. Eine Verwandlung der Gaben findet nicht statt. (1. Korinther 11,23–26).
+
+Mit dem Abendmahl ist in jedem Fall ein Gericht verbunden. Entweder richten wir uns selbst, oder der Herr richtet uns. Darum prüfe sich jeder selbst, bevor er vom Brot isst und aus dem Kelch trinkt. Wer isst und trinkt, ohne den Leib des Herrn zu unterscheiden, isst und trinkt sich selbst zum Gericht (1. Korinther 11,27–29). Wenn der Herr uns richtet, erzieht er uns, damit wir nicht mit der Welt verurteilt werden (1. Korinther 11,30–32).
+
+13. Der Christ, die staatliche Obrigkeit und das Gewissen
+
+Wir bekennen, dass die staatliche Obrigkeit von Gott zur Aufrechterhaltung der gesellschaftlichen Ordnung und zur Eindämmung des Bösen eingesetzt ist. Christen sind berufen, für die Regierenden zu beten, ihnen mit Achtung zu begegnen und ihren rechtmäßigen Anordnungen Folge zu leisten (Römer 13,1–7; 1. Timotheus 2,1–4; 1. Petrus 2,13–17).
+
+Wo menschliche Forderungen dem offenbarten Willen Gottes widersprechen, müssen wir Gott mehr gehorchen als den Menschen. Jesus Christus allein ist Herr unseres Gewissens (Apostelgeschichte 5,29).
+
+14. Gottes gerechtes Gericht und der Raum seiner Barmherzigkeit
+
+- Eigene Verantwortung der Verlorenen: Durch den Sündenfall Adams werden alle Menschen mit einer sündigen Natur geboren und sind in Gedanken, Worten und Werken Sünder vor Gott (Römer 3,23; 5,12.19). Jeder urteilsfähige Mensch, der verloren geht, verschuldet die ewige Verdammnis durch seine eigene Sünde und die Ablehnung des ihm gegebenen Lichts selbst (Matthäus 25,46; 2. Thessalonicher 1,9; Offenbarung 20,15). Wer das Evangelium zu Lebzeiten nie gehört hat, wird gerecht nach dem ihm gegebenen Maßstab der allgemeinen Offenbarung in Schöpfung und Gewissen gerichtet, und niemand wird ohne eigene Schuld verurteilt (Römer 1,19–20; 2,12–16).
+
+- Gläubige vor und unter dem Alten Bund: Zugleich bekennen wir, dass Gott den Menschen in den verschiedenen Haushaltungen der Heilsgeschichte – schon vor dem Gesetz unter den Maßstäben der Unschuld, des Gewissens, menschlicher Verantwortung und der Verheißung an die Erzväter (1. Mose 3,15; 4,4–7; 9,5–6; 12,1–3; Römer 2,14–15; 5,13–14) sowie später unter dem Alten Bund des mosaischen Gesetzes (2. Mose 19,5–6; 3. Mose 18,5) – begegnet ist und alle Gläubigen jener Zeiten durch den vorausblickenden Glauben an Gott und sein verheißenes Erlösungswerk gerettet wurden (1. Mose 15,6; Römer 4,3; Hebräer 11,4–13.39–40; Daniel 12,2–3).
+
+- Kinder und Menschen mit geistiger Beeinträchtigung: Ebenso vertrauen wir darauf, dass kleine Kinder (Babys) sowie Menschen mit schwerer geistiger Beeinträchtigung, die noch nicht oder nicht zu einer eigenen sittlichen Entscheidung fähig sind, durch Gottes souveräne Gnade auf der Grundlage des vollbrachten Sühnopfers Christi errettet werden können (2. Samuel 12,23; Matthäus 18,10; 19,14).
+
+15. Die Wiederkunft Jesu Christi und die ewige Vollendung
+
+Unsere lebendige Hoffnung ist, dass unser Herr Jesus Christus persönlich kommt, um seine Gemeinde zu sich zu nehmen. Wir erwarten diese Entrückung jederzeit vor der kommenden Trübsalszeit. Christus wird die in ihm Entschlafenen auferwecken, die lebenden Gläubigen in einem Augenblick verwandeln und alle gemeinsam zu sich in den Himmel aufnehmen (Johannes 14,1–3; 1. Korinther 15,51–52; 1. Thessalonicher 1,10; 4,13–18; Offenbarung 3,10).
+
+Vor dem Richterstuhl Christi wird jeder Gläubige für seinen Lebenswandel und seinen Dienst persönlich Rechenschaft ablegen. Christus wird seine Werke prüfen. Dabei kann er Lohn empfangen oder verlieren. Seine ewige Errettung bleibt davon unberührt (Römer 14,10–12; 2. Korinther 5,10; 1. Korinther 3,11–15). Die Gemeinde wird mit ihrem Bräutigam das Hochzeitsmahl des Lammes feiern (Epheser 5,25–27; Offenbarung 19,7–9).
+
+Über die Erde wird eine Zeit großer Trübsal kommen. In dieser Zeit wird der Mensch der Gesetzlosigkeit offenbar werden und viele verführen. Die Schrift kündigt den Tag des Herrn als einen Tag des Zorns und des Gerichts an (2. Thessalonicher 2,3–4.7–10; Zephanja 1,14–18).
+
+Nach der Trübsalszeit erwarten wir die persönliche, sichtbare Wiederkunft unseres Herrn Jesus Christus in großer Macht und Herrlichkeit mit den Seinen zur Erde (Matthäus 24,30; Offenbarung 1,7; Sacharja 12,10; Apostelgeschichte 1,11). Er wird seine Feinde richten, den Satan für tausend Jahre binden und sein Tausendjähriges Friedensreich auf dieser Erde aufrichten. Er wird auf dem Thron Davids sichtbar und gerecht regieren, und Israel wird seine verheißenen Bundessegnungen empfangen (Sacharja 14,4–9; Lukas 1,32–33; Römer 11,25–27; Offenbarung 19,11–16; 20,1–6).
+
+Nach dem Tausendjährigen Reich und dem letzten Aufstand Satans werden die unerlösten Toten leiblich auferstehen und vor dem Großen Weißen Thron nach ihren Werken gerichtet werden. Wer nicht im Buch des Lebens eingetragen ist, wird in den Feuersee geworfen. Dies ist der zweite Tod, die ewige Strafe (Johannes 5,28–29; Offenbarung 20,7–15; 21,8).
+
+Himmel und Erde werden vergehen (Matthäus 24,35; 2. Petrus 3,7). Gott wird einen neuen Himmel und eine neue Erde schaffen, in denen Gerechtigkeit wohnt (Jesaja 65,17; 2. Petrus 3,13).
+
+Wir erwarten das ewige Reich Gottes in seiner vollkommenen Herrlichkeit. Gott wird für immer bei den erlösten Menschen wohnen, und sie werden sein Angesicht sehen. Gott wird alles in allem sein (Offenbarung 21,1–5; 22,3–5; 1. Korinther 15,24–28).

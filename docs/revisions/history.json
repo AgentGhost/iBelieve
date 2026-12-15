@@ -130,5 +130,50 @@
     "date": "2026-12-15",
     "de": "Die 15 Abschnitte behandeln nun auch Engel und Satan, Gesetz und Evangelium sowie Staat und Gewissen. Schöpfung und Sündenfall sowie Taufe und Abendmahl erhalten eigene Abschnitte. Ergänzungen erläutern unter anderem die Rechtfertigung, die Vorherbestimmung und das letzte Gericht.",
     "en": "The 15 sections now also cover angels and Satan, law and gospel, and government and conscience. Creation and the fall, as well as baptism and the Lord’s Supper, have dedicated sections. Further additions address justification, predestination and the final judgment."
+  },
+  "7": {
+    "contents_de": {
+      "1": "Die Heilige Schrift",
+      "2": "Der dreieinige Gott",
+      "3": "Schöpfung und Sündenfall",
+      "4": "Engel und Satan",
+      "5": "Jesus Christus und sein Werk",
+      "6": "Geist und Evangelium",
+      "7": "Buße und Glaube",
+      "8": "Heil und Heiligung",
+      "9": "Erwählung und Vorherbestimmung",
+      "10": "Gesetz und Evangelium",
+      "11": "Gemeinde und Geistesgaben",
+      "12": "Taufe und Abendmahl",
+      "13": "Staat und Gewissen",
+      "14": "Gericht und Barmherzigkeit",
+      "15": "Wiederkunft und Vollendung"
+    },
+    "contents_en": {
+      "1": "Holy Scripture",
+      "2": "The triune God",
+      "3": "Creation and the fall",
+      "4": "Angels and Satan",
+      "5": "Jesus Christ and his work",
+      "6": "The Spirit and the gospel",
+      "7": "Repentance and faith",
+      "8": "Salvation and sanctification",
+      "9": "Election and predestination",
+      "10": "Law and gospel",
+      "11": "The church and spiritual gifts",
+      "12": "Baptism and the Lord’s Supper",
+      "13": "Government and conscience",
+      "14": "Judgment and mercy",
+      "15": "Christ’s return and the consummation"
+    },
+    "date": "2026-12-15",
+    "de": "Abschnitt 1 erläutert die organische und dynamische Verbalinspiration. Abschnitt 2 nennt Gottes Namen יהוה (Jahwe). Berufung und Erwählung folgen nun unmittelbar auf die Lehre vom Heil. Abschnitt 12 nennt die Gläubigentaufe als Voraussetzung für die Mitgliedschaft in einer örtlichen Gemeinde und erläutert Selbstgericht und das Gericht des Herrn beim Abendmahl.",
+    "en": "Section 1 explains the organic and dynamic nature of verbal inspiration. Section 2 gives God’s name as יהוה (Yahweh). Calling and election now follow the teaching on salvation. Section 12 states that believer’s baptism is required for local church membership and explains self-judgment and the Lord’s judgment at the Lord’s Supper.",
+    "section_ids": {
+      "9": "s12",
+      "10": "s9",
+      "11": "s10",
+      "12": "s11"
+    }
   }
 }
