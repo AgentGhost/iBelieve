@@ -60,13 +60,13 @@ Die in Christus für alle Menschen vollbrachte Versöhnung wird dem Einzelnen er
 
 7. Die Antwort des Menschen – Buße und rettender Glaube
 
-Auf dieses überführende und befreiende Wirken des Heiligen Geistes antwortet jeder Hörer selbstverantwortlich, indem er das Evangelium von Christus entweder verstockt ablehnt (Apostelgeschichte 7,51; Johannes 12,48) oder es im Glauben annimmt, indem er:
+Durch das Evangelium von Jesus Christus überführt der Heilige Geist den Hörer von seiner Sünde und befreit seinen Willen, sodass er ohne Zwang antworten kann. Jeder ist selbst dafür verantwortlich, ob er das Evangelium verstockt ablehnt (Apostelgeschichte 7,51; Johannes 12,48) oder es im Glauben annimmt. Wer dem Evangelium glaubt,
 
-- in ungeheuchelter Buße – einer tiefgreifenden Sinnesänderung und Herzensumkehr – seine Schuld vor Gott bekennt (Apostelgeschichte 3,19; 17,30),
+- bekennt in ungeheuchelter Buße – einer tiefgreifenden Sinnesänderung und Herzensumkehr – seine Schuld vor Gott (Apostelgeschichte 3,19; 17,30),
 
-- sich von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott bekehrt (Apostelgeschichte 26,18; 1. Thessalonicher 1,9) und
+- bekehrt sich von der Finsternis zum Licht und von der Herrschaft des Satans zu Gott (Apostelgeschichte 26,18; 1. Thessalonicher 1,9) und
 
-- sich allein Jesus Christus als seinem persönlichen Retter und Herrn im Vertrauen anvertraut (Apostelgeschichte 16,31; Römer 10,9–10).
+- vertraut sich allein Jesus Christus als seinem persönlichen Retter und Herrn an (Apostelgeschichte 16,31; Römer 10,9–10).
 
 Dieser rettende Glaube ist kein menschliches Verdienst und keine Vorleistung durch gute Werke, sondern allein der durch Christus vermittelte Kanal, durch den das freie Geschenk der Gnade empfangen wird (Epheser 2,8–9; Titus 3,5).
 
@@ -74,7 +74,7 @@ Buße und Glaube sind untrennbar miteinander verbunden. Sie werden durch das gn�
 
 8. Rechtfertigung, Wiedergeburt, Heilssicherheit und Heiligung
 
-Im selben Augenblick dieses Glaubens schenkt Gott dem Menschen das vollständige Heil in Christus (Kolosser 2,9–10; Epheser 1,3; 2. Petrus 1,3):
+Sobald ein Mensch zum Glauben an Jesus Christus kommt, schenkt Gott ihm das vollständige Heil in Christus (Kolosser 2,9–10; Epheser 1,3; 2. Petrus 1,3):
 
 - Rechtfertigung: In der Rechtfertigung vergibt Gott dem Glaubenden alle seine Sünden und rechnet ihm allein aus Gnade durch den Glauben die vollkommene Gerechtigkeit Jesu Christi zu. So hat der Glaubende Frieden mit Gott (Römer 3,24.28; 4,4–8; 5,1.9.19; Philipper 3,9).
 

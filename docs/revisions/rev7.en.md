@@ -50,7 +50,7 @@ We believe that Jesus Christ died for our sins, was buried and rose bodily from 
 
 6. The work of the Holy Spirit and the proclamation of the gospel
 
-Although Christ has accomplished reconciliation for all people, it becomes personally effective only where the gospel of Jesus Christ is proclaimed. Through this saving message of his death for our sins and his bodily resurrection, the Holy Spirit works graciously in those who hear it (1 Corinthians 15:1–4; Romans 10:17):
+Although Christ has accomplished reconciliation for all people, it becomes personally effective only where the gospel of Jesus Christ is proclaimed. Through this saving message of his death for our sins and his bodily resurrection, the Holy Spirit works graciously in each person who hears it (1 Corinthians 15:1–4; Romans 10:17):
 
 - He convicts him of sin, righteousness and judgment (John 16:8–11; Romans 10:17).
 
@@ -60,13 +60,13 @@ Although Christ has accomplished reconciliation for all people, it becomes perso
 
 7. The human response – repentance and saving faith
 
-In response to this convicting and liberating work of the Holy Spirit, every hearer answers on his own responsibility, by either stubbornly rejecting the gospel of Christ (Acts 7:51; John 12:48) or receiving it in faith, by:
+Through the gospel of Jesus Christ, the Holy Spirit convicts each hearer of sin and frees the will so that each can respond without coercion. Each person is responsible for that response and can stubbornly reject the gospel (Acts 7:51; John 12:48) or receive it in faith. Those who receive it in faith
 
-- confessing his guilt before God in unfeigned repentance – a profound change of mind and heart (Acts 3:19; Acts 17:30),
+- confess their guilt before God in unfeigned repentance – a profound change of mind and heart (Acts 3:19; Acts 17:30),
 
-- turning from darkness to light and from the dominion of Satan to God (Acts 26:18; 1 Thessalonians 1:9) and
+- turn from darkness to light and from the dominion of Satan to God (Acts 26:18; 1 Thessalonians 1:9) and
 
-- entrusting himself to Jesus Christ alone as his personal Savior and Lord in trust (Acts 16:31; Romans 10:9–10).
+- entrust themselves to Jesus Christ alone as their personal Savior and Lord (Acts 16:31; Romans 10:9–10).
 
 This saving faith is no human merit and no prior achievement through good works, but solely the channel mediated through Christ by which the free gift of grace is received (Ephesians 2:8–9; Titus 3:5).
 
@@ -74,7 +74,7 @@ Repentance and faith are inseparable. The gracious work of the Holy Spirit makes
 
 8. Justification, the new birth, eternal security and sanctification
 
-In the same moment of this faith God grants the person complete salvation in Christ (Colossians 2:9–10; Ephesians 1:3; 2 Peter 1:3):
+The moment a person comes to faith in Jesus Christ, God grants them complete salvation in him (Colossians 2:9–10; Ephesians 1:3; 2 Peter 1:3):
 
 - Justification: In justification God forgives all the believer’s sins and credits the perfect righteousness of Jesus Christ to the believer by grace alone through faith. The believer thus has peace with God (Romans 3:24,28; Romans 4:4–8; Romans 5:1,9,19; Philippians 3:9).
 
