@@ -70,5 +70,37 @@
    }
   ],
   "missing": []
+ },
+ "https://www.bibleserver.com/SLT/Galater5:16": {
+  "label": "Galater 5,16",
+  "verses": [
+   {
+    "n": 16,
+    "t": "Ich sage aber: Wandelt im Geist, so werdet ihr die Lust des Fleisches nicht vollbringen."
+   }
+  ],
+  "missing": []
+ },
+ "https://www.bibleserver.com/SLT/Römer6:11-14": {
+  "label": "Römer 6,11–14",
+  "verses": [
+   {
+    "n": 11,
+    "t": "Also auch ihr: Haltet euch selbst dafür, dass ihr für die Sünde tot seid, aber für Gott lebt in Christus Jesus, unserem Herrn!"
+   },
+   {
+    "n": 12,
+    "t": "So soll nun die Sünde nicht herrschen in eurem sterblichen Leib, damit ihr [der Sünde] nicht durch die Begierden [des Leibes] gehorcht;"
+   },
+   {
+    "n": 13,
+    "t": "gebt auch nicht eure Glieder der Sünde hin als Werkzeuge der Ungerechtigkeit, sondern gebt euch selbst Gott hin als solche, die lebendig geworden sind aus den Toten, und eure Glieder Gott als Werkzeuge der Gerechtigkeit!"
+   },
+   {
+    "n": 14,
+    "t": "Denn die Sünde wird nicht herrschen über euch, weil ihr nicht unter dem Gesetz seid, sondern unter der Gnade."
+   }
+  ],
+  "missing": []
  }
 }

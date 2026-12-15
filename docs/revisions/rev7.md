@@ -4,7 +4,7 @@
 
 Die Heilige Schrift umfasst die 66 kanonischen Bücher des Alten und Neuen Testaments ohne Apokryphen (70, wenn man die fünf Bücher des Psalters einzeln zählt). Wir glauben, dass der Heilige Geist die gesamte Schrift Wort für Wort eingegeben hat (2. Timotheus 3,16–17; 2. Petrus 1,20–21; 1. Korinther 2,13; 1. Thessalonicher 2,13).
 
-Wir verstehen diese Verbalinspiration als organisch und dynamisch. Gott gebrauchte die Lebensgeschichte, die Persönlichkeit und die Sprache der Verfasser, sodass sie in ihrem eigenen Stil genau die Worte schrieben, die er uns mitteilen wollte (Lukas 1,1–4; Galater 4,19–20; 1. Petrus 5,2–4).
+Wir verstehen diese Verbalinspiration als organisch und dynamisch. Gott ist der Autor der Heiligen Schrift. Er gebrauchte die Lebensgeschichte, die Persönlichkeit und die Sprache der Verfasser, sodass sie in ihrem eigenen Stil genau die Worte schrieben, die er uns mitteilen wollte (Lukas 1,1–4; Galater 4,19–20; 1. Petrus 5,2–4).
 
 In den ursprünglichen Handschriften ist die Bibel in allen ihren Aussagen – einschließlich aller geschichtlichen und naturwissenschaftlichen Angaben – absolut unfehlbar und unbeschränkt irrtumslos (Psalm 119,160; Matthäus 5,18; Johannes 10,35; 17,17). Da der biblische Kanon mit dem apostolischen Zeugnis abgeschlossen ist (Judas 3; Offenbarung 22,18–19), erwarten wir keine neuen außerbiblischen Offenbarungen oder Prophetien. Die Schrift allein ist das vollmächtige Wort Gottes und unsere höchste, unfehlbare Autorität für unseren Glauben, unsere Lehre und Verkündigung sowie unsere Lebensführung.
 
@@ -86,7 +86,7 @@ Im selben Augenblick dieses Glaubens schenkt Gott dem Menschen das vollständige
 
 - Heiligung & verändertes Leben: Die echte Wiedergeburt zeigt sich in einem veränderten Lebenswandel (2. Korinther 5,17). Da die sündige Natur (das Fleisch) bis zur Erlösung unseres Leibes bestehen bleibt, steht der Gläubige auf dieser Erde in einem lebenslangen Wachstumsprozess der Heiligung – ohne sündlose Vollkommenheit zu erreichen (Römer 7,18–25; Galater 5,16–17; Philipper 3,12–14; 1. Johannes 1,8–10) –, berufen dazu, dem Ebenbild Christi immer ähnlicher zu werden und in den guten Werken zu wandeln, die Gott zuvor bereitet hat (Römer 8,29; Epheser 2,10).
 
-Schon in diesem Leben befreit uns Christus von der Schuld und Strafe der Sünde und bricht ihre Herrschaft über uns (Epheser 1,7; Römer 8,1; 6,14). Wer in Christus stirbt, ist bei ihm und von der Gegenwart der Sünde befreit (Philipper 1,23; Hebräer 12,23). Bei der Auferstehung der Entschlafenen und der Verwandlung der lebenden Gläubigen wird auch unser Leib erlöst (Römer 8,23; 1. Korinther 15,51–52; 15,53).
+Schon in diesem Leben hat uns Christus von der Schuld und Strafe der Sünde erlöst (Epheser 1,7; Römer 8,1). Die Befreiung von der Macht der Sünde erfahren wir, wenn wir uns im Glauben der Sünde für tot und Gott für lebendig halten, uns selbst und unsere Glieder Gott zur Verfügung stellen und im Geist wandeln (Römer 6,11–14; Galater 5,16). Wer in Christus stirbt, ist bei ihm und auch von der Gegenwart der Sünde erlöst (Philipper 1,23; Hebräer 12,23). Bei der Auferstehung der Entschlafenen und der Verwandlung der lebenden Gläubigen wird auch unser Leib erlöst (Römer 8,23; 1. Korinther 15,51–52; 15,53).
 
 Der Heilige Geist lehrt und leitet uns und tritt in unserer Schwachheit für uns ein (Johannes 14,26; Römer 8,26). Wir wachsen im Glauben, indem wir auf Gottes Wort hören, beten, wachen, uns selbst verleugnen und Christus täglich nachfolgen (2. Timotheus 3,15–17; Matthäus 26,41; Lukas 9,23).
 

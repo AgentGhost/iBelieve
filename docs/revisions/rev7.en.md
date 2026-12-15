@@ -4,7 +4,7 @@
 
 Holy Scripture comprises the 66 canonical books of the Old and New Testaments, excluding the Apocrypha (70 if the five books of the Psalter are counted separately). We believe that the Holy Spirit inspired every word of Scripture (2 Timothy 3:16–17; 2 Peter 1:20–21; 1 Corinthians 2:13; 1 Thessalonians 2:13).
 
-We understand this verbal inspiration to be organic and dynamic. God drew on each author’s life, personality and language so that each wrote in their own style the very words he intended to communicate to us (Luke 1:1–4; Galatians 4:19–20; 1 Peter 5:2–4).
+We understand this verbal inspiration to be organic and dynamic. God is the author of Holy Scripture. He drew on the lives, personalities and language of the human writers so that each wrote in their own style the very words he intended to communicate to us (Luke 1:1–4; Galatians 4:19–20; 1 Peter 5:2–4).
 
 In the original manuscripts the Bible is infallible and entirely free from error in all its statements, including all historical and scientific claims (Psalm 119:160; Matthew 5:18; John 10:35; John 17:17). Since the biblical canon was closed with the apostolic testimony (Jude 1:3; Revelation 22:18–19), we expect no new extra-biblical revelations or prophecies. Scripture alone is the authoritative word of God and our highest, inerrant authority for what we believe, teach and proclaim, and for how we live.
 
@@ -86,7 +86,7 @@ In the same moment of this faith God grants the person complete salvation in Chr
 
 - Sanctification and a changed life: The genuine new birth shows itself in a changed way of life (2 Corinthians 5:17). Since the sinful nature (the flesh) remains until the redemption of our body, the believer on this earth is in a lifelong process of growth in sanctification – without reaching sinless perfection (Romans 7:18–25; Galatians 5:16–17; Philippians 3:12–14; 1 John 1:8–10) – called to become ever more like the image of Christ and to walk in the good works that God prepared in advance (Romans 8:29; Ephesians 2:10).
 
-Even in this life Christ frees us from the guilt and penalty of sin and breaks its dominion over us (Ephesians 1:7; Romans 8:1; Romans 6:14). Those who die in Christ are with him and free from the presence of sin (Philippians 1:23; Hebrews 12:23). When those who have fallen asleep are raised and living believers are transformed, our bodies too will be redeemed (Romans 8:23; 1 Corinthians 15:51–52; 1 Corinthians 15:53).
+Even in this life Christ has redeemed us from the guilt and penalty of sin (Ephesians 1:7; Romans 8:1). We experience freedom from the power of sin when by faith we consider ourselves dead to sin and alive to God, offer ourselves and the members of our bodies to God, and walk in the Spirit (Romans 6:11–14; Galatians 5:16). Those who die in Christ are with him and are also redeemed from the presence of sin (Philippians 1:23; Hebrews 12:23). When those who have fallen asleep are raised and living believers are transformed, our bodies too will be redeemed (Romans 8:23; 1 Corinthians 15:51–52; 1 Corinthians 15:53).
 
 The Holy Spirit teaches and guides us and intercedes for us in our weakness (John 14:26; Romans 8:26). We grow in faith as we listen to God’s word, pray, keep watch, deny ourselves and follow Christ daily (2 Timothy 3:15–17; Matthew 26:41; Luke 9:23).
 

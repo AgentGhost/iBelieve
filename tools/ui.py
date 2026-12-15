@@ -146,7 +146,12 @@ def switch(label, key):
 
 
 def verse_switch(en):
-    return switch("Verse preview" if en else "Versvorschau", "hover-verses")
+    return switch("Inline verses" if en else "Verse im Text", "inline-verses")
+
+
+def reading_controls(en):
+    order = switch("Psalm order" if en else "Psalmfolge", "psalm-order")
+    return order + verse_switch(en)
 
 
 def copy_link(target, en=False):

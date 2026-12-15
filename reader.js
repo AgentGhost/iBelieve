@@ -130,6 +130,41 @@
       }
     }
   }
+  let pendingChapter = linkedChapter();
+  const order = one('#psalm-order');
+  if (order) {
+    // Preserve the published numbering and anchors in either reading order.
+    const original = chapters.slice(0, -1).map((chapter, i) => ({
+      chapter, link: links[i], psalm: Number(chapter.querySelector('.psalm').dataset.psalm),
+      number: links[i].querySelector('span').textContent
+    }));
+    const byPsalm = [...original].sort((a, b) => a.psalm - b.psalm);
+    function applyOrder() {
+      const current = active && document.querySelector(active.hash);
+      const before = current?.getBoundingClientRect().top;
+      if (current && en && Math.abs(before - parseFloat(getComputedStyle(current).scrollMarginTop)) < 3) {
+        pendingChapter = current;
+      }
+      const history = chapters.at(-1);
+      const lastRow = links.at(-1).closest('li');
+      (order.checked ? byPsalm : original).forEach(({chapter, link, psalm, number}, i) => {
+        history.before(chapter);
+        lastRow.before(link.closest('li'));
+        link.querySelector('span').textContent = order.checked ? 'Ps ' + psalm : number;
+        chapters[i] = chapter;
+        links[i] = link;
+      });
+      contents.classList.toggle('psalm-order', order.checked);
+      if (current && scrollY > 0) window.scrollBy(0, current.getBoundingClientRect().top - before);
+      updatePosition();
+    }
+    order.checked = read('psalm-order') === '1';
+    if (order.checked) applyOrder();
+    order.addEventListener('change', () => {
+      save('psalm-order', order.checked ? '1' : '0');
+      applyOrder();
+    });
+  }
   if (contents) {
     contents.open = !dropdown();
     compact.addEventListener('change', () => { contents.open = !dropdown(); });
@@ -137,8 +172,19 @@
       if (dropdown()) contents.open = false;
     }));
   }
+  // NKJV passages above a linked chapter can expand after the browser jumps to it.
+  function linkedChapter() {
+    return en && view === 'reader' && chapters.find(chapter => '#' + chapter.id === location.hash);
+  }
+  window.addEventListener('hashchange', () => { pendingChapter = linkedChapter(); });
+  for (const event of ['pointerdown', 'wheel', 'touchmove', 'keydown']) {
+    window.addEventListener(event, () => { pendingChapter = null; }, { passive: true });
+  }
   window.addEventListener('scroll', updatePosition, { passive: true });
-  new ResizeObserver(updatePosition).observe(document.body);
+  new ResizeObserver(() => {
+    if (pendingChapter) pendingChapter.scrollIntoView({ block: 'start', behavior: 'instant' });
+    updatePosition();
+  }).observe(document.body);
   updatePosition();
 
   const toast = one('.toast');
@@ -173,12 +219,13 @@
     });
   }
 
-  const toggle = one('#hover-verses');
+  const toggle = one('#inline-verses');
   if (!toggle) return;
   const key = 'verse-popup';
   const preference = view === 'design' ? '1' : read(key);
-  toggle.checked = preference === null ? matchMedia('(hover: hover) and (pointer: fine)').matches : preference === '1';
-  root.classList.toggle('hover-mode', toggle.checked);
+  // Existing preferences store whether the popup is enabled.
+  toggle.checked = preference === null ? !matchMedia('(hover: hover) and (pointer: fine)').matches : preference === '0';
+  root.classList.toggle('hover-mode', !toggle.checked);
   toggle.closest('.reader-tools').hidden = false;
 
   const popup = document.createElement('div');
@@ -313,7 +360,7 @@
   }
 
   function show(link) {
-    if (!toggle.checked || !link) return;
+    if (toggle.checked || !link) return;
     clearTimeout(closeTimer);
     if (currentLink === link) return;
     hide();
@@ -352,9 +399,9 @@
     const anchor = all('main .block, main .chapter-bar, #verlauf').find(element =>
       element.getBoundingClientRect().bottom > offset);
     const before = anchor?.getBoundingClientRect().top;
-    root.classList.toggle('hover-mode', toggle.checked);
+    root.classList.toggle('hover-mode', !toggle.checked);
     if (view === 'reader') {
-      save(key, toggle.checked ? '1' : '0');
+      save(key, toggle.checked ? '0' : '1');
       if (anchor && scrollY > 0) {
         const target = Math.max(before, offset - anchor.offsetHeight + 48);
         window.scrollBy(0, anchor.getBoundingClientRect().top - target);
@@ -372,7 +419,7 @@
   let previewOnTap = false;
   document.addEventListener('pointerdown', event => {
     const link = event.target.closest('.block a.verse');
-    previewOnTap = event.pointerType === 'touch' && toggle.checked && link && currentLink !== link;
+    previewOnTap = event.pointerType === 'touch' && !toggle.checked && link && currentLink !== link;
     if (!link && !popup.contains(event.target)) hide();
   });
   document.addEventListener('click', event => {

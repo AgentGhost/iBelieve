@@ -243,6 +243,23 @@ em { font-weight: 400; }
 .switch input:checked + .track::before { transform: translateX(16px); }
 .switch input:focus-visible + .track { outline: 3px solid var(--focus); outline-offset: 3px; }
 
+.contents details.psalm-order ol a { grid-template-columns: 3.8rem 1fr; }
+@media (max-width: 600px) {
+  [data-view="reader"] .contents .switch {
+    flex-direction: column; justify-content: center; gap: 2px;
+    font-size: .75rem; white-space: nowrap; padding-inline: 3px;
+  }
+  [data-view="reader"] .contents .track { flex-shrink: 0; }
+  [data-view="reader"] .contents summary { gap: 3px; font-size: .74rem; }
+}
+@media (max-width: 340px) {
+  [data-view="reader"] .contents summary .i-down { display: none; }
+}
+@media (max-width: 390px) {
+  [data-view="reader"] .contents summary .i-list { display: none; }
+  [data-view="reader"] .contents .print { min-width: 32px; }
+}
+
 /* A chapter's companion verse and the continuous Songs of Ascent reader. */
 .psalm { align-self: start; border-left: 2px solid var(--gold); padding-left: 20px; margin-block: 24px; }
 .psalm-source, .explore, .psalm-chapter {

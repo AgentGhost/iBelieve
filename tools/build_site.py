@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 
 from build_diff import build as build_diff
 from ui import (ENGLISH, GERMAN, copy_link, date_label, hero, icon, page,
-                revision_row, sidebar, verse_switch)
+                revision_row, sidebar, reading_controls)
 from design_system import design_page
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -215,7 +215,7 @@ def reader(revision, en, revisions, catalog, metadata):
     meta = f'Revision {revision}' + (f'<span class="dot"></span>{date}' if date else '')
     content = f"""{hero(display, intro, meta)}
     <div class="wrap layout">
-      {sidebar(toc, en, verse_switch(en))}
+      {sidebar(toc, en, reading_controls(en))}
       <main id="inhalt" tabindex="-1">{chr(10).join(sections)}</main>
     </div>{psalm_reader(en)}"""
     return page(title, content, "reader", en, credit)

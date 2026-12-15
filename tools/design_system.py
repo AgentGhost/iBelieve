@@ -71,7 +71,7 @@ def design_page(example, card, revisions, metadata, motif):
           <span><button class="tool" aria-label="Deaktiviert" disabled>{icon('link')}</button>Deaktiviert</span>
         </div>"""))
     section("verse", "Bibelstellen", f"""
-        <p class="hint">Fahre mit der Maus über die Bibelstelle oder fokussiere sie mit der Tab-Taste. Mit Escape schließt du die Vorschau.</p>
+        <p class="hint">Schalte „Verse im Text“ ein, um den Vers unter dem Absatz zu lesen. Bei ausgeschaltetem Schalter öffnet sich die Vorschau per Maus, Tastatur oder Antippen.</p>
         <div class="reader-tools" hidden>{verse_switch(False)}</div>
         {example}
         <div class="fixed-example"><h3>Versblock</h3><div class="verse-col">{card}</div></div>""")
