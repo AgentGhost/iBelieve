@@ -43,15 +43,26 @@ def german_refs(group, catalog):
     return refs
 
 
+def nkjv_preview(label):
+    # Request individual verse previews so long and non-contiguous ranges stay complete.
+    chapter, ranges = label.split(":")
+    numbers = []
+    for part in ranges.split(","):
+        bounds = [int(n) for n in part.split("–")]
+        if len(bounds) > 2 or not 1 <= bounds[0] <= bounds[-1] <= 176:
+            raise ValueError(f"Invalid verse range: {label}")
+        numbers.extend(range(bounds[0], bounds[-1] + 1))
+    verses = " ".join(map(str, numbers))
+    return f'<div class="nkjv" data-chapter="{escape(chapter)}" data-verses="{verses}"></div>'
+
+
 def verse_card(label, href, verses, english):
     version = "NKJV" if english else "SLT"
-    lines = "".join(f'<p><span class="vn">{v["n"]}</span>{escape(v["t"])}</p>' for v in verses)
     if english:
-        widget = "https://biblia.com/api/plugins/bibleverse?" + urlencode({
-            "theme": "header", "resourceName": "nkjv", "reference": label.replace("–", "-"), "width": "auto"
-        })
-        lines = f'<iframe loading="lazy" referrerpolicy="no-referrer" title="{escape(label)} (NKJV)" src="{escape(widget, quote=True)}"></iframe>'
-    action = "Read on Bible Gateway" if english else "Kontext lesen"
+        lines = nkjv_preview(label)
+    else:
+        lines = "".join(f'<p><span class="vn">{v["n"]}</span>{escape(v["t"])}</p>' for v in verses)
+    action = "Bible Gateway" if english else "Kontext lesen"
     return f"""<blockquote class="scripture">
       <div class="passage-ref">{icon("book")}<a class="passage" href="{href}">{escape(label)}</a>
       <span class="badge">{version}</span>
@@ -70,7 +81,7 @@ def paragraph(text, english, catalog):
                 if re.search(r"\d+:\d+", group):
                     raise ValueError(f"Unrecognized reference: {group}")
                 return escape(match[0])
-            refs = [(label, "https://www.biblegateway.com/passage/?" + urlencode(
+            refs = [(label.replace(",", ", "), "https://www.biblegateway.com/passage/?" + urlencode(
                 {"search": label.replace("–", "-"), "version": "NKJV"}), []) for label in labels]
         else:
             if not re.search(r"\d+,\d+", group):
@@ -136,7 +147,7 @@ def reader(revision, en, revisions, catalog, metadata):
     display = "Foundations of <em>My Faith</em>" if en else "Bekenntnis <em>des Glaubens</em>"
     intro = ("These convictions shape my faith. They reflect how I understand Scripture today. Earlier versions show how my understanding has changed."
              if en else "Diese Überzeugungen prägen meinen Glauben. Hier halte ich fest, wie ich die Bibel heute verstehe. Frühere Fassungen zeigen, wo sich mein Verständnis verändert hat.")
-    credit = ('New King James Version® (NKJV®), © 1982 Thomas Nelson. Verse previews by <a href="https://biblia.com/">Biblia</a>.'
+    credit = ('New King James Version® (NKJV®), © 1982 Thomas Nelson. Verse previews by <a href="https://www.biblegateway.com/versions/New-King-James-Version-NKJV-Bible/">Bible Gateway</a>.'
               if en else 'Schlachter 2000 (SLT), © Genfer Bibelgesellschaft · <a href="https://www.bibleserver.com/bible/SLT">ERF Bibleserver</a>')
     date = date_label(entry.get('date'), en)
     meta = f'Revision {revision}' + (f'<span class="dot"></span>{date}' if date else '')

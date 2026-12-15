@@ -6,7 +6,7 @@ Eine persönliche Darstellung meines Glaubens. [Deutsch lesen](glaubensgrundlage
 
 Lokal öffnet man `index.html`. Die statischen Dateien im Projektstamm eignen sich für GitHub Pages. Als Veröffentlichungsquelle den gewünschten Branch und dessen Stammverzeichnis wählen. Die Adresse der deutschen Hauptseite und der bisherige Vergleichslink bleiben erhalten.
 
-Die deutsche Seite enthält die lokalen SLT-Bibeltexte. Die englische Übersetzung verwendet die NKJV über das [Bibelvers-Widget von Biblia](https://biblia.com/plugins/bibleverse). Dafür ist eine Internetverbindung erforderlich. Jede englische Zitation verlinkt zusätzlich direkt zur NKJV bei Bible Gateway. Die englische Übersetzung gibt den deutschen Text wieder. Für die Entwicklung der Glaubensaussagen ist der deutsche Revisionsverlauf maßgeblich.
+Die deutsche Seite enthält die lokalen SLT-Bibeltexte. Die englische Übersetzung verwendet die NKJV über die [Versvorschau von Bible Gateway](https://www.biblegateway.com/share/tooltips/). Dafür ist eine Internetverbindung erforderlich. Jede englische Zitation verlinkt zusätzlich direkt zur NKJV bei Bible Gateway. Die englische Übersetzung gibt den deutschen Text wieder. Für die Entwicklung der Glaubensaussagen ist der deutsche Revisionsverlauf maßgeblich.
 
 Bei eingeschalteter Vorschau erscheint die Stelle beim Überfahren oder beim Tastaturfokus. Andernfalls steht sie unter dem Absatz, auch innerhalb einer Aufzählung. Auf Touchgeräten ist die Absatzansicht voreingestellt. Der Browser merkt sich die Auswahl. Ohne JavaScript erscheint die Absatzansicht.
 

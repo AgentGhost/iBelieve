@@ -194,6 +194,89 @@
     clearTimeout(closeTimer);
     closeTimer = setTimeout(hide, 230);
   }
+  // Bible Gateway's preview service returns JSONP. Share requests within this page.
+  const previews = new Map();
+  let requestId = 0;
+  function fetchVerse(reference) {
+    if (previews.has(reference)) return previews.get(reference);
+    const pending = new Promise(resolve => {
+      const callback = 'iBelieveVerse' + (++requestId);
+      const script = document.createElement('script');
+      const params = new URLSearchParams({ search: reference, version: 'NKJV', callback });
+      script.src = 'https://www.biblegateway.com/share/tooltips/data/?' + params;
+      script.referrerPolicy = 'no-referrer';
+      const timeout = setTimeout(() => finish(null), 12000);
+      function finish(text) {
+        clearTimeout(timeout);
+        script.remove();
+        delete window[callback];
+        if (!text) previews.delete(reference);
+        resolve(text);
+      }
+      window[callback] = data => {
+        const text = data?.version === 'NKJV' && typeof data.text === 'string' ? data.text.trim() : '';
+        finish(text && !text.endsWith('...') ? text : null);
+      };
+      script.onerror = () => finish(null);
+      document.head.appendChild(script);
+    });
+    previews.set(reference, pending);
+    return pending;
+  }
+
+  function verseLine(number, text) {
+    const line = document.createElement('p');
+    const marker = document.createElement('span');
+    marker.className = 'vn';
+    marker.textContent = number;
+    line.append(marker, ' ');
+    // Keep supplied words in italics. Never insert provider markup into the reader.
+    const parsed = new DOMParser().parseFromString(text, 'text/html');
+    for (const node of parsed.body.childNodes) {
+      if (node.nodeName === 'I' || node.nodeName === 'EM') {
+        const emphasis = document.createElement('i');
+        emphasis.textContent = node.textContent;
+        line.append(emphasis);
+      } else {
+        line.append(node.textContent);
+      }
+    }
+    return line;
+  }
+
+  async function loadPassage(container) {
+    const { chapter, verses } = container.dataset;
+    const numbers = verses.split(' ');
+    const note = document.createElement('p');
+    note.className = 'note';
+    note.textContent = 'Loading NKJV…';
+    container.replaceChildren(note);
+    const lines = await Promise.all(numbers.map(n => fetchVerse(chapter + ':' + n)));
+    if (!container.isConnected) return;
+    if (lines.some(text => !text)) {
+      note.textContent = 'Preview unavailable.';
+      if (popup.contains(container) && currentLink) {
+        const link = document.createElement('a');
+        link.href = currentLink.href;
+        link.textContent = 'Read on Bible Gateway';
+        note.append(link);
+      }
+      return;
+    }
+    container.replaceChildren(...lines.map((text, i) => verseLine(numbers[i], text)));
+  }
+
+  if (en) {
+    const nearby = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        nearby.unobserve(entry.target);
+        loadPassage(entry.target);
+      }
+    }, { rootMargin: '240px' });
+    all('.block .nkjv').forEach(container => nearby.observe(container));
+  }
+
   function show(link) {
     if (!toggle.checked || !link) return;
     clearTimeout(closeTimer);
@@ -206,15 +289,19 @@
     const copy = passage.closest('blockquote').cloneNode(true);
     copy.querySelector('.context').remove();
     copy.querySelector('.passage').replaceWith(passage.textContent);
-    const frame = copy.querySelector('iframe');
-    if (frame) {
-      frame.loading = 'eager';
-      frame.tabIndex = -1;
-    }
     popup.appendChild(copy);
     popup.hidden = false;
     popup.scrollTop = 0;
-    const rect = link.getBoundingClientRect();
+    currentLink = link;
+    const preview = copy.querySelector('.nkjv');
+    if (preview) loadPassage(preview);
+    link.setAttribute('aria-describedby', popup.id);
+    positionPopup();
+  }
+
+  function positionPopup() {
+    if (!currentLink) return;
+    const rect = currentLink.getBoundingClientRect();
     const below = innerHeight - rect.bottom - 20;
     const above = rect.top - one('.masthead').offsetHeight - 20;
     popup.style.maxHeight = Math.max(60, below, above) + 'px';
@@ -222,9 +309,8 @@
     const top = popup.offsetHeight <= below || below > above ? rect.bottom + 8 : rect.top - popup.offsetHeight - 8;
     popup.style.left = left + scrollX + 'px';
     popup.style.top = top + scrollY + 'px';
-    currentLink = link;
-    link.setAttribute('aria-describedby', popup.id);
   }
+  if (en) new ResizeObserver(positionPopup).observe(popup);
   toggle.addEventListener('change', () => {
     hide();
     const offset = parseFloat(getComputedStyle(chapters[0]).scrollMarginTop);
