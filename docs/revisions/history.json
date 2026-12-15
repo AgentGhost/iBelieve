@@ -175,5 +175,50 @@
       "11": "s10",
       "12": "s11"
     }
+  },
+  "8": {
+    "contents_de": {
+      "1": "Die Heilige Schrift",
+      "2": "Der dreieinige Gott",
+      "3": "Schöpfung und Sündenfall",
+      "4": "Engel und Satan",
+      "5": "Jesus Christus und sein Werk",
+      "6": "Geist und Evangelium",
+      "7": "Buße und Glaube",
+      "8": "Heil und Heiligung",
+      "9": "Erwählung und Vorherbestimmung",
+      "10": "Gesetz und Evangelium",
+      "11": "Gemeinde und Geistesgaben",
+      "12": "Taufe und Abendmahl",
+      "13": "Staat und Gewissen",
+      "14": "Gericht und Barmherzigkeit",
+      "15": "Wiederkunft und Vollendung"
+    },
+    "contents_en": {
+      "1": "Holy Scripture",
+      "2": "The triune God",
+      "3": "Creation and the fall",
+      "4": "Angels and Satan",
+      "5": "Jesus Christ and his work",
+      "6": "The Spirit and the gospel",
+      "7": "Repentance and faith",
+      "8": "Salvation and sanctification",
+      "9": "Election and predestination",
+      "10": "Law and gospel",
+      "11": "The church and spiritual gifts",
+      "12": "Baptism and the Lord’s Supper",
+      "13": "Government and conscience",
+      "14": "Judgment and mercy",
+      "15": "Christ’s return and the consummation"
+    },
+    "date": "2026-12-15",
+    "de": "Die Fassung erläutert Ehe und Sexualität, Heiligung, Gemeindeämter und ökumenische Zusammenarbeit. Sie bekennt eine siebenjährige Trübsalszeit und benennt offene Fragen zum Beginn der Gemeinde, zum Ende der Zeichengaben und zur Stellung der Gläubigen nach der Entrückung.",
+    "en": "This revision addresses marriage and sexuality, sanctification, church offices and ecumenical cooperation. It affirms a seven-year tribulation and identifies open questions about the beginning of the church, the cessation of sign gifts and the standing of believers after the rapture.",
+    "section_ids": {
+      "9": "s12",
+      "10": "s9",
+      "11": "s10",
+      "12": "s11"
+    }
   }
 }
