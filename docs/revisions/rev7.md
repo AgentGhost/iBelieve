@@ -2,11 +2,9 @@
 
 1. Die Heilige Schrift
 
-Wir glauben, dass die gesamte Heilige Schrift – bestehend aus den 66 kanonischen Büchern des Alten und Neuen Testaments ohne Apokryphen (70 Bücher, wenn man die fünf Bücher des Psalters einzeln zählt) – durch den Heiligen Geist wörtlich und vollständig eingegeben (verbalinspiriert) ist (2. Timotheus 3,16–17; 2. Petrus 1,20–21; 1. Korinther 2,13; 1. Thessalonicher 2,13).
+Die Heilige Schrift umfasst die 66 kanonischen Bücher des Alten und Neuen Testaments ohne Apokryphen (70, wenn man die fünf Bücher des Psalters einzeln zählt). Wir glauben, dass der Heilige Geist die gesamte Schrift Wort für Wort eingegeben hat (2. Timotheus 3,16–17; 2. Petrus 1,20–21; 1. Korinther 2,13; 1. Thessalonicher 2,13).
 
-Wir verstehen diese Verbalinspiration als organisch und dynamisch. Gott bereitete die Verfasser durch ihre ganze Lebensgeschichte auf ihren Dienst vor. Unter der Leitung des Heiligen Geistes blieb ihre Persönlichkeit vollständig erhalten. Gott gebrauchte bewusst ihren Charakter, ihr Temperament, ihre Sprache und ihren kulturellen Hintergrund. So wählten sie in ihrem eigenen Stil genau die Worte, die Gott uns mitteilen wollte.
-
-So beschreibt Lukas zu Beginn seines Evangeliums, wie er allem sorgfältig nachging, um die Ereignisse der Reihe nach darzustellen (Lukas 1,1–4). Paulus spricht die Galater als seine Kinder an und lässt sie seine tiefe Sorge um sie spüren (Galater 4,19–20). Petrus veranschaulicht den Dienst der Ältesten am Bild des Hirten, der für seine Herde sorgt (1. Petrus 5,2–4).
+Wir verstehen diese Verbalinspiration als organisch und dynamisch. Gott gebrauchte die Lebensgeschichte, die Persönlichkeit und die Sprache der Verfasser, sodass sie in ihrem eigenen Stil genau die Worte schrieben, die er uns mitteilen wollte (Lukas 1,1–4; Galater 4,19–20; 1. Petrus 5,2–4).
 
 In den ursprünglichen Handschriften ist die Bibel in allen ihren Aussagen – einschließlich aller geschichtlichen und naturwissenschaftlichen Angaben – absolut unfehlbar und unbeschränkt irrtumslos (Psalm 119,160; Matthäus 5,18; Johannes 10,35; 17,17). Da der biblische Kanon mit dem apostolischen Zeugnis abgeschlossen ist (Judas 3; Offenbarung 22,18–19), erwarten wir keine neuen außerbiblischen Offenbarungen oder Prophetien. Die Schrift allein ist das vollmächtige Wort Gottes und unsere höchste, unfehlbare Autorität für unseren Glauben, unsere Lehre und Verkündigung sowie unsere Lebensführung.
 

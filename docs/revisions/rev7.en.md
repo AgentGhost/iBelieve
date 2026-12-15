@@ -2,11 +2,9 @@
 
 1. Holy Scripture
 
-We believe that the whole Holy Scripture – consisting of the 66 canonical books of the Old and New Testaments without the Apocrypha (70 books if the five books of Psalms are counted separately) – was given verbally and completely by the Holy Spirit (verbally inspired) (2 Timothy 3:16–17; 2 Peter 1:20–21; 1 Corinthians 2:13; 1 Thessalonians 2:13).
+Holy Scripture comprises the 66 canonical books of the Old and New Testaments, excluding the Apocrypha (70 if the five books of the Psalter are counted separately). We believe that the Holy Spirit inspired every word of Scripture (2 Timothy 3:16–17; 2 Peter 1:20–21; 1 Corinthians 2:13; 1 Thessalonians 2:13).
 
-We understand this verbal inspiration to be organic and dynamic. Throughout their lives God prepared the authors for their task. Under the guidance of the Holy Spirit, each author’s personality remained fully intact. God deliberately drew on each writer’s character, temperament, language and cultural background. In their own distinctive styles, they chose the very words God intended to communicate to us.
-
-At the beginning of his Gospel, Luke explains how he carefully investigated everything so that he could write an orderly account (Luke 1:1–4). Paul addresses the Galatians as his children and expresses his deep concern for them (Galatians 4:19–20). Peter illustrates the ministry of elders with the image of a shepherd caring for his flock (1 Peter 5:2–4).
+We understand this verbal inspiration to be organic and dynamic. God drew on each author’s life, personality and language so that each wrote in their own style the very words he intended to communicate to us (Luke 1:1–4; Galatians 4:19–20; 1 Peter 5:2–4).
 
 In the original manuscripts the Bible is infallible and entirely free from error in all its statements, including all historical and scientific claims (Psalm 119:160; Matthew 5:18; John 10:35; John 17:17). Since the biblical canon was closed with the apostolic testimony (Jude 1:3; Revelation 22:18–19), we expect no new extra-biblical revelations or prophecies. Scripture alone is the authoritative word of God and our highest, inerrant authority for what we believe, teach and proclaim, and for how we live.
 
