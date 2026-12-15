@@ -56,8 +56,8 @@ def design_page(example, card, revisions, metadata, motif):
         <nav class="contents example-nav" aria-label="Beispiel für die Kapitelnavigation"><ol>
           <li><a href="#navigation" aria-current="location"><span>01</span>Navigation</a></li>
           <li><a href="#aktionen"><span>02</span>Bedienelemente</a></li>
-        </ol></nav>""") + specimen("Stufenpsalmen · aktives Lesemotiv", f"""
-        <nav class="contents example-nav" aria-label="Beispiel für die Stufenpsalmen">{motif}</nav>"""))
+        </ol></nav>""") + specimen("Stufenpsalmen · Leitvers", f"""
+        {motif}"""))
     section("aktionen", "Bedienelemente", specimen("Links und Schaltflächen", f"""
         <div class="row"><a class="action" href="{GERMAN}">{icon("left")}Zum Bekenntnis</a>
           <a class="verse" href="{GERMAN}#s1">Die Heilige Schrift</a>

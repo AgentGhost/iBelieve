@@ -125,7 +125,7 @@ def hero(title, subtitle, eyebrow):
     </div>"""
 
 
-def sidebar(items, en=False, controls="", ascent=""):
+def sidebar(items, en=False, controls=""):
     heading = "Contents" if en else "Inhalt"
     rows = []
     for target, label, prefix in items:
@@ -134,7 +134,7 @@ def sidebar(items, en=False, controls="", ascent=""):
         controls = f'<div class="reader-tools" hidden>{controls}<button class="tool print" title="{"Print" if en else "Drucken"}" aria-label="{"Print" if en else "Drucken"}">{icon("print")}</button></div>'
     return f"""<nav class="contents" aria-label="{heading}">
       <details open><summary>{icon('list')}{heading}{icon('down')}</summary>
-        {ascent_switch(en) if ascent else ''}<ol>{''.join(rows)}</ol>{ascent}
+        <ol>{''.join(rows)}</ol>
       </details>
       {controls}
     </nav>"""
@@ -180,10 +180,3 @@ def revision_row(number, previous, metadata, en, current, translated):
       <p>{escape(entry.get("en" if en else "de", ""))}</p>
       <div class="row">{''.join(actions)}</div>
     </article>"""
-
-
-def ascent_switch(en):
-    return f'''<div class="rail-switch" hidden role="group" aria-label="{'Reading order' if en else 'Lesefolge'}">
-      <button data-rail="chapters" aria-pressed="true">{'Chapters' if en else 'Kapitel'}</button>
-      <button data-rail="psalms" aria-pressed="false">{'Songs of Ascent' if en else 'Stufenpsalmen'}</button>
-    </div>'''

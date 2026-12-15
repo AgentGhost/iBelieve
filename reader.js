@@ -67,27 +67,24 @@
   const menus = all('.menu');
   const contents = one('.layout > .contents details');
   const compact = matchMedia('(max-width: 820px)');
+  const dropdown = () => compact.matches || view === 'reader';
   function closeMenus(except) {
     menus.forEach(menu => {
       if (menu !== except) menu.open = false;
     });
-    if (compact.matches && contents && contents !== except) contents.open = false;
+    if (dropdown() && contents && contents !== except) contents.open = false;
   }
   document.addEventListener('click', event => closeMenus(event.target.closest('details')));
   document.addEventListener('focusin', event => closeMenus(event.target.closest('details')));
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    const open = menus.find(menu => menu.open) || (compact.matches && contents?.open && contents);
+    const open = menus.find(menu => menu.open) || (dropdown() && contents?.open && contents);
     if (open) open.querySelector('summary').focus();
     closeMenus();
   });
 
   // Keep the highlighted chapter in view in short, independently scrollable rails.
-  const links = all('.layout > .contents ol:not(.ascents) a');
-  const switcher = contents?.querySelector('.rail-switch');
-  const psalms = contents?.querySelector('.ascents');
-  const motifs = all('.layout > .contents .ascent-link');
-  const chapterList = contents?.querySelector('ol');
+  const links = all('.layout > .contents ol a');
   function revealRow() {
     if (!contents?.open) return;
     const rail = contents.querySelector('ol:not([hidden])');
@@ -98,25 +95,7 @@
     if (rect.top < bounds.top || rect.height > bounds.height) rail.scrollTop += rect.top - bounds.top;
     else if (rect.bottom > bounds.bottom) rail.scrollTop += rect.bottom - bounds.bottom;
   }
-  function selectRail(usePsalms) {
-    psalms.hidden = !usePsalms;
-    chapterList.hidden = usePsalms;
-    for (const button of switcher.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', (button.dataset.rail === 'psalms') === usePsalms);
-    }
-    revealRow();
-  }
-  if (switcher) {
-    switcher.hidden = false;
-    selectRail(read('rail') === 'psalms');
-    switcher.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      selectRail(button.dataset.rail === 'psalms');
-      save('rail', button.dataset.rail);
-    });
-    contents.addEventListener('toggle', revealRow);
-  }
+  contents?.addEventListener('toggle', revealRow);
   const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
   const tabs = all('.masthead [data-page]');
   const progress = one('.progress');
@@ -142,10 +121,6 @@
     active?.removeAttribute('aria-current');
     active = current;
     active.setAttribute('aria-current', 'location');
-    for (const link of motifs) {
-      if (link.hash === current.hash) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
     revealRow();
     if (view === 'reader') {
       const page = current.hash === '#verlauf' ? 'history' : 'reader';
@@ -156,10 +131,10 @@
     }
   }
   if (contents) {
-    contents.open = !compact.matches;
-    compact.addEventListener('change', () => { contents.open = !compact.matches; });
-    [...links, ...motifs].forEach(link => link.addEventListener('click', () => {
-      if (compact.matches) contents.open = false;
+    contents.open = !dropdown();
+    compact.addEventListener('change', () => { contents.open = !dropdown(); });
+    links.forEach(link => link.addEventListener('click', () => {
+      if (dropdown()) contents.open = false;
     }));
   }
   window.addEventListener('scroll', updatePosition, { passive: true });
@@ -297,17 +272,44 @@
     container.replaceChildren(...lines.map((text, i) => verseLine(numbers[i], text)));
   }
 
-  if (en) {
-    const nearby = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        nearby.unobserve(entry.target);
-        loadPassage(entry.target);
-      }
-    }, { rootMargin: '240px' });
-    all('.block .nkjv, .ascents .nkjv').forEach(container => nearby.observe(container));
-    const verseSize = new ResizeObserver(revealRow);
-    all('.ascents .nkjv').forEach(verse => verseSize.observe(verse));
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearby.unobserve(entry.target);
+      loadPassage(entry.target);
+    }
+  }, { rootMargin: '240px' });
+  if (en) all('.block .nkjv, .psalm .nkjv').forEach(container => nearby.observe(container));
+
+  // Keep the chapter order intact. Only the independent reader follows Psalm 120–134.
+  const reader = one('.psalm-reader');
+  if (reader) {
+    const groups = reader.querySelectorAll('section');
+    const scroll = reader.querySelector('.psalm-scroll');
+    const cards = all('.chapter .psalm').sort((a, b) => a.dataset.psalm - b.dataset.psalm);
+    cards.forEach((card, index) => {
+      const excerpt = card.querySelector('.psalm-verse').cloneNode(true);
+      const chapter = card.closest('.chapter');
+      const returnLink = document.createElement('a');
+      returnLink.className = 'psalm-chapter';
+      returnLink.href = '#' + chapter.id;
+      returnLink.textContent = chapter.querySelector('h2').textContent;
+      returnLink.addEventListener('click', () => reader.close());
+      excerpt.append(returnLink);
+      groups[Math.floor(index / 3)].append(excerpt);
+      if (en) nearby.observe(excerpt.querySelector('.nkjv'));
+      const open = card.querySelector('.explore');
+      open.hidden = false;
+      open.addEventListener('click', () => {
+        hide();
+        reader.showModal();
+        const start = index % 3 ? excerpt : excerpt.parentElement;
+        scroll.scrollTop += start.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 16;
+      });
+    });
+    reader.addEventListener('click', event => {
+      if (event.target === reader) reader.close();
+    });
   }
 
   function show(link) {

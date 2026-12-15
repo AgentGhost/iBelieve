@@ -143,38 +143,34 @@ GROUPS = [
 ]
 
 
-def ascent_list(toc, en, catalog, *, example=False):
-    chapters = {target: (label, prefix) for target, label, prefix in toc}
-    route = ASCENTS[:1] if example else ASCENTS
-    if set(chapters) != {item[0] for item in route}:
-        raise ValueError("Update the Songs of Ascent mapping for the new chapter anchors")
-    intro = "Reading themes for the 15 chapters" if en else "Lesemotive zu den 15 Kapiteln"
-    rows = []
-    for index, (target, verse, de_title, en_title) in enumerate(route):
-        psalm = 120 + index
-        label, number = chapters[target]
-        group = ""
-        if index % 3 == 0:
-            group = f'<h3>{GROUPS[index // 3][en]}</h3>'
-        if index == 0 and not example:
-            group = f'<div class="rail-intro">{intro}</div>' + group
-        if en:
-            url = f"https://www.biblegateway.com/passage/?search=Psalm+{psalm}&amp;version=NKJV"
-            text = nkjv_preview(f"Psalm {psalm}:{verse}")
-        else:
-            url = f"https://www.bibleserver.com/SLT/Psalm{psalm}"
-            text = escape(catalog[f"Psalm {psalm},{verse}"][1][0]["t"])
-        attrs = 'aria-current="location"' if example else ''
-        href = (GERMAN if example else "") + "#" + target
-        rows.append(f"""<li>{group}
-          <a class="ascent-link" href="{href}" {attrs}><span>{psalm}</span>{escape(en_title if en else de_title)}
-            <small>{number} · {escape(label)}</small></a>
-          <blockquote>{text}
-            <a href="{url}" target="_blank" rel="noopener">Psalm {psalm}{':' if en else ','}{verse} · {'NKJV' if en else 'SLT'} {icon('external')}</a>
-          </blockquote></li>""")
-    hidden = "" if example else "hidden"
-    return f'<ol class="ascents" {hidden} aria-label="{intro}">{"".join(rows)}</ol>'
+def psalm_card(index, en, catalog, *, example=False):
+    target, verse, de_title, en_title = ASCENTS[index]
+    psalm = 120 + index
+    if en:
+        url = f"https://www.biblegateway.com/passage/?search=Psalm+{psalm}&amp;version=NKJV"
+        text = nkjv_preview(f"Psalm {psalm}:{verse}")
+    else:
+        url = f"https://www.bibleserver.com/SLT/Psalm{psalm}"
+        text = escape(catalog[f"Psalm {psalm},{verse}"][1][0]["t"])
+    explore = "All 15 Songs of Ascent" if en else "Alle 15 Stufenpsalmen"
+    action = "" if example else f'<button hidden aria-haspopup="dialog" class="explore">{icon("list")}{explore}</button>'
+    return f"""<aside class="psalm" data-psalm="{psalm}" aria-label="Psalm {psalm}">
+        <div class="psalm-verse">
+          <a class="psalm-source" href="{url}" target="_blank" rel="noopener">Psalm {psalm}{':' if en else ','}{verse} · {'NKJV' if en else 'SLT'} {icon('external')}</a>
+          <h3>{escape(en_title if en else de_title)}</h3>
+          <blockquote>{text}</blockquote>
+        </div>
+      {action}</aside>"""
 
+
+def psalm_reader(en):
+    groups = "".join(f'<section><h3>{group[en]}</h3></section>' for group in GROUPS)
+    return f"""<dialog class="psalm-reader" aria-labelledby="psalm-title">
+      <header><h2 id="psalm-title">{'Songs of Ascent' if en else 'Stufenpsalmen'}</h2>
+        <form method="dialog"><button class="tool" aria-label="{'Close' if en else 'Schließen'}" autofocus>×</button></form>
+      </header>
+      <div class="psalm-scroll" tabindex="0">{groups}</div>
+    </dialog>"""
 
 
 def reader(revision, en, revisions, catalog, metadata):
@@ -183,6 +179,7 @@ def reader(revision, en, revisions, catalog, metadata):
     chunks = re.split(r"^(\d+)\. ([^\n]+)$", content, flags=re.M)
     sections, toc = [], []
     entry = metadata.get(str(revision), {})
+    motifs = {row[0]: i for i, row in enumerate(ASCENTS)}
     short_titles = entry.get("contents_en" if en else "contents_de", {})
     for number, title, body in zip(chunks[1::3], chunks[2::3], chunks[3::3]):
         # Keep published chapter links intact when sections change position.
@@ -195,11 +192,13 @@ def reader(revision, en, revisions, catalog, metadata):
             {copy_link(section_id, en)}
           </div>
           <h2>{escape(title)}</h2>
-          {blocks}
+          {psalm_card(motifs[section_id], en, catalog)}
+          <div class="chapter-body">{blocks}</div>
         </section>""")
 
     history = "Revision history" if en else "Versionsverlauf"
-    ascent = ascent_list(toc, en, catalog)
+    if set(motifs) != {target for target, _, _ in toc}:
+        raise ValueError("Check the Songs of Ascent mapping")
     toc.append(("verlauf", history, icon("history")))
     entries = []
     for i, n in reversed(list(enumerate(revisions))):
@@ -216,9 +215,9 @@ def reader(revision, en, revisions, catalog, metadata):
     meta = f'Revision {revision}' + (f'<span class="dot"></span>{date}' if date else '')
     content = f"""{hero(display, intro, meta)}
     <div class="wrap layout">
-      {sidebar(toc, en, verse_switch(en), ascent)}
+      {sidebar(toc, en, verse_switch(en))}
       <main id="inhalt" tabindex="-1">{chr(10).join(sections)}</main>
-    </div>"""
+    </div>{psalm_reader(en)}"""
     return page(title, content, "reader", en, credit)
 
 
@@ -229,7 +228,7 @@ def build():
     metadata = json.loads((SOURCES / "history.json").read_text("utf-8-sig"))
     sample_label = "1. Johannes 4,8–10"
     url, verses = catalog[sample_label]
-    motif = ascent_list([("s1", metadata[str(latest)]["contents_de"]["1"], "01")], False, catalog, example=True)
+    motif = psalm_card(0, False, catalog, example=True)
     pages = {
         GERMAN: reader(latest, False, revisions, catalog, metadata),
         ENGLISH: reader(latest, True, revisions, catalog, metadata),
