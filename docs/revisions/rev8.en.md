@@ -122,7 +122,7 @@ The believer lives under grace and is called by the Holy Spirit to obey the law 
 
 Through the one-time baptism of the Spirit at the moment of conversion, the Holy Spirit unites every born-again person into the one body of Christ – the worldwide church, his flock and bride, whose sole head is Jesus Christ (1 Corinthians 12:13; Ephesians 1:22–23; Ephesians 5:25–27; John 10:16). As God's living temple in the Spirit, this church is a distinct community of salvation made up of Jews and Gentiles (Ephesians 2:14–22; 1 Peter 2:5).
 
-During his earthly ministry Jesus gathered his disciples and announced that he would build his church. We understand the church to have begun around Pentecost, possibly shortly beforehand. At Pentecost the church became publicly visible when the Holy Spirit was poured out (Matthew 16:18; John 20:21–22; Acts 2:1–4; Acts 2:41–42).
+During his earthly ministry Jesus gathered his disciples and announced that he would build his church. We understand the church to have begun around Pentecost. At Pentecost the church became publicly visible when the Holy Spirit was poured out (Matthew 16:18; John 20:21–22; Acts 2:1–4; Acts 2:41–42).
 
 The worldwide church finds visible expression in local churches. Each local church governs its own affairs under the lordship of Jesus Christ and is accountable to him. Every believer should become a committed member of a local church (Acts 2:41–42; Ephesians 1:22–23; Hebrews 10:24–25).
 

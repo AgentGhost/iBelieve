@@ -122,7 +122,7 @@ Der Gläubige steht unter der Gnade und ist durch den Heiligen Geist zu einem Le
 
 Durch die einmalige Geistestaufe im Augenblick der Bekehrung gliedert der Heilige Geist jeden Wiedergeborenen in den einen Leib Christi ein – die weltweite Gemeinde, seine Herde und Braut, deren alleiniges Haupt Jesus Christus ist (1. Korinther 12,13; Epheser 1,22–23; 5,25–27; Johannes 10,16). Diese Gemeinde ist als lebendiger Tempel Gottes im Geist eine eigenständige Heilsgemeinschaft aus Juden und Heiden (Epheser 2,14–22; 1. Petrus 2,5).
 
-Schon während seines irdischen Dienstes sammelte Jesus seine Jünger und kündigte den Bau seiner Gemeinde an. Wir sehen ihren Anfang um Pfingsten und lassen offen, ob er bereits kurz zuvor lag. An Pfingsten trat die Gemeinde mit der Ausgießung des Heiligen Geistes öffentlich hervor (Matthäus 16,18; Johannes 20,21–22; Apostelgeschichte 2,1–4; 2,41–42).
+Schon während seines irdischen Dienstes sammelte Jesus seine Jünger und kündigte den Bau seiner Gemeinde an. Wir sehen ihren Anfang um Pfingsten. An Pfingsten trat die Gemeinde mit der Ausgießung des Heiligen Geistes öffentlich hervor (Matthäus 16,18; Johannes 20,21–22; Apostelgeschichte 2,1–4; 2,41–42).
 
 Die weltweite Gemeinde wird in örtlichen Gemeinden sichtbar. Jede Ortsgemeinde steht unmittelbar unter der Herrschaft Jesu Christi und ist in ihrer Verantwortung vor ihm selbstständig. Jeder Gläubige soll sich einer Ortsgemeinde verbindlich anschließen (Apostelgeschichte 2,41–42; Epheser 1,22–23; Hebräer 10,24–25).
 
